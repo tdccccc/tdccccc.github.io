@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="从模块化机器人流水线到端到端 VLA 范式迁徙对照图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">从模块化流水线到端到端 VLA：具身智能的三代范式迁徙</text>
+  <text x="32" y="55" class="sub">比较经典感知-规划-控制栈、单任务端到端模仿学习与新一代视觉-语言-动作（VLA）在误差传递、泛化边界与工程代价上的跃迁。</text>
+
+  <!-- Row 1: Generation 1 Modular Pipeline -->
+  <rect x="32" y="72" width="856" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="38" y="80" width="4" height="88" rx="2" fill="#64748b"/>
+  <text x="52" y="97" class="sec-t" fill="#334155">第一代：模块化感知-规划-控制流水线（SLAM + 6D Pose + RRT* + IK/MPC）</text>
+  <rect x="738" y="81" width="136" height="20" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="806" y="95" class="pill" fill="#334155">确定性强 · 泛化受限</text>
+
+  <rect x="52" y="110" width="140" height="48" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="122" y="130" class="card-t" text-anchor="middle">RGB-D / 点云感知</text>
+  <text x="122" y="147" class="card-s" text-anchor="middle">检测分割 · 6D 姿态</text>
+  <line x1="192" y1="134" x2="218" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <rect x="220" y="110" width="148" height="48" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="130" class="card-t" text-anchor="middle">状态估计与语义图</text>
+  <text x="294" y="147" class="card-s" text-anchor="middle">刚体假设 · 手工特征</text>
+  <line x1="368" y1="134" x2="394" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <rect x="396" y="110" width="150" height="48" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="471" y="130" class="card-t" text-anchor="middle">任务与运动规划</text>
+  <text x="471" y="147" class="card-s" text-anchor="middle">TAMP · RRT* · 避障</text>
+  <line x1="546" y1="134" x2="572" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <rect x="574" y="110" width="142" height="48" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="645" y="130" class="card-t" text-anchor="middle">底层轨迹跟踪</text>
+  <text x="645" y="147" class="card-s" text-anchor="middle">IK · PID / 阻抗 1kHz</text>
+
+  <rect x="728" y="110" width="146" height="48" rx="7" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="801" y="129" font-size="10.8" font-weight="700" fill="#be123c" text-anchor="middle">核心瓶颈</text>
+  <text x="801" y="146" font-size="9.8" fill="#9f1239" text-anchor="middle">级联误差 · 柔性体失效</text>
+
+  <!-- Row 2: Generation 2 Single-Task Visuomotor BC -->
+  <rect x="32" y="188" width="856" height="104" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>
+  <rect x="38" y="196" width="4" height="88" rx="2" fill="#0284c7"/>
+  <text x="52" y="213" class="sec-t" fill="#075985">第二代：端到端单任务视觉-动作策略（ACT / Diffusion Policy）</text>
+  <rect x="738" y="197" width="136" height="20" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="806" y="211" class="pill" fill="#0369a1">灵巧操作突破 · 缺常识</text>
+
+  <rect x="52" y="226" width="168" height="48" rx="7" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="136" y="246" class="card-t" text-anchor="middle">多视角图像 o_t + 本体 q_t</text>
+  <text x="136" y="263" class="card-s" text-anchor="middle">ResNet / ViT 轻量视觉编码</text>
+  <line x1="220" y1="250" x2="252" y2="250" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <rect x="254" y="226" width="234" height="48" rx="7" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="371" y="246" class="card-t" text-anchor="middle">专用策略头（CVAE / Diffusion）</text>
+  <text x="371" y="263" class="card-s" text-anchor="middle">50–200 条示范拟合单技能动作块</text>
+  <line x1="488" y1="250" x2="520" y2="250" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <rect x="522" y="226" width="194" height="48" rx="7" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="619" y="246" class="card-t" text-anchor="middle">动作块 a_{t:t+H} → 控制器</text>
+  <text x="619" y="263" class="card-s" text-anchor="middle">可折叠衣物/穿线 · 跨任务需重训</text>
+
+  <rect x="728" y="226" width="146" height="48" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="801" y="245" font-size="10.8" font-weight="700" fill="#b45309" text-anchor="middle">核心瓶颈</text>
+  <text x="801" y="262" font-size="9.8" fill="#92400e" text-anchor="middle">无开放语义 · 难跨本体</text>
+
+  <!-- Row 3: Generation 3 Generalist VLA -->
+  <rect x="32" y="304" width="856" height="148" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="38" y="312" width="4" height="132" rx="2" fill="#0d9488"/>
+  <text x="52" y="330" class="sec-t" fill="#115e59">第三代：通用视觉-语言-动作大模型（VLA：OpenVLA / π₀ / π₀.₅ / GR00T N1 / Helix）</text>
+  <rect x="726" y="314" width="148" height="20" rx="10" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="800" y="328" class="pill" fill="#115e59">语义常识 × 物理高频闭环</text>
+
+  <!-- Inputs -->
+  <rect x="52" y="344" width="154" height="62" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="129" y="363" class="card-t" text-anchor="middle">多模态输入</text>
+  <text x="129" y="380" class="card-s mono" text-anchor="middle">o_{t-k:t} · q_t · ℓ</text>
+  <text x="129" y="396" class="card-s" text-anchor="middle">腕/顶相机 + 关节 + 指令</text>
+  <line x1="206" y1="375" x2="232" y2="375" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- VLM Backbone -->
+  <rect x="234" y="344" width="196" height="62" rx="7" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="332" y="363" class="card-t" fill="#3730a3" text-anchor="middle">预训练 VLM 语义基座</text>
+  <text x="332" y="380" class="card-s" fill="#4338ca" text-anchor="middle">SigLIP/DINOv2 + LLM 3B–7B</text>
+  <text x="332" y="396" class="card-s" fill="#4338ca" text-anchor="middle">开放词汇识别 · 长程空间推理</text>
+  <line x1="430" y1="375" x2="456" y2="375" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Action Expert -->
+  <rect x="458" y="344" width="194" height="62" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.3"/>
+  <text x="555" y="363" class="card-t" fill="#065f46" text-anchor="middle">连续/频域动作专家</text>
+  <text x="555" y="380" class="card-s" fill="#047857" text-anchor="middle">Flow Matching / FAST 令牌</text>
+  <text x="555" y="396" class="card-s" fill="#047857" text-anchor="middle">50Hz 动作块 · 跨本体映射</text>
+  <line x1="652" y1="375" x2="678" y2="375" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Physical Safety + Low-level -->
+  <rect x="680" y="344" width="194" height="62" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3"/>
+  <text x="777" y="363" class="card-t" fill="#9a3412" text-anchor="middle">安全包络 + 1kHz 底层控</text>
+  <text x="777" y="380" class="card-s" fill="#c2410c" text-anchor="middle">RTC 拼接 · 阻抗/力矩钳位</text>
+  <text x="777" y="396" class="card-s" fill="#c2410c" text-anchor="middle">单臂 7-DoF / 双臂 14-DoF</text>
+
+  <!-- Bottom unified ledger formula bar -->
+  <rect x="52" y="416" width="822" height="24" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="463" y="432" class="mono" font-size="10.4" fill="#115e59" text-anchor="middle">物理闭环铁律：a_{t:t+H} ~ π_θ(· | o_{t-k:t}, q_t, ℓ)   且   T_sense + T_infer + T_comm + T_ctrl ≤ Δt_exec（例如 50Hz → 20ms）</text>
+
+</svg>

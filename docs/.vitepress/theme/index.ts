@@ -15,6 +15,9 @@ import EvalJudgeBiasWidget from './components/EvalJudgeBiasWidget.vue'
 import DataScalingWidget from './components/DataScalingWidget.vue'
 import DataMinHashWidget from './components/DataMinHashWidget.vue'
 import DataSynthesisRoiWidget from './components/DataSynthesisRoiWidget.vue'
+import VlaFlowDenoiseWidget from './components/VlaFlowDenoiseWidget.vue'
+import VlaRtcChunkWidget from './components/VlaRtcChunkWidget.vue'
+import VlaEvalPowerWidget from './components/VlaEvalPowerWidget.vue'
 
 export default {
   extends: DefaultTheme,
@@ -36,5 +39,8 @@ export default {
     app.component('DataScalingWidget', DataScalingWidget)
     app.component('DataMinHashWidget', DataMinHashWidget)
     app.component('DataSynthesisRoiWidget', DataSynthesisRoiWidget)
+    app.component('VlaFlowDenoiseWidget', VlaFlowDenoiseWidget)
+    app.component('VlaRtcChunkWidget', VlaRtcChunkWidget)
+    app.component('VlaEvalPowerWidget', VlaEvalPowerWidget)
   },
 }

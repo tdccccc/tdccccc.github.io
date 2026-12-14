@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="跨本体统一表征对齐架构与主流 VLA 开源模型横评图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">跨本体（Cross-Embodiment）统一表征对齐与主流 VLA 架构横评</text>
+  <text x="32" y="55" class="sub">打破「单臂/双臂/人形/移动底盘」数据孤岛：通过本体特定投影器、统一动作掩码与共享语义主干实现跨形态正迁移。</text>
+
+  <!-- Top Section: Cross-Embodiment Unified Architecture -->
+  <rect x="32" y="72" width="856" height="214" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="95" class="sec-t">① 异构本体统一输入/输出对齐模式（Octo / π₀ / GR00T N1 共通范式）</text>
+
+  <!-- Left: Heterogeneous Embodiments -->
+  <rect x="48" y="110" width="166" height="36" rx="6" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="131" y="126" class="card-t" fill="#0369a1" text-anchor="middle">单臂 7-DoF (Franka)</text>
+  <text x="131" y="140" class="mono" font-size="9" fill="#0284c7" text-anchor="middle">d_q=7, d_a=7, 2 Cam</text>
+
+  <rect x="48" y="152" width="166" height="36" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="131" y="168" class="card-t" fill="#047857" text-anchor="middle">双臂 14-DoF (ALOHA)</text>
+  <text x="131" y="182" class="mono" font-size="9" fill="#059669" text-anchor="middle">d_q=14, d_a=14, 3 Cam</text>
+
+  <rect x="48" y="194" width="166" height="36" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="131" y="210" class="card-t" fill="#9a3412" text-anchor="middle">人形双臂+灵巧手</text>
+  <text x="131" y="224" class="mono" font-size="9" fill="#c2410c" text-anchor="middle">d_q=32+, d_a=32+</text>
+
+  <rect x="48" y="236" width="166" height="36" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="131" y="252" class="card-t" fill="#5b21b6" text-anchor="middle">移动操作 Mobile</text>
+  <text x="131" y="266" class="mono" font-size="9" fill="#6d28d9" text-anchor="middle">Base(v,ω) + Arm</text>
+
+  <!-- Arrows -> Embodiment Encoders -->
+  <line x1="214" y1="128" x2="244" y2="160" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="214" y1="170" x2="244" y2="180" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="214" y1="212" x2="244" y2="202" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="214" y1="254" x2="244" y2="224" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+
+  <!-- Alignment Adapter -->
+  <rect x="246" y="122" width="142" height="136" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 2"/>
+  <text x="317" y="144" class="card-t" text-anchor="middle">本体对齐层</text>
+  <text x="317" y="166" class="card-s" text-anchor="middle">• 零填充 + 维掩码</text>
+  <text x="317" y="184" class="card-s" text-anchor="middle">  d_max = 32</text>
+  <text x="317" y="206" class="card-s" text-anchor="middle">• Embodiment ID</text>
+  <text x="317" y="224" class="card-s" text-anchor="middle">  条件 Embedding</text>
+  <text x="317" y="246" class="card-s" text-anchor="middle">• 分本体归一化统计</text>
+
+  <line x1="388" y1="190" x2="416" y2="190" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+  <!-- Shared Backbone -->
+  <rect x="418" y="122" width="194" height="136" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="515" y="146" class="card-t" fill="#3730a3" text-anchor="middle">共享 VLM + 动作主干</text>
+  <text x="515" y="170" class="card-s" fill="#4338ca" text-anchor="middle">统一时空语义与操作先验</text>
+  <text x="515" y="190" class="card-s" fill="#4338ca" text-anchor="middle">吸收 OXE / DROID / 自采</text>
+  <text x="515" y="210" class="card-s" fill="#4338ca" text-anchor="middle">+ 图文 VQA 协同训练</text>
+  <rect x="436" y="224" width="158" height="22" rx="4" fill="#ffffff" stroke="#a5b4fc"/>
+  <text x="515" y="239" class="mono" font-size="9.5" fill="#3730a3" text-anchor="middle">Loss 仅在有效掩码维计算</text>
+
+  <line x1="612" y1="190" x2="640" y2="190" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Embodiment-Specific Action Heads -->
+  <rect x="642" y="122" width="230" height="136" rx="8" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="757" y="146" class="card-t" fill="#115e59" text-anchor="middle">本体路由投影 / 动作解码</text>
+  <rect x="656" y="158" width="202" height="26" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="757" y="175" class="card-s" text-anchor="middle">投影头 A → 7-DoF 末端 ΔSE(3)</text>
+  <rect x="656" y="190" width="202" height="26" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="757" y="207" class="card-s" text-anchor="middle">投影头 B → 14-DoF 双臂关节块</text>
+  <rect x="656" y="222" width="202" height="26" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="757" y="239" class="card-s" text-anchor="middle">投影头 C → 人形上肢 + 灵巧手</text>
+
+  <!-- Bottom Section: Mainstream VLA Model Matrix -->
+  <rect x="32" y="298" width="856" height="162" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="320" class="sec-t">② 主流开源/工业 VLA 架构核心设计横评</text>
+
+  <!-- Matrix Header -->
+  <rect x="48" y="330" width="824" height="24" rx="5" fill="#e2e8f0"/>
+  <text x="112" y="346" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">代表模型</text>
+  <text x="242" y="346" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">VLM 基座与规模</text>
+  <text x="392" y="346" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">动作生成范式</text>
+  <text x="536" y="346" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">控制频率/块长</text>
+  <text x="734" y="346" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">核心工程定位</text>
+
+  <!-- Row 1 -->
+  <line x1="48" y1="378" x2="872" y2="378" stroke="#e2e8f0"/>
+  <text x="112" y="370" class="mono" font-size="10.2" font-weight="700" fill="#4338ca" text-anchor="middle">OpenVLA</text>
+  <text x="242" y="370" font-size="10" fill="#334155" text-anchor="middle">Prismatic 7B (SigLIP+DINOv2)</text>
+  <text x="392" y="370" font-size="10" fill="#334155" text-anchor="middle">256-Bin 离散自回归</text>
+  <text x="536" y="370" class="mono" font-size="10" fill="#475569" text-anchor="middle">5–10 Hz / H=1</text>
+  <text x="734" y="370" font-size="10" fill="#475569" text-anchor="middle">开源基线 · OFT 版已扩展连续分块</text>
+
+  <!-- Row 2 -->
+  <line x1="48" y1="402" x2="872" y2="402" stroke="#e2e8f0"/>
+  <text x="112" y="394" class="mono" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">π₀ / π₀.₅</text>
+  <text x="242" y="394" font-size="10" fill="#334155" text-anchor="middle">PaliGemma 3B + 300M 专家</text>
+  <text x="392" y="394" font-size="10" fill="#047857" text-anchor="middle">Flow Matching (10步) / FAST</text>
+  <text x="536" y="394" class="mono" font-size="10" fill="#0f766e" text-anchor="middle">50 Hz / H=50</text>
+  <text x="734" y="394" font-size="10" fill="#475569" text-anchor="middle">双臂高频灵巧标杆 · 强跨任务泛化</text>
+
+  <!-- Row 3 -->
+  <line x1="48" y1="426" x2="872" y2="426" stroke="#e2e8f0"/>
+  <text x="112" y="418" class="mono" font-size="10.2" font-weight="700" fill="#0369a1" text-anchor="middle">GR00T N1</text>
+  <text x="242" y="418" font-size="10" fill="#334155" text-anchor="middle">Eagle-2 VLM + DiT 动作头</text>
+  <text x="392" y="418" font-size="10" fill="#0369a1" text-anchor="middle">双系统 + Flow Matching</text>
+  <text x="536" y="418" class="mono" font-size="10" fill="#0369a1" text-anchor="middle">20–50 Hz / H=16</text>
+  <text x="734" y="418" font-size="10" fill="#475569" text-anchor="middle">面向人形与跨本体 · 强仿真合成协同</text>
+
+  <!-- Row 4 -->
+  <text x="112" y="445" class="mono" font-size="10.2" font-weight="700" fill="#b45309" text-anchor="middle">SmolVLA</text>
+  <text x="242" y="445" font-size="10" fill="#334155" text-anchor="middle">SmolVLM-2 0.45B 紧凑基座</text>
+  <text x="392" y="445" font-size="10" fill="#b45309" text-anchor="middle">Flow Matching + 异步执行</text>
+  <text x="536" y="445" class="mono" font-size="10" fill="#b45309" text-anchor="middle">30–50 Hz / H=50</text>
+  <text x="734" y="445" font-size="10" fill="#475569" text-anchor="middle">消费级单卡 / Orin / SO-101 端侧落地首选</text>
+
+</svg>

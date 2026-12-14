@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="人类第一视角视频潜动作学习 LAPA 与动作条件视频世界模型架构图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">人类第一视角视频、无标注潜动作（LAPA）与视频世界模型</text>
+  <text x="32" y="55" class="sub">突破遥操作千万小时采集天花板：从无动作标签的海量人手视频（Ego4D / Something-Something）蒸馏离散潜动作与物理演化先验。</text>
+
+  <!-- Top Section: Latent Action Pretraining (LAPA / Genie Paradigm) -->
+  <rect x="32" y="72" width="856" height="184" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.4"/>
+  <rect x="38" y="80" width="4" height="168" rx="2" fill="#4f46e5"/>
+  <text x="52" y="98" class="sec-t" fill="#3730a3">① 无监督潜动作预训练（LAPA / Genie）：两阶段从互联网视频迁移至真机本体</text>
+
+  <!-- Stage A: VQ-VAE Inverse Dynamics -->
+  <rect x="52" y="112" width="388" height="128" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="66" y="132" class="card-t" fill="#3730a3">阶段 A：逆动力学模型（IDM）+ VQ 码本发现潜动作 z_t</text>
+
+  <rect x="66" y="144" width="76" height="42" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="104" y="162" class="card-t" text-anchor="middle">帧 o_t</text>
+  <text x="104" y="177" class="mono" font-size="9" fill="#4338ca" text-anchor="middle">与 o_{t+k}</text>
+
+  <line x1="142" y1="165" x2="164" y2="165" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+  <rect x="166" y="144" width="96" height="42" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="214" y="162" class="card-t" fill="#3730a3" text-anchor="middle">VQ 潜动作</text>
+  <text x="214" y="177" class="mono" font-size="9" fill="#4338ca" text-anchor="middle">z_t ∈ {1..K}</text>
+
+  <line x1="262" y1="165" x2="284" y2="165" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+  <rect x="286" y="144" width="140" height="42" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="356" y="162" class="card-t" fill="#3730a3" text-anchor="middle">前向解码预测 ô_{t+k}</text>
+  <text x="356" y="177" class="mono" font-size="9" fill="#4338ca" text-anchor="middle">重构损失逼迫 z_t 编码变化</text>
+
+  <text x="66" y="208" class="card-s" fill="#3730a3">• 信息瓶颈（仅 4–8 个离散 Token）防止 z_t 死记背景像素，</text>
+  <text x="66" y="224" class="card-s" fill="#3730a3">  自动聚类出「伸手 / 抓起 / 旋转 / 倾倒」跨本体语义动作。</text>
+
+  <line x1="440" y1="176" x2="466" y2="176" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage B: VLA Pretraining + Real Action Head Alignment -->
+  <rect x="468" y="112" width="404" height="128" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="482" y="132" class="card-t" fill="#115e59">阶段 B：VLA 潜动作预训练 → 少量真机解码头对齐</text>
+
+  <rect x="482" y="144" width="174" height="42" rx="6" fill="#ffffff" stroke="#2dd4bf"/>
+  <text x="569" y="162" class="card-t" fill="#0f766e" text-anchor="middle">海量人手视频预训练</text>
+  <text x="569" y="177" class="mono" font-size="9" fill="#0d9488" text-anchor="middle">π_θ(z_t | o_t, ℓ) (无真机标注)</text>
+
+  <line x1="656" y1="165" x2="678" y2="165" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <rect x="680" y="144" width="178" height="42" rx="6" fill="#ffffff" stroke="#2dd4bf"/>
+  <text x="769" y="162" class="card-t" fill="#0f766e" text-anchor="middle">替换为真机动作头微调</text>
+  <text x="769" y="177" class="mono" font-size="9" fill="#0d9488" text-anchor="middle">50–200 条真机映射 ΔSE(3)</text>
+
+  <text x="482" y="208" class="card-s" fill="#115e59">• 数据杠杆：从 3,000+ 小时 Ego4D / YouTube 吸收物体物理交互</text>
+  <text x="482" y="224" class="card-s" fill="#115e59">• 工程风险：视角差（人眼头戴 vs 固定三脚架）与手爪形态差异。</text>
+
+  <!-- Bottom Section: Action-Conditioned Video World Model -->
+  <rect x="32" y="270" width="856" height="184" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <rect x="38" y="278" width="4" height="168" rx="2" fill="#d97706"/>
+  <text x="52" y="296" class="sec-t" fill="#9a3412">② 动作条件视频世界模型（World Model：UniSim / Cosmos / WorldEval）三大工程用途</text>
+
+  <!-- Core formula box -->
+  <rect x="52" y="308" width="820" height="28" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="462" y="326" class="mono" font-size="10.4" font-weight="700" fill="#9a3412" text-anchor="middle">世界模型动力学预测：p_ψ(o_{t+1:t+H} | o_{t-k:t}, a_{t:t+H})  ——  在像素/潜空间预演物理后果</text>
+
+  <rect x="52" y="346" width="262" height="94" rx="7" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="64" y="366" class="card-t" fill="#0369a1">1. 离线策略评测器（神经仿真）</text>
+  <text x="64" y="385" class="card-s">无需真机排队，把候选 VLA 接入</text>
+  <text x="64" y="401" class="card-s">世界模型 rollout 预测成功率排序，</text>
+  <text x="64" y="417" class="card-s">筛选 Top-3 Checkpoint 再上真机。</text>
+
+  <rect x="330" y="346" width="262" height="94" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="342" y="366" class="card-t" fill="#047857">2. 测试时规划（MPC / Best-of-N）</text>
+  <text x="342" y="385" class="card-s">VLA 采样 N=8 条候选动作块，</text>
+  <text x="342" y="401" class="card-s">世界模型推演未来帧 + 价值函数打分，</text>
+  <text x="342" y="417" class="card-s">择优执行（受限于 0.3–2s 生成延迟）。</text>
+
+  <rect x="608" y="346" width="264" height="94" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="620" y="366" class="card-t" fill="#be123c">3. 核心局限：物理幻觉校验</text>
+  <text x="620" y="385" class="card-s">长程 rollout (&gt;5s) 易出现物体凭空</text>
+  <text x="620" y="401" class="card-s">消失、穿模与重力违背；不可替代</text>
+  <text x="620" y="417" class="card-s">高保真刚体仿真与真机统计评测。</text>
+
+</svg>

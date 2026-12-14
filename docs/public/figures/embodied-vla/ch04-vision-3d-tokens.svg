@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="多视角视觉编码、3D 空间位置注入与 VLM 基座 Token 预算拆解图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">视觉编码、3D 空间几何注入与 VLM 基座 Token 预算架构</text>
+  <text x="32" y="55" class="sub">融合语义强项（SigLIP）与细粒度几何特征（DINOv2），显式注入深度/相机外参，并在 20ms–80ms 端侧预算内严控视觉 Token 总量。</text>
+
+  <!-- Left Column: Multi-view Inputs -->
+  <rect x="32" y="76" width="162" height="246" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="113" y="98" class="sec-t" text-anchor="middle">① 多视角传感输入</text>
+
+  <rect x="46" y="110" width="134" height="50" rx="7" fill="#ffffff" stroke="#7dd3fc"/>
+  <text x="113" y="130" class="card-t" fill="#0369a1" text-anchor="middle">全局顶视 RGB-D</text>
+  <text x="113" y="147" class="card-s mono" text-anchor="middle">224²–384² · 场景布局</text>
+
+  <rect x="46" y="170" width="134" height="50" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="113" y="190" class="card-t" fill="#047857" text-anchor="middle">腕部特写相机</text>
+  <text x="113" y="207" class="card-s mono" text-anchor="middle">抗遮挡 · 毫米对准</text>
+
+  <rect x="46" y="230" width="134" height="38" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="113" y="247" class="card-t" fill="#9a3412" text-anchor="middle">相机内外参 K, T_BC</text>
+  <text x="113" y="261" font-size="9.5" fill="#c2410c" text-anchor="middle">3D 射线与深度反投影</text>
+
+  <rect x="46" y="276" width="134" height="34" rx="7" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="113" y="297" class="card-t" fill="#3730a3" text-anchor="middle">本体 q_t + 指令 ℓ</text>
+
+  <!-- Arrows col1 -> col2 -->
+  <line x1="194" y1="154" x2="218" y2="154" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="194" y1="248" x2="218" y2="248" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- Middle Column: Dual Visual Encoder + 3D Injection -->
+  <rect x="220" y="76" width="234" height="246" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.4"/>
+  <text x="337" y="98" class="sec-t" fill="#3730a3" text-anchor="middle">② 双流视觉编码与 3D 注入</text>
+
+  <rect x="234" y="110" width="206" height="54" rx="7" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="337" y="130" class="card-t" fill="#3730a3" text-anchor="middle">SigLIP-SO400M（高层语义）</text>
+  <text x="337" y="148" class="card-s" fill="#4338ca" text-anchor="middle">开放词汇识别 · 图文对齐强</text>
+
+  <rect x="234" y="172" width="206" height="54" rx="7" fill="#f0fdfa" stroke="#2dd4bf"/>
+  <text x="337" y="192" class="card-t" fill="#0f766e" text-anchor="middle">DINOv2（细粒度空间几何）</text>
+  <text x="337" y="210" class="card-s" fill="#0d9488" text-anchor="middle">部件定位 · 深度/纹理不变性</text>
+
+  <rect x="234" y="234" width="206" height="74" rx="7" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="337" y="253" class="card-t" fill="#9a3412" text-anchor="middle">3D 空间位置编码注入</text>
+  <text x="337" y="271" class="card-s" fill="#c2410c" text-anchor="middle">• 3D-PE / Plücker Ray 射线嵌入</text>
+  <text x="337" y="287" class="card-s" fill="#c2410c" text-anchor="middle">• 点云编码器（DP3 / 3D-VLA）</text>
+  <text x="337" y="301" class="mono" font-size="9.2" fill="#9a3412" text-anchor="middle">通道拼接 → MLP / Perceiver 压缩</text>
+
+  <!-- Arrow col2 -> col3 -->
+  <line x1="454" y1="196" x2="478" y2="196" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+  <!-- Right Column: Token Compression & VLM Backbone -->
+  <rect x="480" y="76" width="408" height="246" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="684" y="98" class="sec-t" fill="#075985" text-anchor="middle">③ Token 压缩与 VLM 基座Prefill 延迟权衡</text>
+
+  <!-- Sequence diagram -->
+  <rect x="496" y="112" width="376" height="50" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="506" y="122" width="94" height="30" rx="5" fill="#0284c7"/>
+  <text x="553" y="141" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Cam1: 64–256t</text>
+  <rect x="606" y="122" width="94" height="30" rx="5" fill="#0d9488"/>
+  <text x="653" y="141" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Cam2: 64–256t</text>
+  <rect x="706" y="122" width="68" height="30" rx="5" fill="#d97706"/>
+  <text x="740" y="141" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">q_t: 1–8t</text>
+  <rect x="780" y="122" width="82" height="30" rx="5" fill="#6366f1"/>
+  <text x="821" y="141" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Text ℓ: 32t</text>
+
+  <!-- Comparison bars of VLM Backbones -->
+  <text x="498" y="182" class="card-t">典型 VLM 基座与端侧视觉 Token 开销对比（2 视角输入）</text>
+
+  <text x="498" y="204" class="mono" font-size="10" fill="#1e293b">PaliGemma-3B (π₀)</text>
+  <rect x="634" y="193" width="144" height="16" rx="3" fill="#0d9488"/>
+  <text x="784" y="205" class="mono" font-size="9.8" fill="#0f766e">512 tok · ~18ms</text>
+
+  <text x="498" y="230" class="mono" font-size="10" fill="#1e293b">SmolVLM-0.5B</text>
+  <rect x="634" y="219" width="52" height="16" rx="3" fill="#059669"/>
+  <text x="694" y="231" class="mono" font-size="9.8" fill="#047857">128 tok (PixelShuffle) · ~6ms</text>
+
+  <text x="498" y="256" class="mono" font-size="10" fill="#1e293b">Prismatic-7B (OpenVLA)</text>
+  <rect x="634" y="245" width="160" height="16" rx="3" fill="#4f46e5"/>
+  <text x="800" y="257" class="mono" font-size="9.6" fill="#4338ca">512t · ~48ms</text>
+
+  <text x="498" y="282" class="mono" font-size="10" fill="#1e293b">Qwen2.5-VL-7B (高分)</text>
+  <rect x="634" y="271" width="184" height="16" rx="3" fill="#e11d48"/>
+  <text x="824" y="283" class="mono" font-size="9.5" fill="#be123c">1024+t</text>
+
+  <rect x="496" y="295" width="376" height="18" rx="4" fill="#fffbeb"/>
+  <text x="684" y="307" font-size="9.4" font-weight="700" fill="#b45309" text-anchor="middle">多相机高分下 Prefill 为 O(N_v²)，须用 PixelShuffle 或 Token 剪枝</text>
+
+  <!-- Bottom Engineering Takeaways -->
+  <rect x="32" y="336" width="856" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="358" class="sec-t">④ 视觉-空间设计三条工程经验法则</text>
+
+  <rect x="48" y="370" width="264" height="70" rx="7" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="60" y="389" class="card-t" fill="#0369a1">1. 腕部相机决定接触成功率</text>
+  <text x="60" y="407" class="card-s">全局相机易被机械臂自身遮挡；增加</text>
+  <text x="60" y="423" class="card-s">手眼腕部视角通常带来 +15–30pp 增益。</text>
+
+  <rect x="328" y="370" width="264" height="70" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="340" y="389" class="card-t" fill="#047857">2. 避免过度数据增强破坏空间感</text>
+  <text x="340" y="407" class="card-s">RandomHorizontalFlip 会把左/右指令</text>
+  <text x="340" y="423" class="card-s">与镜像关节彻底翻转！仅做色度与微裁。</text>
+
+  <rect x="608" y="370" width="264" height="70" rx="7" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="620" y="389" class="card-t" fill="#b45309">3. 特征融合而非盲目堆分辨率</text>
+  <text x="620" y="407" class="card-s">224×224 双流（SigLIP+DINOv2）+ 3D</text>
+  <text x="620" y="423" class="card-s">位置编码往往优于单流 512×512。</text>
+
+</svg>

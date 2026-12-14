@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-label="端到端实战：SO-101 低成本开源 VLA 真机闭环与两轮 HG-DAgger 飞轮全周期账本">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="480" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">端到端实战：SO-101 双臂 12-DoF 开源 VLA 闭环复盘（45.0% → 87.5%）</text>
+  <text x="32" y="55" class="sub">以 LeRobot + SO-101 双臂（12-DoF）+ SmolVLA / π₀ 为贯通算例，完整串联 5 天装调、清洗、微调、异步部署与两轮 HG-DAgger 飞轮账本。</text>
+
+  <!-- 6-Stage End-to-End Walkthrough Ribbon -->
+  <!-- Stage 1 -->
+  <rect x="32" y="74" width="132" height="150" rx="9" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="44" y="84" width="54" height="18" rx="9" fill="#0284c7"/>
+  <text x="71" y="96" class="pill" fill="#ffffff">Day 1</text>
+  <text x="44" y="120" class="card-t" fill="#075985">1. 硬件装调</text>
+  <text x="44" y="139" class="card-s">• 双臂 12-DoF 主从</text>
+  <text x="44" y="155" class="card-s">• 顶视+双腕 3 路摄</text>
+  <text x="44" y="171" class="card-s">• 舵机零点与网格</text>
+  <text x="44" y="187" class="card-s">• L2 限位+硬急停</text>
+  <text x="44" y="210" class="mono" font-size="9.2" font-weight="700" fill="#0369a1">整机 ≈ $735</text>
+
+  <line x1="164" y1="149" x2="176" y2="149" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage 2 -->
+  <rect x="178" y="74" width="132" height="150" rx="9" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <rect x="190" y="84" width="54" height="18" rx="9" fill="#0d9488"/>
+  <text x="217" y="96" class="pill" fill="#ffffff">Day 2</text>
+  <text x="190" y="120" class="card-t" fill="#115e59">2. 采集清洗</text>
+  <text x="190" y="139" class="card-s">• LeRobot 30Hz</text>
+  <text x="190" y="155" class="card-s">• 采 100 条示范</text>
+  <text x="190" y="171" class="card-s">• 剔除坏轨 11 条</text>
+  <text x="190" y="187" class="card-s">• 裁静止帧 -21.4%</text>
+  <text x="190" y="210" class="mono" font-size="9.2" font-weight="700" fill="#0f766e">净入库 89 条</text>
+
+  <line x1="310" y1="149" x2="322" y2="149" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 3 -->
+  <rect x="324" y="74" width="132" height="150" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.4"/>
+  <rect x="336" y="84" width="54" height="18" rx="9" fill="#4f46e5"/>
+  <text x="363" y="96" class="pill" fill="#ffffff">Day 3</text>
+  <text x="336" y="120" class="card-t" fill="#3730a3">3. 微调与上机</text>
+  <text x="336" y="139" class="card-s">• SmolVLA / π₀</text>
+  <text x="336" y="155" class="card-s">• q01–q99 归一化</text>
+  <text x="336" y="171" class="card-s">• TRT P99 ≤24.2ms</text>
+  <text x="336" y="187" class="card-s">• 30Hz RTC 闭环</text>
+  <text x="336" y="210" class="mono" font-size="9.2" font-weight="700" fill="#4338ca">R0 盲测 45.0%</text>
+
+  <line x1="456" y1="149" x2="468" y2="149" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+
+  <!-- Stage 4 -->
+  <rect x="470" y="74" width="132" height="150" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <rect x="482" y="84" width="54" height="18" rx="9" fill="#d97706"/>
+  <text x="509" y="96" class="pill" fill="#ffffff">Day 4</text>
+  <text x="482" y="120" class="card-t" fill="#9a3412">4. 飞轮 Round 1</text>
+  <text x="482" y="139" class="card-s">• 拆解 22 次失败</text>
+  <text x="482" y="155" class="card-s">• +35 条边缘纠偏</text>
+  <text x="482" y="171" class="card-s">• 2:1 权重混训</text>
+  <text x="482" y="187" class="card-s">• 累计 124 净轨</text>
+  <text x="482" y="210" class="mono" font-size="9.2" font-weight="700" fill="#c2410c">盲测升至 72.5%</text>
+
+  <line x1="602" y1="149" x2="614" y2="149" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- Stage 5 -->
+  <rect x="616" y="74" width="132" height="150" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="628" y="84" width="54" height="18" rx="9" fill="#059669"/>
+  <text x="655" y="96" class="pill" fill="#ffffff">Day 5</text>
+  <text x="628" y="120" class="card-t" fill="#065f46">5. 飞轮 Round 2</text>
+  <text x="628" y="139" class="card-s">• +26 条交接纠偏</text>
+  <text x="628" y="155" class="card-s">• 覆盖回退与入盘</text>
+  <text x="628" y="171" class="card-s">• 累计 150 净轨</text>
+  <text x="628" y="187" class="card-s">• 算力总计 &lt;$25</text>
+  <text x="628" y="210" class="mono" font-size="9.2" font-weight="700" fill="#047857">总增量仅 61 条</text>
+
+  <line x1="748" y1="149" x2="760" y2="149" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-emerald)"/>
+
+  <!-- Stage 6 -->
+  <rect x="762" y="74" width="126" height="150" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <rect x="774" y="84" width="54" height="18" rx="9" fill="#7c3aed"/>
+  <text x="801" y="96" class="pill" fill="#ffffff">封版验收</text>
+  <text x="774" y="120" class="card-t" fill="#5b21b6">6. 统计过闸</text>
+  <text x="774" y="139" class="card-s">• 网格 N_ep=40</text>
+  <text x="774" y="155" class="card-s">• 35/40 (87.5%)</text>
+  <text x="774" y="171" class="card-s">• 95% Wilson CI</text>
+  <text x="774" y="187" class="card-s">  [73.9%, 94.5%]</text>
+  <text x="774" y="210" class="mono" font-size="9.2" font-weight="700" fill="#6d28d9">McNemar p&lt;0.001</text>
+
+  <!-- Bottom Panel: Quantified Ledger Progress Bars -->
+  <rect x="32" y="242" width="856" height="222" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="266" class="sec-t">端到端真机演进账本（SO-101 双臂桌面分拣叠放 · N_ep = 40 固定网格盲测）</text>
+
+  <!-- Bar 1: R0 Raw Uncleaned -->
+  <text x="48" y="298" class="card-t">R0-Raw（100 条未清洗 + 同步阻塞）</text>
+  <rect x="318" y="284" width="400" height="20" rx="4" fill="#f1f5f9"/>
+  <rect x="318" y="284" width="110" height="20" rx="4" fill="#94a3b8"/>
+  <text x="728" y="298" class="mono" font-size="10.2" font-weight="700" fill="#64748b">27.5% (11/40)</text>
+
+  <!-- Bar 2: R0 Cleaned + Async RTC -->
+  <text x="48" y="332" class="card-t" fill="#0369a1">Round 0（89 条清洗 + q01–q99 + RTC）</text>
+  <rect x="318" y="318" width="400" height="20" rx="4" fill="#f1f5f9"/>
+  <rect x="318" y="318" width="180" height="20" rx="4" fill="#0284c7"/>
+  <text x="728" y="332" class="mono" font-size="10.2" font-weight="700" fill="#0369a1">45.0% (18/40)</text>
+
+  <!-- Bar 3: R1 HG-DAgger -->
+  <text x="48" y="366" class="card-t" fill="#0f766e">Round 1（+35 条边缘对位 HG-DAgger）</text>
+  <rect x="318" y="352" width="400" height="20" rx="4" fill="#f1f5f9"/>
+  <rect x="318" y="352" width="290" height="20" rx="4" fill="#0d9488"/>
+  <text x="728" y="366" class="mono" font-size="10.2" font-weight="700" fill="#0f766e">72.5% (29/40)</text>
+
+  <!-- Bar 4: R2 HG-DAgger -->
+  <text x="48" y="400" class="card-t" fill="#065f46">Round 2（+26 条交接回退纠偏 · 终版）</text>
+  <rect x="318" y="386" width="400" height="20" rx="4" fill="#f1f5f9"/>
+  <rect x="318" y="386" width="350" height="20" rx="4" fill="#059669"/>
+  <text x="728" y="400" class="mono" font-size="10.2" font-weight="700" fill="#059669">87.5% (35/40 · +42.5pp)</text>
+
+  <!-- Summary takeaway bar -->
+  <rect x="48" y="422" width="824" height="28" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="460" y="440" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">全书核心结论：真机落地不是「炼出一个完美大模型」，而是把数据清洗、分位数对齐、RTC 异步控制、安全包络与 HG-DAgger 飞轮拧成一体！</text>
+
+</svg>

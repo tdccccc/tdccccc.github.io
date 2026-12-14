@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-label="同步阻塞执行、时间集成与实时异步动作块拼接 RTC 对比时序图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="480" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">动作分块、时间集成与实时异步执行（Real-Time Chunking, RTC）</text>
+  <text x="32" y="55" class="sub">当单次 VLA 推理耗时 T_infer &gt; Δt_exec 时，同步执行产生停顿台阶，朴素异步引发拼接跳变；RTC 通过前瞻冻结 + 引导补全实现零停顿光滑过渡。</text>
+
+  <!-- Track 1: Synchronous Blocking (Stop-and-Go) -->
+  <rect x="32" y="72" width="856" height="106" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>
+  <rect x="38" y="80" width="4" height="90" rx="2" fill="#e11d48"/>
+  <text x="52" y="98" class="sec-t" fill="#9f1239">① 同步阻塞分块执行：每消耗完 s_exec 步被迫原地冻结等待推理（顿挫感强）</text>
+
+  <!-- Timeline blocks -->
+  <rect x="52" y="112" width="150" height="28" rx="4" fill="#64748b"/>
+  <text x="127" y="130" class="mono" font-size="9.8" font-weight="700" fill="#ffffff" text-anchor="middle">Chunk 1 执行 (s_exec)</text>
+
+  <rect x="204" y="112" width="96" height="28" rx="4" fill="#e11d48"/>
+  <text x="252" y="130" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">停顿等推理 d_inf</text>
+
+  <rect x="302" y="112" width="150" height="28" rx="4" fill="#64748b"/>
+  <text x="377" y="130" class="mono" font-size="9.8" font-weight="700" fill="#ffffff" text-anchor="middle">Chunk 2 执行 (s_exec)</text>
+
+  <rect x="454" y="112" width="96" height="28" rx="4" fill="#e11d48"/>
+  <text x="502" y="130" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">停顿等推理 d_inf</text>
+
+  <rect x="552" y="112" width="150" height="28" rx="4" fill="#64748b"/>
+  <text x="627" y="130" class="mono" font-size="9.8" font-weight="700" fill="#ffffff" text-anchor="middle">Chunk 3 执行</text>
+
+  <rect x="716" y="112" width="156" height="54" rx="6" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="794" y="132" font-size="10.2" font-weight="700" fill="#be123c" text-anchor="middle">物理后果</text>
+  <text x="794" y="149" font-size="9.5" fill="#9f1239" text-anchor="middle">频繁启停 + 速度归零</text>
+  <text x="794" y="161" font-size="9.5" fill="#9f1239" text-anchor="middle">接抛/动态物体必然失手</text>
+
+  <text x="52" y="162" class="card-s" fill="#881337">若 T_infer = 80ms、50Hz 控制，则 d_inf = ⌈80/20⌉ = 4 步；每段执行后都硬停 80ms，机械臂一顿一顿。</text>
+
+  <!-- Track 2: Real-Time Chunking (RTC Async Inpainting) -->
+  <rect x="32" y="190" width="856" height="162" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="38" y="198" width="4" height="146" rx="2" fill="#0d9488"/>
+  <text x="52" y="216" class="sec-t" fill="#115e59">② 实时异步分块（RTC）：推理与执行并行 + 前 d_inf 步前缀硬约束 + 软过渡权重 W(i)</text>
+  <rect x="696" y="200" width="178" height="20" rx="10" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="785" y="214" class="pill" fill="#115e59">d_inf ≤ s_exec ≤ H − d_inf</text>
+
+  <!-- Robot execution track -->
+  <text x="52" y="246" class="mono" font-size="10" font-weight="700" fill="#0f766e">真机 50Hz 队列</text>
+  <rect x="156" y="232" width="160" height="24" rx="4" fill="#0284c7"/>
+  <text x="236" y="248" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">Chunk 1: a_0..a_{s-1}</text>
+  <rect x="318" y="232" width="86" height="24" rx="4" fill="#0d9488"/>
+  <text x="361" y="248" class="mono" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle">前缀冻结 d_inf</text>
+  <rect x="406" y="232" width="110" height="24" rx="4" fill="#10b981"/>
+  <text x="461" y="248" class="mono" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle">平滑融合区 W(i)</text>
+  <rect x="518" y="232" width="186" height="24" rx="4" fill="#059669"/>
+  <text x="611" y="248" class="mono" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">Chunk 2 新规划轨迹（无缝接管）</text>
+
+  <!-- Async GPU inference track -->
+  <text x="52" y="286" class="mono" font-size="10" font-weight="700" fill="#4338ca">GPU 异步推理</text>
+  <rect x="318" y="272" width="86" height="24" rx="4" fill="#6366f1"/>
+  <text x="361" y="288" class="mono" font-size="9.2" font-weight="700" fill="#ffffff" text-anchor="middle">推理 Chunk 2</text>
+  <line x1="318" y1="256" x2="318" y2="272" stroke="#4f46e5" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="404" y1="272" x2="404" y2="258" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-emerald)"/>
+  <text x="412" y="288" class="card-s" fill="#0f766e">← 推理落盘瞬间，已消费掉 d_inf 步，新块与前 d_inf 步连续对齐！</text>
+
+  <!-- RTC weight decay mini formula bar -->
+  <rect x="52" y="310" width="820" height="30" rx="6" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="462" y="329" class="mono" font-size="10" fill="#115e59" text-anchor="middle">RTC 推理期引导：对前 d_inf 步置权重 W=1（完全锁定已执行段），对 [d_inf, H−s_exec] 施加指数衰减软引导，显著降低切换 Jerk</text>
+
+  <!-- Bottom Row: Temporal Ensembling vs RTC Comparison -->
+  <rect x="32" y="364" width="420" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="386" class="sec-t" fill="#0369a1">③ 时间集成（Temporal Ensembling · ACT）</text>
+  <text x="48" y="407" class="mono" font-size="9.8" fill="#0284c7">ā_t = Σ_i w_i · a_t^(i),   w_i = exp(-m · i)</text>
+  <text x="48" y="427" class="card-s">• 优点：实现简单，大幅削弱单步抖动。</text>
+  <text x="48" y="445" class="card-s">• 致命缺点：遇到双峰策略（左绕/右绕）加权平均会撞障碍！</text>
+
+  <rect x="468" y="364" width="420" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="484" y="386" class="sec-t" fill="#065f46">④ 异步 RTC 相对朴素异步的核心优势</text>
+  <text x="484" y="407" class="card-s">• 保留单峰模式一致性：不跨多模态平均，杜绝「均值撞障」。</text>
+  <text x="484" y="427" class="card-s">• 无需重训模型（Training-Free 引导）即可降低切换加速度尖峰 60%+。</text>
+  <text x="484" y="445" class="card-s">• 与第 17 章下方交互实验联动，可实时调节 T_infer 与 s_exec。</text>
+
+</svg>

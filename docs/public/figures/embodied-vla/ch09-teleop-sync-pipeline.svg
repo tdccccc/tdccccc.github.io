@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="真机遥操作采集系统、手眼标定与多路传感器毫秒级时钟同步流水线图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">真机遥操作采集：硬件拓扑、手眼标定与毫秒级多源同步</text>
+  <text x="32" y="55" class="sub">高质量真机轨迹的底线：相机外参重投影误差 &lt; 1px，图像/关节/力矩端到端时钟偏移 |Δt| &lt; 5ms，杜绝「因果倒置」脏样本。</text>
+
+  <!-- Left: Teleoperation Modalities -->
+  <rect x="32" y="72" width="234" height="232" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="149" y="95" class="sec-t" text-anchor="middle">① 主流遥操作输入前端</text>
+
+  <rect x="46" y="108" width="206" height="54" rx="7" fill="#ffffff" stroke="#7dd3fc"/>
+  <text x="58" y="126" class="card-t" fill="#0369a1">同构主从臂（ALOHA / GELLO）</text>
+  <text x="58" y="143" class="card-s">零 IK 奇异 · 50Hz 力反馈直观</text>
+  <text x="58" y="156" class="mono" font-size="9" fill="#0284c7">SO-101 整套 &lt; $300</text>
+
+  <rect x="46" y="170" width="206" height="54" rx="7" fill="#ffffff" stroke="#a5b4fc"/>
+  <text x="58" y="188" class="card-t" fill="#4338ca">VR 手柄 / 外骨骼（Quest / AVP）</text>
+  <text x="58" y="205" class="card-s">支持人形双臂+灵巧手重定向</text>
+  <text x="58" y="218" class="mono" font-size="9" fill="#4f46e5">需实时 IK 滤波与自碰撞检查</text>
+
+  <rect x="46" y="232" width="206" height="58" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="58" y="250" class="card-t" fill="#047857">手持无臂夹爪（UMI / FastUMI）</text>
+  <text x="58" y="267" class="card-s">GoPro + SLAM 摆脱本体约束</text>
+  <text x="58" y="281" class="mono" font-size="9" fill="#059669">野外采集效率 3×–5×</text>
+
+  <!-- Arrow -> Sync Core -->
+  <line x1="266" y1="188" x2="294" y2="188" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Middle: Hardware Trigger & PTP Time Sync -->
+  <rect x="296" y="72" width="322" height="232" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="457" y="95" class="sec-t" fill="#115e59" text-anchor="middle">② 硬件触发 + PTP 时钟总线（&lt; 5ms 对齐）</text>
+
+  <!-- Timeline tracks inside sync box -->
+  <rect x="312" y="110" width="290" height="128" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <!-- Vertical sync pulse lines -->
+  <line x1="386" y1="116" x2="386" y2="232" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="462" y1="116" x2="462" y2="232" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="538" y1="116" x2="538" y2="232" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <text x="320" y="134" class="mono" font-size="9.5" font-weight="700" fill="#0369a1">Cam 30Hz</text>
+  <rect x="380" y="124" width="12" height="14" rx="2" fill="#0284c7"/>
+  <rect x="456" y="124" width="12" height="14" rx="2" fill="#0284c7"/>
+  <rect x="532" y="124" width="12" height="14" rx="2" fill="#0284c7"/>
+
+  <text x="320" y="166" class="mono" font-size="9.5" font-weight="700" fill="#047857">Joint 200Hz</text>
+  <circle cx="386" cy="162" r="3" fill="#059669"/>
+  <circle cx="405" cy="162" r="2.2" fill="#a7f3d0"/>
+  <circle cx="424" cy="162" r="2.2" fill="#a7f3d0"/>
+  <circle cx="443" cy="162" r="2.2" fill="#a7f3d0"/>
+  <circle cx="462" cy="162" r="3" fill="#059669"/>
+  <circle cx="481" cy="162" r="2.2" fill="#a7f3d0"/>
+  <circle cx="500" cy="162" r="2.2" fill="#a7f3d0"/>
+  <circle cx="519" cy="162" r="2.2" fill="#a7f3d0"/>
+  <circle cx="538" cy="162" r="3" fill="#059669"/>
+
+  <text x="320" y="198" class="mono" font-size="9.5" font-weight="700" fill="#b45309">Action Cmd</text>
+  <rect x="382" y="188" width="14" height="14" rx="2" fill="#d97706"/>
+  <rect x="458" y="188" width="14" height="14" rx="2" fill="#d97706"/>
+  <rect x="534" y="188" width="14" height="14" rx="2" fill="#d97706"/>
+
+  <text x="457" y="224" class="mono" font-size="9.2" fill="#0f766e" text-anchor="middle">t_k (PTP/GPIO 锁相，统一重采样 30/50Hz)</text>
+
+  <rect x="312" y="248" width="290" height="44" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="457" y="266" font-size="10.2" font-weight="700" fill="#be123c" text-anchor="middle">避坑：USB 曝光漂移 80ms → 观测滞后于动作</text>
+  <text x="457" y="282" font-size="9.6" fill="#9f1239" text-anchor="middle">模型学到「动作已发生后图像才变化」的虚假因果</text>
+
+  <!-- Arrow -> Calibration & Storage -->
+  <line x1="618" y1="188" x2="646" y2="188" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+  <!-- Right: Hand-Eye Calibration & Ingestion -->
+  <rect x="648" y="72" width="240" height="232" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.4"/>
+  <text x="768" y="95" class="sec-t" fill="#3730a3" text-anchor="middle">③ 手眼标定与元数据冻结</text>
+
+  <rect x="662" y="110" width="212" height="72" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="674" y="129" class="card-t" fill="#3730a3">ChArUco 手眼标定 AX = XB</text>
+  <text x="674" y="147" class="card-s">• 采集 15–25 组多姿态角点</text>
+  <text x="674" y="163" class="card-s">• 验收：重投影 &lt; 1px，平移 &lt; 2mm</text>
+
+  <rect x="662" y="192" width="212" height="98" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="674" y="211" class="card-t" fill="#3730a3">采集会话强绑定元数据</text>
+  <text x="674" y="229" class="card-s">• 相机序列号 / 内参 K / 外参 T</text>
+  <text x="674" y="246" class="card-s">• 机械臂 URDF 哈希 / 零点偏置</text>
+  <text x="674" y="263" class="card-s">• 采集员 ID / 场景照明 / 成功标记</text>
+  <text x="674" y="280" class="mono" font-size="9.2" fill="#4338ca">→ 零拷贝落盘 LeRobot v2/v3</text>
+
+  <!-- Bottom Bandwidth & Storage Ledger -->
+  <rect x="32" y="318" width="856" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="341" class="sec-t">④ 3 视角 640×480@30Hz 遥操作采集带宽与存储账本（单台双臂工作站）</text>
+
+  <rect x="48" y="354" width="254" height="90" rx="7" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="62" y="374" class="card-t" fill="#0369a1">原始未压缩流（内存/USB 总线）</text>
+  <text x="62" y="394" class="mono" font-size="10.5" font-weight="700" fill="#0284c7">3 × 640×480×3B × 30 ≈ 83 MB/s</text>
+  <text x="62" y="413" class="card-s">需分挂独立 USB 3.2 控制器，</text>
+  <text x="62" y="429" class="card-s">避免共享 Hub 带宽引发丢帧。</text>
+
+  <rect x="318" y="354" width="268" height="90" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="332" y="374" class="card-t" fill="#047857">硬件 H.265 / AV1 压缩后（LeRobot）</text>
+  <text x="332" y="394" class="mono" font-size="10.5" font-weight="700" fill="#059669">~1.2 MB/s（压缩比 ≈ 70×）</text>
+  <text x="332" y="413" class="card-s">1,000 条 30s 轨迹 ≈ 36 GB MP4，</text>
+  <text x="332" y="429" class="card-s">Parquet 状态/动作仅占 ~0.6 GB。</text>
+
+  <rect x="602" y="354" width="270" height="90" rx="7" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="616" y="374" class="card-t" fill="#9a3412">采集成本与人工吞吐估算</text>
+  <text x="616" y="394" class="mono" font-size="10.5" font-weight="700" fill="#d97706">有效率 ~60–75% · ~40 条/人·小时</text>
+  <text x="616" y="413" class="card-s">复位+失败重录占 30% 时间；</text>
+  <text x="616" y="429" class="card-s">按 1000 条计约需 25 人时真机工时。</text>
+
+</svg>

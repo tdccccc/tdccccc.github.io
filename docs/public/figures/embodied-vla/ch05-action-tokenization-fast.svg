@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="离散动作 Token 化对比：均匀分箱瓶颈与 FAST 频域 DCT+BPE 压缩机制">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">离散动作 Token 化：从逐维均匀分箱到频域压缩（FAST）</text>
+  <text x="32" y="55" class="sub">高频率控制下相邻帧高度相关，逐帧分箱不仅序列爆炸，还会导致边际信息熵塌陷；FAST 借 DCT 频域稀疏性 + BPE 实现 5×–10× 压缩。</text>
+
+  <!-- Top Row: Uniform Binning Problem (RT-2 / OpenVLA) -->
+  <rect x="32" y="72" width="856" height="122" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>
+  <rect x="38" y="80" width="4" height="106" rx="2" fill="#e11d48"/>
+  <text x="52" y="98" class="sec-t" fill="#9f1239">① 逐维均匀分箱（256 Bins · RT-2 / OpenVLA）：高频动作块下遭遇「复制前值」退化</text>
+  <rect x="738" y="82" width="136" height="20" rx="10" fill="#ffe4e6" stroke="#fda4af"/>
+  <text x="806" y="96" class="pill" fill="#be123c">H=50, d=7 → 350 tok</text>
+
+  <!-- Time-domain smooth wave with redundant tokens -->
+  <rect x="52" y="110" width="236" height="72" rx="7" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="64" y="126" font-size="10.2" font-weight="700" fill="#334155">50Hz 连续关节轨迹 q(t)</text>
+  <path d="M 64 166 C 110 162, 160 132, 224 134 C 250 135, 266 142, 276 144" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+  <circle cx="96" cy="160" r="2.8" fill="#e11d48"/>
+  <circle cx="114" cy="155" r="2.8" fill="#e11d48"/>
+  <circle cx="132" cy="149" r="2.8" fill="#e11d48"/>
+  <circle cx="150" cy="143" r="2.8" fill="#e11d48"/>
+  <text x="170" y="175" class="mono" font-size="9.2" fill="#be123c" text-anchor="middle">相邻 Δt=20ms 变化极小</text>
+
+  <line x1="288" y1="146" x2="314" y2="146" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arr-rose)"/>
+
+  <rect x="316" y="110" width="278" height="72" rx="7" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="328" y="128" class="card-t" fill="#9f1239">自回归逐帧离散 Token 序列</text>
+  <text x="328" y="148" class="mono" font-size="10" fill="#be123c">[128, 128, 129, 129, 129, 130, 130, ...]</text>
+  <text x="328" y="168" class="card-s" fill="#881337">• 350 个解码步在端侧耗时 &gt;400ms</text>
+
+  <line x1="594" y1="146" x2="620" y2="146" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arr-rose)"/>
+
+  <rect x="622" y="110" width="252" height="72" rx="7" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="634" y="128" class="card-t" fill="#9f1239">核心病理：零梯度陷阱</text>
+  <text x="634" y="146" class="card-s" fill="#881337">预测 a_t ≈ a_{t-1} 即可把 CE Loss 降到</text>
+  <text x="634" y="162" class="card-s" fill="#881337">极低，模型学成「原地复制机」导致卡死。</text>
+
+  <!-- Middle Row: FAST Frequency-Space Action Sequence Tokenization Pipeline -->
+  <rect x="32" y="206" width="856" height="162" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="38" y="214" width="4" height="146" rx="2" fill="#0d9488"/>
+  <text x="52" y="232" class="sec-t" fill="#115e59">② FAST（Frequency-space Action Sequence Tokenization）：DCT 频域稀疏化 + 量化 + BPE</text>
+  <rect x="720" y="216" width="154" height="20" rx="10" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="797" y="230" class="pill" fill="#115e59">350 tok → 35–60 tok (7×)</text>
+
+  <!-- 4 Pipeline Steps -->
+  <!-- Step 1 -->
+  <rect x="52" y="248" width="176" height="106" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="140" y="266" class="card-t" fill="#0f766e" text-anchor="middle">Step 1: 分位数归一化</text>
+  <text x="140" y="284" class="mono" font-size="9.5" fill="#0d9488" text-anchor="middle">a ∈ ℝ^{H×d} → [-1, 1]</text>
+  <text x="140" y="302" class="card-s" text-anchor="middle">使用 q01–q99 截断</text>
+  <text x="140" y="318" class="card-s" text-anchor="middle">防止遥操作偶发毛刺</text>
+  <text x="140" y="334" class="card-s" text-anchor="middle">压扁有效动态量程</text>
+
+  <line x1="228" y1="301" x2="250" y2="301" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 2 -->
+  <rect x="252" y="248" width="196" height="106" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="350" y="266" class="card-t" fill="#0f766e" text-anchor="middle">Step 2: 逐维 1D DCT-II</text>
+  <!-- Mini spectrum bar chart -->
+  <rect x="274" y="280" width="14" height="40" rx="2" fill="#0d9488"/>
+  <rect x="294" y="294" width="14" height="26" rx="2" fill="#14b8a6"/>
+  <rect x="314" y="305" width="14" height="15" rx="2" fill="#2dd4bf"/>
+  <rect x="334" y="312" width="14" height="8" rx="2" fill="#5eead4"/>
+  <rect x="354" y="317" width="14" height="3" rx="2" fill="#cbd5e1"/>
+  <rect x="374" y="318" width="14" height="2" rx="2" fill="#cbd5e1"/>
+  <rect x="394" y="318" width="14" height="2" rx="2" fill="#cbd5e1"/>
+  <line x1="268" y1="320" x2="424" y2="320" stroke="#64748b" stroke-width="1"/>
+  <text x="350" y="336" class="card-s" text-anchor="middle">95% 能量集中在前 15% 低频</text>
+  <text x="350" y="349" class="mono" font-size="9" fill="#0d9488" text-anchor="middle">高频系数趋近于 0</text>
+
+  <line x1="448" y1="301" x2="470" y2="301" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 3 -->
+  <rect x="472" y="248" width="186" height="106" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="565" y="266" class="card-t" fill="#0f766e" text-anchor="middle">Step 3: 缩放取整 + BPE</text>
+  <text x="565" y="285" class="mono" font-size="9.5" fill="#0d9488" text-anchor="middle">c_q = round(γ · c)</text>
+  <text x="565" y="303" class="card-s" text-anchor="middle">列优先展平（低频优先）</text>
+  <text x="565" y="319" class="card-s" text-anchor="middle">BPE 将大量连续 0 合并</text>
+  <text x="565" y="335" class="card-s" text-anchor="middle">词表 K=1024–2048 映射</text>
+
+  <line x1="658" y1="301" x2="680" y2="301" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 4 -->
+  <rect x="682" y="248" width="192" height="106" rx="7" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="778" y="266" class="card-t" fill="#3730a3" text-anchor="middle">Step 4: AR 训练与 IDCT</text>
+  <text x="778" y="285" class="card-s" fill="#4338ca" text-anchor="middle">直接复用标准 VLM CE Loss</text>
+  <text x="778" y="302" class="card-s" fill="#4338ca" text-anchor="middle">推理：BPE 反查 → 反量化</text>
+  <text x="778" y="319" class="card-s" fill="#4338ca" text-anchor="middle">→ 1D IDCT 恢复 50Hz 轨迹</text>
+  <text x="778" y="338" class="mono" font-size="9.3" fill="#3730a3" text-anchor="middle">RMSE &lt; 0.015 (反归一化)</text>
+
+  <!-- Bottom Comparison Strip -->
+  <rect x="32" y="380" width="856" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="402" class="sec-t">③ 离散 Token 化与连续动作头工程选型速查</text>
+  <text x="48" y="424" class="card-s">• <tspan font-weight="700" fill="#0f766e">FAST 优势：</tspan>训练收敛速度比 Flow Matching 快 3×–5×，天然与图文 VQA 共享标准交叉熵损失（如 π₀-FAST）。</text>
+  <text x="48" y="443" class="card-s">• <tspan font-weight="700" fill="#b45309">FAST 局限：</tspan>仍为自回归串行解码（35–60 步 ≈ 80–150ms），且高频微接触细节不如连续 Flow Matching 专家（第 6 章）。</text>
+
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="ROS 2 零拷贝通信、云边端协同与 1kHz 底层阻抗控制器分层集成图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">机器人通信中间件（ROS 2 / DDS）、云边协同与 1kHz 底层控制器</text>
+  <text x="32" y="55" class="sub">把非实时大模型推理与硬实时（PREEMPT_RT）底层伺服物理隔离：大图像走共享内存零拷贝，控制链路设心跳看门狗防断网失控。</text>
+
+  <!-- Layer 1: Cloud / Local GPU Inference Node -->
+  <rect x="32" y="74" width="246" height="252" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.4"/>
+  <rect x="46" y="86" width="110" height="20" rx="10" fill="#4f46e5"/>
+  <text x="101" y="100" class="pill" fill="#ffffff">AI 推理节点 (非实时)</text>
+  <text x="46" y="126" class="sec-t" fill="#3730a3">VLA 策略服务端</text>
+
+  <rect x="46" y="140" width="218" height="58" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="58" y="158" class="card-t" fill="#3730a3">GPU TensorRT / OpenPI Server</text>
+  <text x="58" y="175" class="card-s">• 输入最新观测 + 本体状态</text>
+  <text x="58" y="190" class="card-s">• 产出带时间戳动作块 a_{t:t+H}</text>
+
+  <rect x="46" y="208" width="218" height="54" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="58" y="226" class="card-t" fill="#3730a3">QoS 通信配置（关键！）</text>
+  <text x="58" y="243" class="mono" font-size="9.3" fill="#4338ca">BEST_EFFORT · KEEP_LAST(1)</text>
+  <text x="58" y="256" class="card-s">宁丢旧帧，绝不积压过时画面</text>
+
+  <rect x="46" y="272" width="218" height="42" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="155" y="290" font-size="10" font-weight="700" fill="#9a3412" text-anchor="middle">通信选型：单机 Iceoryx 零拷贝</text>
+  <text x="155" y="305" font-size="9.5" fill="#c2410c" text-anchor="middle">跨机：有线千兆 + Zenoh / gRPC</text>
+
+  <!-- Bidirectional Transport Arrows -->
+  <line x1="278" y1="168" x2="322" y2="168" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <text x="300" y="159" class="mono" font-size="8.8" fill="#4338ca" text-anchor="middle">a_chunk</text>
+  <line x1="322" y1="224" x2="278" y2="224" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="300" y="216" class="mono" font-size="8.8" fill="#0369a1" text-anchor="middle">o_t, q_t</text>
+
+  <!-- Layer 2: Edge Control Bridge (50Hz Action Queue + Watchdog) -->
+  <rect x="324" y="74" width="270" height="252" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="338" y="86" width="126" height="20" rx="10" fill="#0d9488"/>
+  <text x="401" y="100" class="pill" fill="#ffffff">边缘实时桥 (50–100Hz)</text>
+  <text x="338" y="126" class="sec-t" fill="#115e59">动作队列、插值与看门狗</text>
+
+  <rect x="338" y="140" width="242" height="58" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="350" y="158" class="card-t" fill="#0f766e">RTC 动作消费与样条插值器</text>
+  <text x="350" y="175" class="card-s">• 50Hz 离散点 → 1000Hz 光滑轨迹</text>
+  <text x="350" y="190" class="card-s">• 消除阶梯指令引起的高频共振</text>
+
+  <rect x="338" y="208" width="242" height="54" rx="7" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="350" y="226" class="card-t" fill="#be123c">心跳看门狗（Watchdog）</text>
+  <text x="350" y="243" class="card-s" fill="#9f1239">• 推理超时 &gt; 150ms 或断网即触发</text>
+  <text x="350" y="256" class="card-s" fill="#9f1239">• 平滑减速至零速悬停（Hold Pose）</text>
+
+  <rect x="338" y="272" width="242" height="42" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="459" y="290" class="mono" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Linux PREEMPT_RT + CPU 核隔离</text>
+  <text x="459" y="305" font-size="9.3" fill="#475569" text-anchor="middle">确保 1ms 周期抖动 Jitter &lt; 50μs</text>
+
+  <!-- Arrow to Layer 3 -->
+  <line x1="594" y1="198" x2="634" y2="198" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="614" y="188" class="mono" font-size="8.8" fill="#b45309" text-anchor="middle">1kHz</text>
+
+  <!-- Layer 3: Low-Level Servo / Impedance Control (1kHz) -->
+  <rect x="636" y="74" width="252" height="252" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <rect x="650" y="86" width="128" height="20" rx="10" fill="#d97706"/>
+  <text x="714" y="100" class="pill" fill="#ffffff">底层伺服层 (1000Hz)</text>
+  <text x="650" y="126" class="sec-t" fill="#9a3412">力位混合与阻抗控制器</text>
+
+  <rect x="650" y="140" width="224" height="72" rx="7" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="662" y="158" class="card-t" fill="#9a3412">笛卡尔/关节阻抗控制律</text>
+  <text x="662" y="177" class="mono" font-size="9.5" font-weight="700" fill="#c2410c">τ = Jᵀ[K_p(x_d−x) − K_d·ẋ] + g(q)</text>
+  <text x="662" y="196" class="card-s">• 接触桌面/插孔时柔顺卸力防过载</text>
+
+  <rect x="650" y="222" width="224" height="92" rx="7" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="662" y="241" class="card-t" fill="#9a3412">总线接口（EtherCAT / FCI / CAN）</text>
+  <text x="662" y="259" class="card-s">• Franka FCI：硬 1kHz UDP 闭环</text>
+  <text x="662" y="275" class="card-s">• UR5e RTDE：500Hz 实时伺服</text>
+  <text x="662" y="291" class="card-s">• SO-101 串口舵机：50–100Hz 反馈</text>
+  <text x="662" y="306" class="mono" font-size="9" fill="#b45309">力矩超阈立刻触发硬件伺服抱闸</text>
+
+  <!-- Bottom: 3 Deployment Topologies -->
+  <rect x="32" y="340" width="856" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="362" class="sec-t">云-边-端三种物理部署拓扑权衡</text>
+
+  <rect x="48" y="374" width="264" height="72" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="60" y="393" class="card-t" fill="#065f46">1. 全端侧机载（Orin / Thor）</text>
+  <text x="60" y="411" class="card-s">零网络抖动、断网可用、最高安全性；</text>
+  <text x="60" y="427" class="card-s">受限于功耗（60–130W），适配 ≤3B 模型。</text>
+
+  <rect x="328" y="374" width="264" height="72" rx="7" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="340" y="393" class="card-t" fill="#0369a1">2. 局域网边缘盒（4090 / A100）</text>
+  <text x="340" y="411" class="card-s">有线 LAN RTT &lt; 2ms，可跑 7B+ 模型；</text>
+  <text x="340" y="427" class="card-s">科研与工厂固定工位最主流方案。</text>
+
+  <rect x="608" y="374" width="264" height="72" rx="7" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="620" y="393" class="card-t" fill="#be123c">3. 公网云端直控（仅限 System 2）</text>
+  <text x="620" y="411" class="card-s">公网 RTT 30–150ms 且尾延迟不可控；</text>
+  <text x="620" y="427" class="card-s"><tspan font-weight="700">严禁</tspan>公网云端直接下发 50Hz 底层动作！</text>
+
+</svg>

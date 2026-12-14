@@ -63,4 +63,16 @@ export const books: BookItem[] = [
     stats: ['6 篇 25 章', '4 专题', '28 机制图', '3 交互实验'],
     featured: true,
   },
+  {
+    id: 'embodied-vla',
+    title: '具身智能与 VLA 工程：原理、训练与真机落地',
+    category: '具身智能',
+    status: '已完结',
+    description:
+      '以闭环延迟账本、物理安全包络与真机数据飞轮为主轴，贯通 SE(3) 几何、FAST / Flow Matching / 双系统架构、LeRobot 清洗与 Sim2Real、HIL-SERL / HG-DAgger 及 Orin / Thor 端侧异步落地。',
+    cover: '/covers/embodied-vla.svg',
+    link: '/books/embodied-vla/',
+    stats: ['6 篇 23 章', '4 专题', '24 机制图', '3 交互实验'],
+    featured: true,
+  },
 ]

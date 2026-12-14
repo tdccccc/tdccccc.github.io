@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" role="img" aria-label="具身智能与 VLA 工程：原理、训练与真机落地 封面">
+  <defs>
+    <linearGradient id="vlaCoverBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="52%" stop-color="#112240"/>
+      <stop offset="100%" stop-color="#0b282e"/>
+    </linearGradient>
+    <linearGradient id="vlaAccentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="vlaFlowFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.30"/>
+    </linearGradient>
+    <pattern id="vlaGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#94a3b8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Card base -->
+  <rect width="360" height="480" rx="14" fill="url(#vlaCoverBg)"/>
+  <rect width="360" height="480" rx="14" fill="url(#vlaGrid)"/>
+
+  <!-- Spine accent -->
+  <rect x="0" y="0" width="8" height="480" rx="2" fill="url(#vlaAccentLine)"/>
+
+  <!-- Top kicker -->
+  <text x="32" y="44" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" letter-spacing="1.7">EMBODIED VLA · VOL. 05</text>
+  <rect x="246" y="29" width="84" height="22" rx="11" fill="#0f2537" stroke="#2dd4bf" stroke-opacity="0.58"/>
+  <text x="288" y="44" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">23 章 · 24 图</text>
+
+  <!-- Title block -->
+  <text x="32" y="102" fill="#f8fafc" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29.5" font-weight="700" letter-spacing="-0.5">具身智能与 VLA 工程</text>
+  <text x="32" y="138" fill="#cbd5e1" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="500">原理、训练与真机落地</text>
+  <rect x="32" y="156" width="88" height="3" rx="1.5" fill="url(#vlaAccentLine)"/>
+
+  <!-- SE(3) End-Effector Trajectory, Action Chunking & Closed-Loop Control Visual -->
+  <g transform="translate(32, 192)">
+    <rect x="0" y="0" width="296" height="168" rx="10" fill="#08111f" fill-opacity="0.86" stroke="#1e3a5f" stroke-width="1"/>
+
+    <!-- Subtle radar / workspace arc -->
+    <path d="M 30 124 A 96 96 0 0 1 186 42" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M 52 124 A 72 72 0 0 1 168 58" fill="none" stroke="#2dd4bf" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- Kinematic arm silhouette (Base -> Shoulder -> Elbow -> Wrist SE(3)) -->
+    <rect x="22" y="118" width="32" height="10" rx="2" fill="#1e3a5f" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
+    <line x1="38" y1="118" x2="62" y2="66" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="38" y1="118" x2="62" y2="66" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="62" y1="66" x2="118" y2="52" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="62" y1="66" x2="118" y2="52" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Joints -->
+    <circle cx="38" cy="118" r="4.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="62" cy="66" r="4.5" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+    <circle cx="118" cy="52" r="4.2" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+
+    <!-- Parallel gripper jaws at (118,52) -->
+    <path d="M 122 47 L 132 45 L 134 49" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 122 57 L 132 59 L 134 55" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- SE(3) triad axes near end-effector -->
+    <line x1="118" y1="52" x2="118" y2="31" stroke="#38bdf8" stroke-width="1.3"/>
+    <line x1="118" y1="52" x2="137" y2="41" stroke="#2dd4bf" stroke-width="1.3"/>
+    <text x="108" y="29" fill="#7dd3fc" font-family="ui-monospace, Menlo, monospace" font-size="8.2">SE(3)</text>
+
+    <!-- Flow Matching / Action Chunk predicted trajectory ribbon -->
+    <path d="M 134 52 C 168 48, 190 96, 226 88 C 248 83, 260 66, 274 56" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 134 52 C 166 64, 194 108, 228 98 C 250 92, 262 74, 274 56" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="M 134 52 C 170 36, 192 84, 224 78 C 246 73, 258 58, 274 56" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <!-- Action chunk waypoints -->
+    <circle cx="164" cy="60" r="3" fill="#38bdf8"/>
+    <circle cx="195" cy="84" r="3" fill="#2dd4bf"/>
+    <circle cx="226" cy="88" r="3.2" fill="#2dd4bf"/>
+    <circle cx="252" cy="74" r="3" fill="#fbbf24"/>
+    <circle cx="274" cy="56" r="4.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/>
+
+    <!-- Labels inside diagram -->
+    <text x="150" y="22" fill="#5eead4" font-family="ui-monospace, Menlo, monospace" font-size="8.6">a_{t:t+H} ~ π_θ(o_t, q_t, ℓ)</text>
+    <text x="200" y="114" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, Menlo, monospace" font-size="8.4">Flow Matching · RTC</text>
+    <text x="274" y="45" text-anchor="end" fill="#fcd34d" font-family="ui-monospace, Menlo, monospace" font-size="8.4">Target</text>
+
+    <!-- Closed-loop feedback arc -->
+    <path d="M 272 64 C 284 96, 260 124, 210 124 L 68 124" fill="none" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <polygon points="71,121 63,124 71,127" fill="#f59e0b"/>
+    <text x="164" y="135" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="8.2">ΣT ≤ Δt_exec (50Hz) · HIL Safety</text>
+
+    <!-- Bottom pipeline strip -->
+    <g transform="translate(22, 144)">
+      <rect x="0" y="0" width="16" height="10" rx="2" fill="#38bdf8"/>
+      <rect x="20" y="0" width="16" height="10" rx="2" fill="#2dd4bf"/>
+      <rect x="40" y="0" width="16" height="10" rx="2" fill="#34d399"/>
+      <rect x="60" y="0" width="16" height="10" rx="2" fill="#f59e0b"/>
+      <rect x="80" y="0" width="16" height="10" rx="2" fill="#fb7185"/>
+      <text x="106" y="9" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="8.9">VLA · Sim2Real · RL · Edge</text>
+    </g>
+  </g>
+
+  <!-- Tech pillar badges -->
+  <g transform="translate(32, 384)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">
+    <rect x="0" y="0" width="90" height="22" rx="4" fill="#0f2537" stroke="#1e3a5f"/>
+    <text x="45" y="14.5" text-anchor="middle" fill="#e2e8f0">Flow / FAST</text>
+
+    <rect x="98" y="0" width="98" height="22" rx="4" fill="#0f2537" stroke="#1e3a5f"/>
+    <text x="147" y="14.5" text-anchor="middle" fill="#e2e8f0">LeRobot / RL</text>
+
+    <rect x="204" y="0" width="92" height="22" rx="4" fill="#0f2537" stroke="#1e3a5f"/>
+    <text x="250" y="14.5" text-anchor="middle" fill="#e2e8f0">RTC / Safety</text>
+  </g>
+
+  <!-- Footer brand -->
+  <line x1="32" y1="428" x2="328" y2="428" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="32" y="454" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="0.8">TDCCCCC'S ATLAS</text>
+  <text x="328" y="454" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Orin · Thor · Real-World</text>
+</svg>

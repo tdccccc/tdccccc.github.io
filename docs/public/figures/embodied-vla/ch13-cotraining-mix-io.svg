@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="大规模 VLA 图文协同训练配比配方与 8×H100 分布式视频解码 I/O 流水线图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">大规模 VLA 预训练：图文协同配比（Co-Training）与 8×H100 I/O 账本</text>
+  <text x="32" y="55" class="sub">纯机器人数据微调会迅速抹除 VLM 的开放词汇与空间常识；Co-Training 混入 VQA/定位数据防灾难遗忘，同时需治理视频解码吞吐瓶颈。</text>
+
+  <!-- Top Left: Co-Training Recipe Bar & Anti-Forgetting -->
+  <rect x="32" y="72" width="444" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="95" class="sec-t" fill="#3730a3">① 典型通用 VLA 预训练多源配比（Batch 级动态采样）</text>
+
+  <!-- Stacked horizontal recipe bar (total width 412px) -->
+  <rect x="48" y="110" width="165" height="32" rx="4" fill="#0d9488"/>
+  <text x="130" y="130" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">开源真机 OXE/DROID 40%</text>
+
+  <rect x="215" y="110" width="123" height="32" rx="4" fill="#0284c7"/>
+  <text x="276" y="130" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">自采高质真机 30%</text>
+
+  <rect x="340" y="110" width="82" height="32" rx="4" fill="#6366f1"/>
+  <text x="381" y="130" font-size="9.8" font-weight="700" fill="#ffffff" text-anchor="middle">图文 VQA 20%</text>
+
+  <rect x="424" y="110" width="36" height="32" rx="4" fill="#d97706"/>
+  <text x="442" y="130" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">Sim10</text>
+
+  <!-- Temperature weighting formula -->
+  <rect x="48" y="152" width="412" height="44" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="254" y="170" class="mono" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">跨数据集温度重加权：w_i ∝ (N_i)^α，典型 α ∈ [0.5, 0.7]</text>
+  <text x="254" y="187" class="card-s" text-anchor="middle">防止单一超大机械臂子集淹没双臂/灵巧手稀有分布</text>
+
+  <!-- Catastrophic forgetting contrast -->
+  <rect x="48" y="206" width="198" height="78" rx="7" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="60" y="225" class="card-t" fill="#be123c">无图文 Co-Training</text>
+  <text x="60" y="243" class="card-s" fill="#881337">• 开放物体泛化骤降 -25pp</text>
+  <text x="60" y="259" class="card-s" fill="#881337">• 空间方位词（左/后）退化</text>
+  <text x="60" y="275" class="card-s" fill="#881337">• 梯度破坏语言编码空间</text>
+
+  <rect x="262" y="206" width="198" height="78" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="274" y="225" class="card-t" fill="#065f46">15%–25% 图文 + 2D 定位</text>
+  <text x="274" y="243" class="card-s" fill="#047857">• 锚定 VLM 语义与指代定位</text>
+  <text x="274" y="259" class="card-s" fill="#047857">• 动作头与 VLM 分层学习率</text>
+  <text x="274" y="275" class="card-s" fill="#047857">• 显着提升未见物体零样本率</text>
+
+  <!-- Top Right: 8xH100 Training Throughput & Video I/O Pipeline -->
+  <rect x="490" y="72" width="398" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="506" y="95" class="sec-t" fill="#075985">② 8×H100 节点 I/O 吞吐瓶颈与流水线掩盖</text>
+
+  <rect x="506" y="110" width="366" height="44" rx="7" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="518" y="128" class="card-t" fill="#0369a1">对象存储 / NVMe 分片（WebDataset / LeRobot）</text>
+  <text x="518" y="145" class="mono" font-size="9.5" fill="#0284c7">Global Batch=256 × 3 Cam × 224² → ~1,536 帧/步</text>
+
+  <line x1="689" y1="154" x2="689" y2="170" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <rect x="506" y="172" width="366" height="44" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="518" y="190" class="card-t" fill="#9a3412">CPU / NVDEC 异步解码池（Pin Memory + Prefetch）</text>
+  <text x="518" y="207" class="card-s" fill="#c2410c">踩坑：单线程 PyAV 随机 Seek 令 GPU MFU 暴跌至 &lt;20%</text>
+
+  <line x1="689" y1="216" x2="689" y2="232" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <rect x="506" y="234" width="366" height="50" rx="7" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="518" y="253" class="card-t" fill="#065f46">8×H100 FSDP2 + BF16 + FlashAttention-2</text>
+  <text x="518" y="271" class="mono" font-size="9.5" fill="#047857">3B VLA · ~45–60% MFU · 100k 步 ≈ 36–48 GPU-days</text>
+
+  <!-- Bottom Section: Two-Stage Pretraining Schedule -->
+  <rect x="32" y="312" width="856" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="334" class="sec-t">③ 两阶段预训练与退火调度（π₀ / GR00T 工业配方范式）</text>
+
+  <rect x="48" y="348" width="266" height="96" rx="8" fill="#ffffff" stroke="#a5b4fc"/>
+  <text x="62" y="368" class="card-t" fill="#4338ca">Phase 1：跨本体大规模预训练</text>
+  <text x="62" y="388" class="card-s">• 数据：全量 OXE + 开源 + VQA 混配</text>
+  <text x="62" y="405" class="card-s">• 目标：学通开放语义与基础运动先验</text>
+  <text x="62" y="422" class="mono" font-size="9.4" fill="#4f46e5">LR: VLM 2e-5 · Action Expert 1e-4</text>
+
+  <line x1="314" y1="396" x2="344" y2="396" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+  <rect x="346" y="348" width="266" height="96" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="360" y="368" class="card-t" fill="#047857">Phase 2：高质灵巧数据后训练/退火</text>
+  <text x="360" y="388" class="card-s">• 数据：精洗双臂高频示范（去噪高信噪比）</text>
+  <text x="360" y="405" class="card-s">• 目标：拉升精细接触成功率与流畅度</text>
+  <text x="360" y="422" class="mono" font-size="9.4" fill="#059669">Cosine Decay → 1e-6 · EMA 权重平滑</text>
+
+  <line x1="612" y1="396" x2="642" y2="396" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+
+  <rect x="644" y="348" width="228" height="96" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="658" y="368" class="card-t" fill="#9a3412">关键监控探针（勿只看 Loss）</text>
+  <text x="658" y="388" class="card-s">• 离线 MSE 与真机成功率非单调！</text>
+  <text x="658" y="405" class="card-s">• 每 10k 步挂钩仿真基准套件评测</text>
+  <text x="658" y="422" class="mono" font-size="9.4" fill="#c2410c">LIBERO / SIMPLER + 冻结 VQA 探针</text>
+
+</svg>

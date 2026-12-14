@@ -381,10 +381,109 @@ const llmDataSidebar = [
   },
 ]
 
+const embodiedVlaSidebar = [
+  {
+    text: '← 返回 Tdccccc\'s Atlas 书架',
+    link: '/',
+  },
+  {
+    text: '《具身智能与 VLA 工程：原理、训练与真机落地》',
+    items: [
+      { text: '全书导览', link: '/books/embodied-vla/' },
+    ],
+  },
+  {
+    text: '第一篇 · 具身第一性原理与物理控制底座',
+    collapsed: false,
+    items: [
+      { text: '本篇导览', link: '/books/embodied-vla/part-1' },
+      { text: '第 1 章 从模块化机器人到 VLA：范式迁徙', link: '/books/embodied-vla/chapters/chapter-01' },
+      { text: '第 2 章 空间几何、运动学与动作空间建模', link: '/books/embodied-vla/chapters/chapter-02' },
+      { text: '第 3 章 策略退化、协变量偏移与高频时间账', link: '/books/embodied-vla/chapters/chapter-03' },
+    ],
+  },
+  {
+    text: '第二篇 · VLA 核心架构与动作生成范式',
+    collapsed: false,
+    items: [
+      { text: '本篇导览', link: '/books/embodied-vla/part-2' },
+      { text: '第 4 章 视觉编码、3D 空间注入与 VLM 基座', link: '/books/embodied-vla/chapters/chapter-04' },
+      { text: '第 5 章 离散动作 Token 化与频域编码（FAST）', link: '/books/embodied-vla/chapters/chapter-05' },
+      { text: '第 6 章 连续动作专家：ACT、Diffusion 与 Flow Matching', link: '/books/embodied-vla/chapters/chapter-06' },
+      { text: '第 7 章 快慢双系统与分层具身规划', link: '/books/embodied-vla/chapters/chapter-07' },
+      { text: '第 8 章 跨本体统一表征与主流 VLA 横评', link: '/books/embodied-vla/chapters/chapter-08' },
+    ],
+  },
+  {
+    text: '第三篇 · 具身数据工程、仿真与世界模型',
+    collapsed: false,
+    items: [
+      { text: '本篇导览', link: '/books/embodied-vla/part-3' },
+      { text: '第 9 章 真机遥操作采集：选型、标定与同步', link: '/books/embodied-vla/chapters/chapter-09' },
+      { text: '第 10 章 具身数据湖、LeRobot 与物理清洗', link: '/books/embodied-vla/chapters/chapter-10' },
+      { text: '第 11 章 高并发仿真、域随机化与 Real2Sim2Real', link: '/books/embodied-vla/chapters/chapter-11' },
+      { text: '第 12 章 第一视角视频、潜动作与世界模型', link: '/books/embodied-vla/chapters/chapter-12' },
+    ],
+  },
+  {
+    text: '第四篇 · VLA 预训练、微调与具身强化学习',
+    collapsed: false,
+    items: [
+      { text: '本篇导览', link: '/books/embodied-vla/part-4' },
+      { text: '第 13 章 大规模 VLA 预训练与图文协同配方', link: '/books/embodied-vla/chapters/chapter-13' },
+      { text: '第 14 章 真实场景高效微调与分位数归一化', link: '/books/embodied-vla/chapters/chapter-14' },
+      { text: '第 15 章 具身强化学习：HIL-SERL 与 VLA-RL', link: '/books/embodied-vla/chapters/chapter-15' },
+      { text: '第 16 章 人机协同纠错（HG-DAgger）与数据飞轮', link: '/books/embodied-vla/chapters/chapter-16' },
+    ],
+  },
+  {
+    text: '第五篇 · 实时推理部署、端侧加速与真机系统',
+    collapsed: false,
+    items: [
+      { text: '本篇导览', link: '/books/embodied-vla/part-5' },
+      { text: '第 17 章 动作分块、时间集成与实时异步 RTC', link: '/books/embodied-vla/chapters/chapter-17' },
+      { text: '第 18 章 VLA 推理加速、量化与端侧部署实战', link: '/books/embodied-vla/chapters/chapter-18' },
+      { text: '第 19 章 通信中间件、云边协同与底层控制集成', link: '/books/embodied-vla/chapters/chapter-19' },
+      { text: '第 20 章 真机安全包络、急停与 HIL 防炸机工程', link: '/books/embodied-vla/chapters/chapter-20' },
+    ],
+  },
+  {
+    text: '第六篇 · 评测基准、排障归因与端到端实战',
+    collapsed: false,
+    items: [
+      { text: '本篇导览', link: '/books/embodied-vla/part-6' },
+      { text: '第 21 章 仿真评测与真机可复现统计协议', link: '/books/embodied-vla/chapters/chapter-21' },
+      { text: '第 22 章 VLA 失败谱系与系统化排障归因手册', link: '/books/embodied-vla/chapters/chapter-22' },
+      { text: '第 23 章 端到端实战：从零搭开源 VLA 真机闭环', link: '/books/embodied-vla/chapters/chapter-23' },
+    ],
+  },
+  {
+    text: '进阶专题库',
+    collapsed: true,
+    items: [
+      { text: '专题 A：经典 VLA 模型、数据集与开源框架档案', link: '/books/embodied-vla/topics/model-archive' },
+      { text: '专题 B：灵巧手、触觉传感与力控融合', link: '/books/embodied-vla/topics/dexterous-tactile' },
+      { text: '专题 C：移动操作、VLN 与人形全身控制 WBC', link: '/books/embodied-vla/topics/navigation-humanoid-wbc' },
+      { text: '专题 D：视频世界模型与神经仿真器前沿深潜', link: '/books/embodied-vla/topics/world-models-sim2real' },
+    ],
+  },
+  {
+    text: '参考手册与工具箱',
+    collapsed: true,
+    items: [
+      { text: '核心公式、坐标系与控制延迟账本速查卡', link: '/books/embodied-vla/toolkit/formulas-and-ledgers' },
+      { text: '真机采集、标定与防炸机红线清单', link: '/books/embodied-vla/toolkit/deployment-checklist' },
+      { text: '最小可运行 Python VLA 工具箱', link: '/books/embodied-vla/toolkit/reference-code' },
+      { text: '术语表', link: '/books/embodied-vla/glossary' },
+      { text: '来源、口径与许可', link: '/books/embodied-vla/colophon' },
+    ],
+  },
+]
+
 export default defineConfig({
   lang: 'zh-CN',
   title: "Tdccccc's Atlas",
-  description: 'Never stop learning AI. — 面向工程师的技术读物与学习笔记，覆盖 AI Infra、强化学习、模型与 Agent 评测、数据工程及更多方向',
+  description: 'Never stop learning AI. — 面向工程师的技术读物与学习笔记，覆盖 AI Infra、强化学习、模型与 Agent 评测、数据工程、具身智能与 VLA 工程及更多方向',
   cleanUrls: true,
   lastUpdated: true,
 
@@ -417,6 +516,7 @@ export default defineConfig({
       '/books/llm-rl/': llmRlSidebar,
       '/books/llm-eval/': llmEvalSidebar,
       '/books/llm-data/': llmDataSidebar,
+      '/books/embodied-vla/': embodiedVlaSidebar,
     },
 
     outline: {

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="真机防炸机四道安全包络防线与硬件在环 HIL 验证流程架构图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">真机安全包络、四道纵深急停防线与硬件在环（HIL）防炸机工程</text>
+  <text x="32" y="55" class="sub">大模型必然偶发 OOD 幻觉输出；绝不把物理安全寄托于神经网络本身，必须在控制器与硬件层面筑起四道不可绕过的纵深防线。</text>
+
+  <!-- Left: 4 Concentric / Layered Defense Pipeline -->
+  <rect x="32" y="72" width="516" height="386" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="95" class="sec-t" fill="#9f1239">① 四道物理纵深安全防线（由软到硬，独立失效保护）</text>
+
+  <!-- Layer 1 -->
+  <rect x="48" y="110" width="484" height="68" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+  <rect x="54" y="118" width="4" height="52" rx="2" fill="#4f46e5"/>
+  <text x="68" y="135" class="card-t" fill="#3730a3">第 1 道：策略输出过滤与工作空间软围栏（Software Filter · 50Hz）</text>
+  <text x="68" y="153" class="card-s" fill="#4338ca">• NaN / Inf 检测 · 单步增量钳位 |Δx| ≤ 2cm · |Δq| ≤ 0.1rad</text>
+  <text x="68" y="169" class="card-s" fill="#4338ca">• 3D 虚拟墙（桌面 z ≥ z_min + 5mm）与自碰撞正运动学预检</text>
+
+  <line x1="290" y1="178" x2="290" y2="192" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+
+  <!-- Layer 2 -->
+  <rect x="48" y="194" width="484" height="68" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <rect x="54" y="202" width="4" height="52" rx="2" fill="#0d9488"/>
+  <text x="68" y="219" class="card-t" fill="#115e59">第 2 道：运动学速度/加速度限幅与平滑滤波（RT Bridge · 1kHz）</text>
+  <text x="68" y="237" class="card-s" fill="#0f766e">• 强制限制关节速度 |q̇| ≤ v_max、加速度 |q̈| ≤ a_max、Jerk ≤ j_max</text>
+  <text x="68" y="253" class="card-s" fill="#0f766e">• 控制屏障函数（CBF）平滑推离边界，避免急刹引发机械震荡</text>
+
+  <line x1="290" y1="262" x2="290" y2="276" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Layer 3 -->
+  <rect x="48" y="278" width="484" height="68" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <rect x="54" y="286" width="4" height="52" rx="2" fill="#d97706"/>
+  <text x="68" y="303" class="card-t" fill="#9a3412">第 3 道：底层阻抗柔顺与外力/力矩熔断（Servo Firmware · 1kHz）</text>
+  <text x="68" y="321" class="card-s" fill="#c2410c">• 首次上机将刚度 K_p 降至正常 30%–50%，碰撞时机械臂主动退让</text>
+  <text x="68" y="337" class="card-s" fill="#c2410c">• 监测关节外力矩 τ_ext &gt; 15N·m 或末端接触力 &gt; 25N 立即停机</text>
+
+  <line x1="290" y1="346" x2="290" y2="360" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arr-rose)"/>
+
+  <!-- Layer 4 -->
+  <rect x="48" y="362" width="484" height="82" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6"/>
+  <rect x="54" y="370" width="4" height="66" rx="2" fill="#be123c"/>
+  <text x="68" y="388" class="card-t" fill="#9f1239">第 4 道：独立硬件急停（Hardware E-Stop · 物理断电回路）</text>
+  <text x="68" y="407" class="card-s" fill="#881337">• 物理蘑菇头急停拍键 + 手持三段式使能开关（松手或紧握均断电）</text>
+  <text x="68" y="424" class="card-s" fill="#881337">• 绕过操作系统与网络直连安全继电器（STO），响应 &lt; 10ms 机械抱闸</text>
+  <text x="68" y="438" class="mono" font-size="9.3" font-weight="700" fill="#be123c">铁律：操作员单手不离 E-Stop 时，严禁执行任何新权重真机首跑！</text>
+
+  <!-- Right: 4-Step Progressive HIL Onboarding Protocol -->
+  <rect x="564" y="72" width="324" height="386" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="564" y="72" width="324" height="32" rx="10" fill="#ecfdf5"/>
+  <rect x="564" y="92" width="324" height="12" fill="#ecfdf5"/>
+  <text x="580" y="93" class="sec-t" fill="#065f46">② 新模型四级渐进式 HIL 上机验证</text>
+
+  <rect x="580" y="118" width="292" height="66" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="592" y="137" class="card-t" fill="#047857">Level 0：离线录包回放断言（Dry-Run）</text>
+  <text x="592" y="155" class="card-s">用真实录包喂给新模型，校验输出均值/极值、</text>
+  <text x="592" y="171" class="card-s">反归一化量程与坐标符号 100% 吻合。</text>
+
+  <line x1="726" y1="184" x2="726" y2="198" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+
+  <rect x="580" y="200" width="292" height="66" rx="7" fill="#ffffff" stroke="#7dd3fc"/>
+  <text x="592" y="219" class="card-t" fill="#0369a1">Level 1：仿真孪生 HIL 影子模式</text>
+  <text x="592" y="237" class="card-s">真机实时图像驱动仿真器中的虚拟机械臂，</text>
+  <text x="592" y="253" class="card-s">肉眼确认运动方向、夹爪开合逻辑正确。</text>
+
+  <line x1="726" y1="266" x2="726" y2="280" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <rect x="580" y="282" width="292" height="66" rx="7" fill="#ffffff" stroke="#fdba74"/>
+  <text x="592" y="301" class="card-t" fill="#9a3412">Level 2：空旷桌面 20% 限速首跑</text>
+  <text x="592" y="319" class="card-s">移除硬质易碎物，桌面垫泡棉，限速 20% +</text>
+  <text x="592" y="335" class="card-s">低刚度阻抗，验证平滑接近与停止边界。</text>
+
+  <line x1="726" y1="348" x2="726" y2="362" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <rect x="580" y="364" width="292" height="78" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4"/>
+  <text x="592" y="383" class="card-t" fill="#065f46">Level 3：全速正式评测 + 黑匣子录包</text>
+  <text x="592" y="401" class="card-s">逐步解锁至 100% 速度，全程环形缓存最近</text>
+  <text x="592" y="417" class="card-s">30s 图像/指令/力矩，任何急停自动落盘</text>
+  <text x="592" y="432" class="mono" font-size="9.3" fill="#047857">incident_dump.mcap 供事后复盘。</text>
+
+</svg>

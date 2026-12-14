@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="仿真与真机可复现评测协议：网格化随机摆位、双盲 A/B 检验与 Sim-Real 相关性图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">仿真评测与真机可复现统计协议：网格复位、Wilson CI 与 Sim-Real 检验</text>
+  <text x="32" y="55" class="sub">联动《LLM 与 Agent 评测》统计口径：告别「挑 5 条录像发论文」，用网格随机摆位 + 同点位配对 A/B + Pearson/Spearman 相关性守住科学底线。</text>
+
+  <!-- Left Top: Reproducible Real-World Tabletop Grid Protocol -->
+  <rect x="32" y="72" width="424" height="228" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="95" class="sec-t" fill="#075985">① 真机可复现网格化评测桌面（消除「人手偏好摆位」）</text>
+
+  <!-- Tabletop Grid Schematic (4x3 grid = 12 anchor cells) -->
+  <rect x="48" y="110" width="220" height="144" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <!-- Grid lines -->
+  <line x1="103" y1="110" x2="103" y2="254" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+  <line x1="158" y1="110" x2="158" y2="254" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+  <line x1="213" y1="110" x2="213" y2="254" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+  <line x1="48" y1="158" x2="268" y2="158" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+  <line x1="48" y1="206" x2="268" y2="206" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+
+  <!-- Sample points in cells (ID vs OOD) -->
+  <circle cx="76" cy="134" r="6" fill="#0d9488"/>
+  <text x="76" y="137" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <circle cx="131" cy="134" r="6" fill="#0d9488"/>
+  <text x="131" y="137" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <circle cx="186" cy="134" r="6" fill="#0d9488"/>
+  <text x="186" y="137" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <circle cx="241" cy="134" r="6" fill="#d97706"/>
+  <text x="241" y="137" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">O</text>
+
+  <circle cx="76" cy="182" r="6" fill="#0d9488"/>
+  <circle cx="131" cy="182" r="6" fill="#0284c7"/>
+  <circle cx="186" cy="182" r="6" fill="#0d9488"/>
+  <circle cx="241" cy="182" r="6" fill="#d97706"/>
+
+  <circle cx="76" cy="230" r="6" fill="#d97706"/>
+  <circle cx="131" cy="230" r="6" fill="#0d9488"/>
+  <circle cx="186" cy="230" r="6" fill="#0d9488"/>
+  <circle cx="241" cy="230" r="6" fill="#d97706"/>
+
+  <text x="158" y="272" font-size="9.5" fill="#475569" text-anchor="middle">● 绿: 分布内 ID 网格点  ● 橙: 边界 OOD 泛化点</text>
+
+  <!-- Right side rules inside left panel -->
+  <rect x="280" y="110" width="178" height="144" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="292" y="130" class="card-t" fill="#115e59">盲测防偏四铁律</text>
+  <text x="292" y="150" class="card-s">1. 激光/透明垫固定网格</text>
+  <text x="292" y="168" class="card-s">2. <tspan font-weight="700" fill="#0f766e">同一点位</tspan>紧邻交替</text>
+  <text x="292" y="183" class="card-s">   测模型 A 与 B (配对)</text>
+  <text x="292" y="201" class="card-s">3. 评测员不知当前权重</text>
+  <text x="292" y="219" class="card-s">4. 固定超时 (如 45s) 与</text>
+  <text x="292" y="234" class="card-s">   客观终态判分 Rubric</text>
+
+  <text x="48" y="290" class="mono" font-size="9.5" fill="#0369a1">建议最低样本量：单任务 N_ep ≥ 20–30 次，关键发版对照 N_ep ≥ 50 次</text>
+
+  <!-- Right Top: Sim-Real Correlation Scatter (SIMPLER / MMRV) -->
+  <rect x="470" y="72" width="418" height="228" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="486" y="95" class="sec-t" fill="#3730a3">② Sim-Real 相关性检验（SIMPLER / MMRV 口径）</text>
+
+  <!-- Scatter plot: x in [524, 712] (0..100%), y in [258, 120] (0..100%) -->
+  <line x1="524" y1="258" x2="712" y2="258" stroke="#475569" stroke-width="1.3"/>
+  <line x1="524" y1="118" x2="524" y2="258" stroke="#475569" stroke-width="1.3"/>
+  <line x1="524" y1="258" x2="712" y2="120" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <line x1="524" y1="246" x2="706" y2="132" stroke="#4f46e5" stroke-width="2"/>
+
+  <!-- Scatter points -->
+  <circle cx="556" cy="230" r="4.5" fill="#4f46e5"/>
+  <circle cx="588" cy="204" r="4.5" fill="#4f46e5"/>
+  <circle cx="624" cy="184" r="4.5" fill="#0d9488"/>
+  <circle cx="660" cy="160" r="4.5" fill="#0d9488"/>
+  <circle cx="690" cy="140" r="5" fill="#059669"/>
+
+  <text x="618" y="276" class="ax-t" text-anchor="middle">仿真基准成功率 p_sim</text>
+  <text x="498" y="188" class="ax-t" transform="rotate(-90 498 188)" text-anchor="middle">真机成功率 p_real</text>
+  <text x="532" y="132" class="mono" font-size="9.5" font-weight="700" fill="#4338ca">r_sr = 0.91</text>
+
+  <!-- Metrics box right of scatter -->
+  <rect x="724" y="114" width="150" height="164" rx="7" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="736" y="134" class="card-t" fill="#3730a3">三大相关性指标</text>
+  <text x="736" y="155" class="card-s" fill="#4338ca"><tspan font-weight="700">1. Pearson r_sr</tspan></text>
+  <text x="736" y="170" class="card-s">线性相关，目标 &gt; 0.85</text>
+  <text x="736" y="191" class="card-s" fill="#4338ca"><tspan font-weight="700">2. MMRV</tspan></text>
+  <text x="736" y="206" class="card-s">最大排序违背度，</text>
+  <text x="736" y="220" class="card-s">衡量排序是否颠倒</text>
+  <text x="736" y="241" class="card-s" fill="#4338ca"><tspan font-weight="700">3. 部分进度分</tspan></text>
+  <text x="736" y="256" class="card-s">接近/抓取/放置分项</text>
+  <text x="736" y="270" class="card-s">降低小样本方差</text>
+
+  <!-- Bottom: Sample Size Reality Check -->
+  <rect x="32" y="314" width="856" height="146" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="48" y="337" class="sec-t" fill="#92400e">③ 真机小样本统计警示：为什么 N_ep = 10 几乎测不出 +15pp 提升？</text>
+
+  <rect x="48" y="350" width="260" height="94" rx="7" fill="#ffffff" stroke="#fde68a"/>
+  <text x="60" y="370" class="card-t" fill="#be123c">N_ep = 10（常见草率实验）</text>
+  <text x="60" y="390" class="mono" font-size="10" fill="#9f1239">6/10 (60%) vs 8/10 (80%)</text>
+  <text x="60" y="409" class="card-s">Wilson 95% CI 宽达 ±26pp，</text>
+  <text x="60" y="425" class="card-s">双侧检验 p = 0.33（纯属噪音！）</text>
+
+  <rect x="326" y="350" width="266" height="94" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="338" y="370" class="card-t" fill="#0f766e">N_ep = 30（标准工程门禁）</text>
+  <text x="338" y="390" class="mono" font-size="10" fill="#047857">18/30 (60%) vs 25/30 (83%)</text>
+  <text x="338" y="409" class="card-s">显著穿过 α=0.05 (p = 0.045)，</text>
+  <text x="338" y="425" class="card-s">配对 McNemar 检验可进一步提效。</text>
+
+  <rect x="610" y="350" width="262" height="94" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="622" y="370" class="card-t" fill="#3730a3">N_ep = 50–100（发版金标准）</text>
+  <text x="622" y="390" class="mono" font-size="10" fill="#4338ca">可稳健检出 +15pp~+20pp 差异</text>
+  <text x="622" y="409" class="card-s">达到 80% 统计功效，适合对外发版</text>
+  <text x="622" y="425" class="card-s">与跨代模型架构选型决策。</text>
+
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="VLA 场景微调 SFT/LoRA 显存账本与 Min-Max vs 分位数动作归一化对比图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">面向真实场景的高效微调：LoRA 显存账本与 1%–99% 分位数归一化</text>
+  <text x="32" y="55" class="sub">单卡 24GB–80GB 微调 3B–7B VLA 时，最常导致真机「动作迟钝或飞车」的元凶不是学习率，而是动作归一化离群压缩与反归一化统计错配。</text>
+
+  <!-- Left Panel: Min-Max vs Quantile (1%-99%) Normalization -->
+  <rect x="32" y="72" width="444" height="248" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="32" y="72" width="444" height="30" rx="10" fill="#fff1f2"/>
+  <rect x="32" y="90" width="444" height="12" fill="#fff1f2"/>
+  <text x="48" y="92" class="sec-t" fill="#9f1239">① 致命隐坑：Min-Max 遭毛刺压扁 vs 1%–99% 分位数归一化</text>
+
+  <!-- Plot A: Min-Max squeezed -->
+  <text x="48" y="122" font-size="11" font-weight="700" fill="#be123c">错误：Min-Max 归一化（单次编码器毛刺毁掉 80% 动态精度）</text>
+  <rect x="48" y="130" width="412" height="58" rx="6" fill="#f8fafc" stroke="#fecdd3"/>
+  <!-- Axis [-1, 1] -->
+  <line x1="68" y1="168" x2="440" y2="168" stroke="#64748b" stroke-width="1.2"/>
+  <text x="68" y="182" class="mono" font-size="9" fill="#64748b" text-anchor="middle">-1.0</text>
+  <text x="254" y="182" class="mono" font-size="9" fill="#64748b" text-anchor="middle">0.0</text>
+  <text x="440" y="182" class="mono" font-size="9" fill="#64748b" text-anchor="middle">+1.0</text>
+  <!-- Squeezed distribution bell -->
+  <path d="M 218 168 Q 254 134 290 168 Z" fill="#fda4af" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="254" y="144" font-size="9.2" font-weight="700" fill="#9f1239" text-anchor="middle">99% 正常动作被挤在 [-0.15, +0.15]</text>
+  <!-- Outlier spike -->
+  <circle cx="436" cy="164" r="4" fill="#e11d48"/>
+  <text x="436" y="153" font-size="9" font-weight="700" fill="#be123c" text-anchor="end">偶发异常毛刺</text>
+
+  <!-- Plot B: Quantile q01-q99 -->
+  <text x="48" y="210" font-size="11" font-weight="700" fill="#065f46">正确：q01–q99 分位数归一化 + Clip([-1, 1])</text>
+  <rect x="48" y="218" width="412" height="60" rx="6" fill="#f0fdfa" stroke="#6ee7b7"/>
+  <line x1="68" y1="258" x2="440" y2="258" stroke="#64748b" stroke-width="1.2"/>
+  <text x="68" y="272" class="mono" font-size="9" fill="#0f766e" text-anchor="middle">-1.0 (q01)</text>
+  <text x="254" y="272" class="mono" font-size="9" fill="#0f766e" text-anchor="middle">0.0</text>
+  <text x="440" y="272" class="mono" font-size="9" fill="#0f766e" text-anchor="middle">+1.0 (q99)</text>
+  <!-- Wide healthy bell -->
+  <path d="M 88 258 Q 254 220 420 258 Z" fill="#99f6e4" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="254" y="246" font-size="9.5" font-weight="700" fill="#115e59" text-anchor="middle">有效操作量程铺满 [-1, +1]，离散/流匹配分辨率提升 5×</text>
+
+  <text x="48" y="302" class="mono" font-size="9.5" fill="#1e293b">公式：ã = clip( 2·(a − q₀₁)/(q₉₉ − q₀₁) − 1,  -1,  1 )</text>
+
+  <!-- Right Panel: LoRA vs Full Fine-Tuning Architecture & VRAM -->
+  <rect x="490" y="72" width="398" height="248" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="490" y="72" width="398" height="30" rx="10" fill="#eef2ff"/>
+  <rect x="490" y="90" width="398" height="12" fill="#eef2ff"/>
+  <text x="506" y="92" class="sec-t" fill="#3730a3">② 参数冻结策略与显存账本（3B π₀ / 7B OpenVLA）</text>
+
+  <!-- Module boxes -->
+  <rect x="506" y="114" width="114" height="62" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="563" y="134" class="card-t" fill="#334155" text-anchor="middle">Vision Encoder</text>
+  <text x="563" y="150" class="card-s" text-anchor="middle">通常冻结或</text>
+  <text x="563" y="165" class="mono" font-size="9" fill="#475569" text-anchor="middle">极小 LR (1e-6)</text>
+
+  <rect x="632" y="114" width="118" height="62" rx="7" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="691" y="134" class="card-t" fill="#3730a3" text-anchor="middle">VLM Backbone</text>
+  <text x="691" y="150" class="card-s" fill="#4338ca" text-anchor="middle">LoRA r=16/32</text>
+  <text x="691" y="165" class="mono" font-size="9" fill="#4f46e5" text-anchor="middle">保留通用语义</text>
+
+  <rect x="762" y="114" width="110" height="62" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+  <text x="817" y="134" class="card-t" fill="#065f46" text-anchor="middle">Action Expert</text>
+  <text x="817" y="150" class="card-s" fill="#047857" text-anchor="middle">全参解锁微调</text>
+  <text x="817" y="165" class="mono" font-size="9" fill="#059669" text-anchor="middle">适配本体动力学</text>
+
+  <!-- VRAM horizontal comparison bars -->
+  <text x="506" y="200" class="card-t">3B VLA 微调显存占用对比（Batch=16, BF16）</text>
+
+  <text x="506" y="222" class="mono" font-size="9.8" fill="#1e293b">全参 AdamW</text>
+  <rect x="606" y="211" width="152" height="16" rx="3" fill="#e11d48"/>
+  <text x="764" y="223" class="mono" font-size="9.6" font-weight="700" fill="#be123c">~58 GB (A100/H100)</text>
+
+  <text x="506" y="248" class="mono" font-size="9.8" fill="#1e293b">LoRA + 全参头</text>
+  <rect x="606" y="237" width="60" height="16" rx="3" fill="#0d9488"/>
+  <text x="672" y="249" class="mono" font-size="9.6" font-weight="700" fill="#0f766e">~21 GB (单卡 RTX 4090!)</text>
+
+  <text x="506" y="274" class="mono" font-size="9.8" fill="#1e293b">QLoRA 4-bit</text>
+  <rect x="606" y="263" width="38" height="16" rx="3" fill="#0284c7"/>
+  <text x="650" y="275" class="mono" font-size="9.6" font-weight="700" fill="#0369a1">~13 GB (消费级 16GB 卡)</text>
+
+  <rect x="506" y="290" width="366" height="20" rx="4" fill="#fffbeb"/>
+  <text x="689" y="304" font-size="9.6" font-weight="700" fill="#b45309" text-anchor="middle">注意：&lt; 200 条示范时优先 LoRA + Action Head 全参，防 VLM 过拟合</text>
+
+  <!-- Bottom Panel: Checkpoint & Normalization Manifest Contract -->
+  <rect x="32" y="334" width="856" height="126" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="356" class="sec-t">③ 真机上线防错铁律：权重与 norm_stats.json 强制打包不可分离</text>
+
+  <rect x="48" y="368" width="262" height="76" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="60" y="388" class="card-t" fill="#be123c">高频事故：反归一化统计错配</text>
+  <text x="60" y="406" class="card-s">拿任务 B 的微调权重套用了预训练或</text>
+  <text x="60" y="422" class="card-s">任务 A 的 stats.json → 夹爪打不开或</text>
+  <text x="60" y="436" class="card-s">机械臂直接全速砸向桌面。</text>
+
+  <rect x="326" y="368" width="266" height="76" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="338" y="388" class="card-t" fill="#047857">标准实践：Checkpoint 绑定契约</text>
+  <text x="338" y="406" class="card-s">导出模型目录必须内嵌 norm_stats.json、</text>
+  <text x="338" y="422" class="card-s">embodiment_id、action_space 与 fps，</text>
+  <text x="338" y="436" class="card-s">推理端启动时做 SHA 与维度强校验。</text>
+
+  <rect x="608" y="368" width="264" height="76" rx="7" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="620" y="388" class="card-t" fill="#0369a1">数据量级与微调步数经验值</text>
+  <text x="620" y="406" class="card-s">• 50–100 条单技能：5k–15k 步，严防过拟合</text>
+  <text x="620" y="422" class="card-s">• 500–2000 条多变体：30k–60k 步</text>
+  <text x="620" y="436" class="card-s">• 开启 EMA (0.995) 平滑末端微抖动</text>
+
+</svg>

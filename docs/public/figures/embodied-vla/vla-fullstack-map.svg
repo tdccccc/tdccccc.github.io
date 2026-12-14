@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" role="img" aria-label="具身智能与 VLA 工程全栈地图：自下而上贯通物理控制与架构底座、具身数据与仿真引擎、预训练微调与具身 RL、端侧实时部署与真机验证四层，左侧贯穿闭环延迟、物理安全与数据飞轮主轴">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 21.5px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 13px; fill: #64748b; }
+    .layer-title { font-size: 14.5px; font-weight: 700; }
+    .layer-hint { font-size: 11px; }
+    .ch-pill { font-size: 10.6px; font-weight: 700; text-anchor: middle; }
+    .chip-txt { font-size: 10.4px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+    .spine-title { font-size: 13px; font-weight: 700; fill: #0f766e; text-anchor: middle; }
+    .spine-card-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+    .spine-card-s { font-size: 9.8px; fill: #64748b; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="vla-arr-spine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="vla-arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="530" fill="#fbfcfe" rx="8"/>
+
+  <!-- Header -->
+  <text x="38" y="38" class="title">具身智能与 VLA 工程：原理、训练与真机落地全栈地图</text>
+  <text x="38" y="61" class="sub">以「闭环延迟账本 ΣT ≤ Δt_exec、物理安全包络与真机数据飞轮」为主轴，贯通 6 篇 23 章与 4 篇进阶专题。</text>
+
+  <!-- Left Vertical Spine -->
+  <g>
+    <rect x="38" y="80" width="130" height="418" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+    <rect x="53" y="92" width="100" height="22" rx="11" fill="#0d9488"/>
+    <text x="103" y="107" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">贯穿全书主轴</text>
+
+    <text x="103" y="136" class="spine-title">闭环延迟、物理安全</text>
+    <text x="103" y="154" class="spine-title">与真机数据飞轮</text>
+
+    <rect x="49" y="170" width="108" height="54" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="103" y="191" class="spine-card-t">控制时间预算账</text>
+    <text x="103" y="210" class="spine-card-s mono">ΣT ≤ 20ms (50Hz)</text>
+
+    <rect x="49" y="236" width="108" height="54" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="103" y="257" class="spine-card-t">物理安全防炸机</text>
+    <text x="103" y="276" class="spine-card-s">力矩钳位 · 硬件急停</text>
+
+    <rect x="49" y="302" width="108" height="54" rx="7" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="103" y="323" class="spine-card-t">真机数据飞轮</text>
+    <text x="103" y="342" class="spine-card-s">HG-DAgger · HIL-RL</text>
+
+    <rect x="49" y="370" width="108" height="116" rx="7" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="103" y="391" font-size="10.8" font-weight="700" fill="#115e59" text-anchor="middle">4 篇进阶专题</text>
+    <text x="103" y="409" font-size="9.8" fill="#0f766e" text-anchor="middle">模型档 · 灵巧手触觉</text>
+    <text x="103" y="424" font-size="9.8" fill="#0f766e" text-anchor="middle">人形 WBC · 世界模型</text>
+    <line x1="62" y1="435" x2="144" y2="435" stroke="#5eead4" stroke-dasharray="3 2"/>
+    <text x="103" y="453" font-size="10.8" font-weight="700" fill="#115e59" text-anchor="middle">参考工具箱</text>
+    <text x="103" y="471" font-size="9.8" fill="#0f766e" text-anchor="middle">公式账 · 防炸机红线</text>
+  </g>
+
+  <!-- Spine connectors to 4 layers -->
+  <line x1="168" y1="126" x2="186" y2="126" stroke="#0d9488" stroke-width="1.6" marker-end="url(#vla-arr-spine)"/>
+  <line x1="168" y1="226" x2="186" y2="226" stroke="#0d9488" stroke-width="1.6" marker-end="url(#vla-arr-spine)"/>
+  <line x1="168" y1="326" x2="186" y2="326" stroke="#0d9488" stroke-width="1.6" marker-end="url(#vla-arr-spine)"/>
+  <line x1="168" y1="440" x2="186" y2="440" stroke="#0d9488" stroke-width="1.6" marker-end="url(#vla-arr-spine)"/>
+
+  <!-- Layer 4 (Top): Real-time Deployment, Safety, Eval & E2E Walkthrough -->
+  <g>
+    <rect x="188" y="80" width="694" height="86" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <rect x="194" y="89" width="4" height="68" rx="2" fill="#d97706"/>
+    <text x="208" y="105" class="layer-title" fill="#9a3412">④ 实时部署、安全包络、统计评测与端到端真机实战</text>
+    <text x="556" y="105" class="layer-hint" fill="#b45309">Orin / Thor 实测 × 防炸机 × 排障归因</text>
+    <rect x="740" y="87" width="132" height="22" rx="11" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="806" y="102" class="ch-pill" fill="#9a3412">第五–六篇 Ch 17–23</text>
+
+    <rect x="208" y="118" width="156" height="36" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="286" y="134" class="chip-txt">RTC 异步分块与端侧加速</text>
+    <text x="286" y="148" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 17–18 · TRT / FP8</text>
+
+    <rect x="374" y="118" width="156" height="36" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="452" y="134" class="chip-txt">ROS 2 中间件与安全包络</text>
+    <text x="452" y="148" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 19–20 · 阻抗 / HIL 急停</text>
+
+    <rect x="540" y="118" width="160" height="36" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="620" y="134" class="chip-txt">Sim-Real 统计与失败谱系</text>
+    <text x="620" y="148" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 21–22 · Wilson CI / 二分</text>
+
+    <rect x="710" y="118" width="162" height="36" rx="6" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="791" y="134" class="chip-txt">SO-101 端到端真机闭环</text>
+    <text x="791" y="148" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 23 · 45% → 88% 飞轮</text>
+  </g>
+
+  <line x1="535" y1="180" x2="535" y2="168" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#vla-arr-up)"/>
+
+  <!-- Layer 3: Pretraining, Fine-tuning, Embodied RL & Flywheel -->
+  <g>
+    <rect x="188" y="182" width="694" height="86" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.4"/>
+    <rect x="194" y="191" width="4" height="68" rx="2" fill="#4f46e5"/>
+    <text x="208" y="207" class="layer-title" fill="#3730a3">③ 大规模 VLA 预训练、高效微调、具身 RL 与人机纠错</text>
+    <text x="562" y="207" class="layer-hint" fill="#4338ca">图文协同防遗忘 × 在线破模仿上限</text>
+    <rect x="740" y="189" width="132" height="22" rx="11" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="806" y="204" class="ch-pill" fill="#3730a3">第四篇 Ch 13–16</text>
+
+    <rect x="208" y="220" width="156" height="36" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+    <text x="286" y="236" class="chip-txt">图文 Co-Training 与 I/O</text>
+    <text x="286" y="250" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 13 · 8×H100 混配配方</text>
+
+    <rect x="374" y="220" width="156" height="36" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+    <text x="452" y="236" class="chip-txt">SFT / LoRA 与分位数归一化</text>
+    <text x="452" y="250" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 14 · q01–q99 防毛刺</text>
+
+    <rect x="540" y="220" width="160" height="36" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+    <text x="620" y="236" class="chip-txt">离线/在线具身强化学习</text>
+    <text x="620" y="250" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 15 · HIL-SERL / VLA-RL</text>
+
+    <rect x="710" y="220" width="162" height="36" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+    <text x="791" y="236" class="chip-txt">人机协同纠错与飞轮</text>
+    <text x="791" y="250" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 16 · DAgger / HG-DAgger</text>
+  </g>
+
+  <line x1="535" y1="282" x2="535" y2="270" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#vla-arr-up)"/>
+
+  <!-- Layer 2: Embodied Data Engine, Simulation & World Models -->
+  <g>
+    <rect x="188" y="284" width="694" height="86" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+    <rect x="194" y="293" width="4" height="68" rx="2" fill="#059669"/>
+    <text x="208" y="309" class="layer-title" fill="#065f46">② 具身数据工程、高并发仿真与视频世界模型底座</text>
+    <text x="540" y="309" class="layer-hint" fill="#047857">硬件同步 × 物理清洗 × Real2Sim2Real</text>
+    <rect x="740" y="291" width="132" height="22" rx="11" fill="#d1fae5" stroke="#6ee7b7"/>
+    <text x="806" y="306" class="ch-pill" fill="#065f46">第三篇 Ch 9–12</text>
+
+    <rect x="208" y="322" width="156" height="36" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="286" y="338" class="chip-txt">遥操作硬件标定与同步</text>
+    <text x="286" y="352" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 9 · 手眼标定 / PTP</text>
+
+    <rect x="374" y="322" width="156" height="36" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="452" y="338" class="chip-txt">LeRobot 数据湖与清洗</text>
+    <text x="452" y="352" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 10 · 静止裁剪 / Jerk</text>
+
+    <rect x="540" y="322" width="160" height="36" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="620" y="338" class="chip-txt">GPU 仿真与 3DGS 合成</text>
+    <text x="620" y="352" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 11 · Isaac Lab / MimicGen</text>
+
+    <rect x="710" y="322" width="162" height="36" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="791" y="338" class="chip-txt">人手视频潜动作与世界模型</text>
+    <text x="791" y="352" font-size="9.2" fill="#64748b" text-anchor="middle">Ch 12 · Ego4D / LAPA</text>
+  </g>
+
+  <line x1="535" y1="384" x2="535" y2="372" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#vla-arr-up)"/>
+
+  <!-- Layer 1 (Bottom): Physical Control Foundation + VLA Architecture -->
+  <g>
+    <rect x="188" y="386" width="694" height="112" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"/>
+    <rect x="194" y="395" width="4" height="94" rx="2" fill="#0284c7"/>
+    <text x="208" y="411" class="layer-title" fill="#075985">① 物理控制底座与 VLA 核心架构（几何 · 动作生成 · 跨本体）</text>
+    <rect x="740" y="393" width="132" height="22" rx="11" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="806" y="408" class="ch-pill" fill="#0369a1">第一–二篇 Ch 1–8</text>
+
+    <!-- Row 1: Part 1 -->
+    <rect x="208" y="421" width="214" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="315" y="440" class="chip-txt">Ch 1 范式迁徙：模块化 → VLA</text>
+    <rect x="432" y="421" width="214" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="539" y="440" class="chip-txt">Ch 2 SE(3) / 6D 旋转与动作空间</text>
+    <rect x="656" y="421" width="216" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="764" y="440" class="chip-txt">Ch 3 协变量偏移与高频时间账</text>
+
+    <!-- Row 2: Part 2 -->
+    <rect x="208" y="458" width="128" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="272" y="477" class="chip-txt">Ch 4 3D 视觉底座</text>
+    <rect x="344" y="458" width="128" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="408" y="477" class="chip-txt">Ch 5 FAST 频域码</text>
+    <rect x="480" y="458" width="130" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="545" y="477" class="chip-txt">Ch 6 Diffusion/Flow</text>
+    <rect x="618" y="458" width="122" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="679" y="477" class="chip-txt">Ch 7 快慢双系统</text>
+    <rect x="748" y="458" width="124" height="30" rx="6" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="810" y="477" class="chip-txt">Ch 8 跨本体横评</text>
+  </g>
+
+  <!-- Footer legend -->
+  <text x="460" y="516" text-anchor="middle" font-size="10.8" fill="#64748b">联动《LLM 推理工程》（Roofline 与端侧加速）·《LLM 强化学习》（PPO/GRPO 范式）·《LLM 与 Agent 评测》（显著性）·《LLM 与 Agent 数据工程》（数据飞轮）</text>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="高并发 GPU 仿真、域随机化与 Real-to-Sim-to-Real 合成闭环流水线图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">高并发仿真、域随机化与 Real-to-Sim-to-Real 轨迹合成工厂</text>
+  <text x="32" y="55" class="sub">用 3DGS / 网格重建把真机工位搬进 GPU 并行仿真，经 MimicGen 空间变换与外观/动力学域随机化，将 10 条真机示范放大至 10,000 条。</text>
+
+  <!-- 4-Step Pipeline Loop -->
+  <!-- Step 1: Real-to-Sim -->
+  <rect x="32" y="76" width="198" height="178" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.4"/>
+  <rect x="44" y="88" width="66" height="20" rx="10" fill="#4f46e5"/>
+  <text x="77" y="102" class="pill" fill="#ffffff">Stage 1</text>
+  <text x="44" y="128" class="sec-t" fill="#3730a3">Real-to-Sim 重建</text>
+  <text x="44" y="150" class="card-s">• 手机/机械臂多视角扫描</text>
+  <text x="44" y="168" class="card-s">• 3DGS 照片级渲染资产</text>
+  <text x="44" y="186" class="card-s">• 碰撞凸包 + 物理参数辨识</text>
+  <text x="44" y="204" class="card-s">  (摩擦 μ / 质量 m / PD 阻尼)</text>
+  <rect x="44" y="218" width="174" height="24" rx="5" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="131" y="234" class="mono" font-size="9.3" fill="#4338ca" text-anchor="middle">数字孪生误差 &lt; 5mm</text>
+
+  <line x1="230" y1="165" x2="254" y2="165" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+
+  <!-- Step 2: GPU Sim + MimicGen -->
+  <rect x="256" y="76" width="212" height="178" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="268" y="88" width="66" height="20" rx="10" fill="#0284c7"/>
+  <text x="301" y="102" class="pill" fill="#ffffff">Stage 2</text>
+  <text x="268" y="128" class="sec-t" fill="#075985">轨迹增广（MimicGen）</text>
+  <text x="268" y="150" class="card-s">• 仅需 10 条人工种子示范</text>
+  <text x="268" y="168" class="card-s">• 按物体相对 SE(3) 切分子段</text>
+  <text x="268" y="186" class="card-s">• 随机重置物体位姿 + 重放</text>
+  <text x="268" y="204" class="card-s">• Isaac Lab / MJX / Genesis</text>
+  <rect x="268" y="218" width="188" height="24" rx="5" fill="#ffffff" stroke="#bae6fd"/>
+  <text x="362" y="234" class="mono" font-size="9.3" fill="#0369a1" text-anchor="middle">单卡 4,096 并行环境 · 100k FPS</text>
+
+  <line x1="468" y1="165" x2="492" y2="165" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 3: Domain Randomization -->
+  <rect x="494" y="76" width="200" height="178" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <rect x="506" y="88" width="66" height="20" rx="10" fill="#0d9488"/>
+  <text x="539" y="102" class="pill" fill="#ffffff">Stage 3</text>
+  <text x="506" y="128" class="sec-t" fill="#115e59">双维度域随机化</text>
+  <text x="506" y="150" class="card-s">• <tspan font-weight="700" fill="#0f766e">视觉域：</tspan>HDRI 光照/纹理</text>
+  <text x="506" y="168" class="card-s">  相机外参微扰 (±1.5cm)</text>
+  <text x="506" y="186" class="card-s">• <tspan font-weight="700" fill="#0f766e">物理域：</tspan>摩擦 ±40% / 延迟</text>
+  <text x="506" y="204" class="card-s">  关节噪声 / 负载惯量扰动</text>
+  <rect x="506" y="218" width="176" height="24" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="594" y="234" class="mono" font-size="9.3" fill="#0f766e" text-anchor="middle">仿真断言自动剔除失败轨迹</text>
+
+  <line x1="694" y1="165" x2="718" y2="165" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 4: Sim-to-Real Co-Training -->
+  <rect x="720" y="76" width="168" height="178" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <rect x="732" y="88" width="66" height="20" rx="10" fill="#d97706"/>
+  <text x="765" y="102" class="pill" fill="#ffffff">Stage 4</text>
+  <text x="732" y="128" class="sec-t" fill="#9a3412">Sim2Real 混训</text>
+  <text x="732" y="150" class="card-s">• 合成轨迹 + 少量真机</text>
+  <text x="732" y="168" class="card-s">  (典型 5:1 ~ 10:1)</text>
+  <text x="732" y="186" class="card-s">• 真机部署评测闭环</text>
+  <text x="732" y="204" class="card-s">• 识别 Gap 回灌标定</text>
+  <rect x="732" y="218" width="144" height="24" rx="5" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="804" y="234" class="mono" font-size="9.3" fill="#c2410c" text-anchor="middle">零样本/少样本泛化</text>
+
+  <!-- Feedback Arrow back to Stage 1 -->
+  <path d="M 804 254 L 804 274 L 131 274 L 131 258" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+  <rect x="348" y="263" width="232" height="20" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="464" y="277" class="mono" font-size="9.5" font-weight="700" fill="#9a3412" text-anchor="middle">真机失败轨迹 → 修正系统辨识 (SysID)</text>
+
+  <!-- Bottom Comparison: Sim Engines & Sim-to-Real Gap Breakdown -->
+  <rect x="32" y="296" width="424" height="158" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="319" class="sec-t">主流 GPU 仿真引擎工程选型对比</text>
+  <rect x="48" y="330" width="392" height="22" rx="4" fill="#f1f5f9"/>
+  <text x="104" y="345" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">引擎</text>
+  <text x="206" y="345" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">核心强项</text>
+  <text x="352" y="345" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">视觉与物理权衡</text>
+
+  <line x1="48" y1="378" x2="440" y2="378" stroke="#e2e8f0"/>
+  <text x="104" y="369" class="mono" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Isaac Lab</text>
+  <text x="206" y="369" font-size="10" fill="#334155" text-anchor="middle">PhysX GPU + 光追</text>
+  <text x="352" y="369" font-size="9.8" fill="#475569" text-anchor="middle">渲染最逼真，显存占用高</text>
+
+  <line x1="48" y1="406" x2="440" y2="406" stroke="#e2e8f0"/>
+  <text x="104" y="397" class="mono" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">MuJoCo MJX</text>
+  <text x="206" y="397" font-size="10" fill="#334155" text-anchor="middle">JAX 接触动力学精准</text>
+  <text x="352" y="397" font-size="9.8" fill="#475569" text-anchor="middle">接触最稳定，需外挂 3DGS</text>
+
+  <text x="104" y="427" class="mono" font-size="10" font-weight="700" fill="#4338ca" text-anchor="middle">Genesis</text>
+  <text x="206" y="427" font-size="10" fill="#334155" text-anchor="middle">刚柔耦合/流体原生</text>
+  <text x="352" y="427" font-size="9.8" fill="#475569" text-anchor="middle">纯 Python 易上手，吞吐极高</text>
+
+  <!-- Right Bottom: Sim-to-Real Gap Sources -->
+  <rect x="470" y="296" width="418" height="158" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>
+  <text x="486" y="319" class="sec-t" fill="#9f1239">三大 Sim-to-Real Gap 根因与对策</text>
+  <text x="486" y="344" class="card-s" fill="#881337">1. <tspan font-weight="700">视觉外观鸿沟：</tspan>镜面反光、透明杯体、阴影噪点 → 用 3DGS +</text>
+  <text x="502" y="361" class="card-s" fill="#881337">图像到图像风格迁移（Cosmos / ControlNet）贴合真机域。</text>
+  <text x="486" y="384" class="card-s" fill="#881337">2. <tspan font-weight="700">接触与柔性动力学鸿沟：</tspan>橡胶指垫形变、线缆阻力 → 真机</text>
+  <text x="502" y="401" class="card-s" fill="#881337">采样 50 条混合微调，严禁 100% 纯仿真零样本硬上线接触任务。</text>
+  <text x="486" y="424" class="card-s" fill="#881337">3. <tspan font-weight="700">延迟与执行器鸿沟：</tspan>在仿真中显式注入 20–60ms 动作延迟</text>
+  <text x="502" y="441" class="card-s" fill="#881337">和二阶电机低通滤波，逼真复现真机惯性滞后。</text>
+
+</svg>

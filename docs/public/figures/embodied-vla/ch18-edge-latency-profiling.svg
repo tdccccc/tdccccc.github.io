@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="VLA 端侧逐段延迟 Profiling 拆账与 Jetson Orin / Thor / RTX 4090 加速优化对比图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">VLA 端侧逐段延迟 Profiling、Roofline 瓶颈与 TensorRT 加速账本</text>
+  <text x="32" y="55" class="sub">联动《LLM 推理工程》Roofline 与 P99 尾延迟方法论：按 Vision / VLM Prefill / Action Head 逐段拆账，对比 BF16 到 FP8/INT8 收益。</text>
+
+  <!-- Left Panel: Per-Stage Latency Breakdown Stacked Bars (3B Flow VLA, 3 Cams, P95) -->
+  <rect x="32" y="72" width="512" height="256" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="95" class="sec-t" fill="#075985">① 3B Flow-VLA 逐段 P95 拆账（3 视角 224² · H=50 · K=10→5）</text>
+
+  <!-- Legend -->
+  <rect x="48" y="106" width="12" height="10" rx="2" fill="#38bdf8"/>
+  <text x="64" y="115" font-size="9.5" fill="#475569">图像/编码</text>
+  <rect x="130" y="106" width="12" height="10" rx="2" fill="#6366f1"/>
+  <text x="146" y="115" font-size="9.5" fill="#475569">VLM Prefill</text>
+  <rect x="218" y="106" width="12" height="10" rx="2" fill="#0d9488"/>
+  <text x="234" y="115" font-size="9.5" fill="#475569">Action Flow 去噪</text>
+  <rect x="334" y="106" width="12" height="10" rx="2" fill="#f59e0b"/>
+  <text x="350" y="115" font-size="9.5" fill="#475569">同步/回传</text>
+
+  <!-- Scale: 224ms = 344px -> 1.53 px/ms, start x=142 -->
+  <!-- Row 1: Orin 64GB PyTorch Eager BF16 (224ms) -->
+  <text x="48" y="146" class="mono" font-size="9.8" font-weight="700" fill="#1e293b">Orin PyTorch</text>
+  <text x="48" y="159" font-size="9" fill="#64748b">BF16 原生</text>
+  <rect x="142" y="135" width="86" height="22" rx="3" fill="#38bdf8"/>
+  <rect x="230" y="135" width="150" height="22" rx="3" fill="#6366f1"/>
+  <rect x="382" y="135" width="98" height="22" rx="3" fill="#0d9488"/>
+  <rect x="482" y="135" width="10" height="22" rx="3" fill="#f59e0b"/>
+  <text x="497" y="150" class="mono" font-size="10" font-weight="700" fill="#be123c">224ms</text>
+
+  <!-- Row 2: Orin 64GB TRT + W4A16/INT8 + CUDA Graph (66ms) -->
+  <text x="48" y="190" class="mono" font-size="9.8" font-weight="700" fill="#0f766e">Orin TRT-INT8</text>
+  <text x="48" y="203" font-size="9" fill="#0d9488">W4A16+Graph</text>
+  <rect x="142" y="179" width="26" height="22" rx="3" fill="#38bdf8"/>
+  <rect x="170" y="179" width="47" height="22" rx="3" fill="#6366f1"/>
+  <rect x="219" y="179" width="25" height="22" rx="3" fill="#0d9488"/>
+  <rect x="246" y="179" width="4" height="22" rx="3" fill="#f59e0b"/>
+  <text x="258" y="194" class="mono" font-size="10" font-weight="700" fill="#0f766e">66ms (3.4× 加速 · 满足异步 50Hz)</text>
+
+  <!-- Row 3: Jetson AGX Thor FP8 + TRT (27.5ms) -->
+  <text x="48" y="234" class="mono" font-size="9.8" font-weight="700" fill="#0369a1">Jetson Thor</text>
+  <text x="48" y="247" font-size="9" fill="#0284c7">FP8 TensorRT</text>
+  <rect x="142" y="223" width="11" height="22" rx="3" fill="#38bdf8"/>
+  <rect x="155" y="223" width="18" height="22" rx="3" fill="#6366f1"/>
+  <rect x="175" y="223" width="12" height="22" rx="3" fill="#0d9488"/>
+  <rect x="189" y="223" width="3" height="22" rx="3" fill="#f59e0b"/>
+  <text x="200" y="238" class="mono" font-size="10" font-weight="700" fill="#0369a1">27.5ms (3.4× · 机载双系统旗舰)</text>
+
+  <!-- Row 4: RTX 4090 FP8 + TRT (18.0ms — fastest!) -->
+  <text x="48" y="278" class="mono" font-size="9.8" font-weight="700" fill="#4338ca">RTX 4090</text>
+  <text x="48" y="291" font-size="9" fill="#4f46e5">FP8 TensorRT</text>
+  <rect x="142" y="267" width="8" height="22" rx="3" fill="#38bdf8"/>
+  <rect x="152" y="267" width="11" height="22" rx="3" fill="#6366f1"/>
+  <rect x="165" y="267" width="9" height="22" rx="3" fill="#0d9488"/>
+  <rect x="176" y="267" width="3" height="22" rx="3" fill="#f59e0b"/>
+  <text x="187" y="282" class="mono" font-size="10" font-weight="700" fill="#4338ca">18.0ms (3.5× · 1,008 GB/s 最快)</text>
+
+  <text x="48" y="316" class="card-s" font-size="9.6">提示：Action Head 单步 batch=1 为典型<tspan font-weight="700" fill="#be123c">访存受限（Memory-Bound）</tspan>，CUDA Graph + 权重量化收益最大！</text>
+
+  <!-- Right Panel: Roofline Diagnostic Summary -->
+  <rect x="560" y="72" width="328" height="256" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="576" y="95" class="sec-t" fill="#3730a3">② Roofline 归因：两类迥异瓶颈</text>
+
+  <!-- Mini Roofline schematic -->
+  <rect x="576" y="108" width="296" height="114" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+  <line x1="600" y1="202" x2="856" y2="202" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="600" y1="120" x2="600" y2="202" stroke="#64748b" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.4" points="600,202 710,136 852,136"/>
+  <line x1="710" y1="136" x2="710" y2="202" stroke="#94a3b8" stroke-dasharray="3 3"/>
+  <text x="710" y="214" class="mono" font-size="8.8" fill="#64748b" text-anchor="middle">拐点 Ridge</text>
+
+  <circle cx="648" cy="173" r="4.8" fill="#e11d48"/>
+  <text x="656" y="180" font-size="9.3" font-weight="700" fill="#be123c">Action 去噪 (访存)</text>
+
+  <circle cx="784" cy="136" r="4.8" fill="#059669"/>
+  <text x="784" y="128" font-size="9.3" font-weight="700" fill="#047857" text-anchor="middle">ViT + Prefill (算力)</text>
+
+  <text x="576" y="242" class="card-t" fill="#0f766e">精准量化红线（混合精度保动作）：</text>
+  <text x="576" y="261" class="card-s">• VLM 主干：INT8 / W4A16 几乎无损</text>
+  <text x="576" y="278" class="card-s">• Action Head：<tspan font-weight="700" fill="#be123c">严禁盲目 INT4！</tspan>保持 FP16</text>
+  <text x="576" y="295" class="card-s">• 视觉剪枝：删去静态背景 Token 降 35% 耗时</text>
+  <text x="576" y="312" class="card-s">• 消除 Python GIL：导出 C++ TensorRT 引擎</text>
+
+  <!-- Bottom Hardware Specs Table -->
+  <rect x="32" y="340" width="856" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="362" class="sec-t">③ 三档主流 VLA 端侧推理硬件算力、显存带宽与实测预算速查</text>
+
+  <rect x="48" y="372" width="824" height="22" rx="4" fill="#f1f5f9"/>
+  <text x="140" y="387" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">硬件平台</text>
+  <text x="294" y="387" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">统一显存 / 带宽</text>
+  <text x="452" y="387" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">稀疏/稠密 AI 算力</text>
+  <text x="614" y="387" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">TDP 功耗</text>
+  <text x="772" y="387" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">推荐部署模式</text>
+
+  <line x1="48" y1="416" x2="872" y2="416" stroke="#e2e8f0"/>
+  <text x="140" y="408" class="mono" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Jetson AGX Orin 64GB</text>
+  <text x="294" y="408" class="mono" font-size="10" fill="#334155" text-anchor="middle">64GB · 204.8 GB/s</text>
+  <text x="452" y="408" class="mono" font-size="10" fill="#334155" text-anchor="middle">~69 FP16 / ~138 INT8 (稠密)</text>
+  <text x="614" y="408" class="mono" font-size="10" fill="#475569" text-anchor="middle">30–60 W</text>
+  <text x="772" y="408" font-size="9.8" fill="#475569" text-anchor="middle">0.5B–3B TRT-INT8 异步机载</text>
+
+  <line x1="48" y1="438" x2="872" y2="438" stroke="#e2e8f0"/>
+  <text x="140" y="430" class="mono" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Jetson AGX Thor</text>
+  <text x="294" y="430" class="mono" font-size="10" fill="#334155" text-anchor="middle">128GB · 273 GB/s</text>
+  <text x="452" y="430" class="mono" font-size="10" fill="#334155" text-anchor="middle">~250 FP16 / ~500 FP8 (稠密)</text>
+  <text x="614" y="430" class="mono" font-size="10" fill="#475569" text-anchor="middle">40–130 W</text>
+  <text x="772" y="430" font-size="9.8" fill="#475569" text-anchor="middle">人形机载 S2+S1 全栈</text>
+
+  <text x="140" y="452" class="mono" font-size="10" font-weight="700" fill="#4338ca" text-anchor="middle">RTX 4090 (工作站/边缘盒)</text>
+  <text x="294" y="452" class="mono" font-size="10" fill="#334155" text-anchor="middle">24GB · 1,008 GB/s</text>
+  <text x="452" y="452" class="mono" font-size="10" fill="#334155" text-anchor="middle">330 FP16 / 660 FP8 TFLOPS</text>
+  <text x="614" y="452" class="mono" font-size="10" fill="#475569" text-anchor="middle">450 W</text>
+  <text x="772" y="452" font-size="9.8" fill="#475569" text-anchor="middle">桌面工位局域网低延迟服务</text>
+
+</svg>

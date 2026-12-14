@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="VLA 失败谱系六大象限与系统化真机排障二分定位树图">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .sec-t { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .card-t { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .card-s { font-size: 10.5px; fill: #475569; }
+    .pill { font-size: 10.2px; font-weight: 700; text-anchor: middle; }
+    .ax { font-size: 10.5px; fill: #475569; }
+    .ax-t { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  </style>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
+
+  <text x="32" y="34" class="title">VLA 失败谱系六大类与系统化二分排障归因树</text>
+  <text x="32" y="55" class="sub">面对「训练 Loss 很漂亮但真机全失败」的经典黑盒困局，严禁盲调学习率；按数据/坐标 → 感知 → 动作头 → 延迟/底层四级二分剥离根因。</text>
+
+  <!-- Top Section: 6-Category Failure Taxonomy -->
+  <rect x="32" y="72" width="856" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="94" class="sec-t">① 真机 VLA 失败谱系六大高频症状（贴标签归档至失败账本）</text>
+
+  <rect x="48" y="106" width="130" height="100" rx="7" fill="#ffffff" stroke="#fda4af"/>
+  <text x="113" y="125" class="card-t" fill="#be123c" text-anchor="middle">1. 原地发呆</text>
+  <text x="113" y="143" class="card-s" text-anchor="middle">末端静止微抖</text>
+  <text x="113" y="160" class="card-s" text-anchor="middle">根因：未裁静止段</text>
+  <text x="113" y="176" class="card-s" text-anchor="middle">或归一化压缩</text>
+  <text x="113" y="196" class="mono" font-size="9" fill="#e11d48" text-anchor="middle">查 Ch10 / Ch14</text>
+
+  <rect x="187" y="106" width="130" height="100" rx="7" fill="#ffffff" stroke="#fdba74"/>
+  <text x="252" y="125" class="card-t" fill="#9a3412" text-anchor="middle">2. 抓取偏 2cm</text>
+  <text x="252" y="143" class="card-s" text-anchor="middle">反复空抓擦边</text>
+  <text x="252" y="160" class="card-s" text-anchor="middle">根因：相机位移/</text>
+  <text x="252" y="176" class="card-s" text-anchor="middle">缺少腕部视角</text>
+  <text x="252" y="196" class="mono" font-size="9" fill="#d97706" text-anchor="middle">查 Ch04 / Ch09</text>
+
+  <rect x="326" y="106" width="130" height="100" rx="7" fill="#ffffff" stroke="#a5b4fc"/>
+  <text x="391" y="125" class="card-t" fill="#3730a3" text-anchor="middle">3. 选错物体</text>
+  <text x="391" y="143" class="card-s" text-anchor="middle">无视语言指令</text>
+  <text x="391" y="160" class="card-s" text-anchor="middle">根因：语言遗忘或</text>
+  <text x="391" y="176" class="card-s" text-anchor="middle">指令多样性不足</text>
+  <text x="391" y="196" class="mono" font-size="9" fill="#4f46e5" text-anchor="middle">查 Ch13 Co-Train</text>
+
+  <rect x="465" y="106" width="130" height="100" rx="7" fill="#ffffff" stroke="#7dd3fc"/>
+  <text x="530" y="125" class="card-t" fill="#0369a1" text-anchor="middle">4. 轨迹顿挫</text>
+  <text x="530" y="143" class="card-s" text-anchor="middle">机械臂震荡/停顿</text>
+  <text x="530" y="160" class="card-s" text-anchor="middle">根因：推理超时/</text>
+  <text x="530" y="176" class="card-s" text-anchor="middle">多峰平均/无 RTC</text>
+  <text x="530" y="196" class="mono" font-size="9" fill="#0284c7" text-anchor="middle">查 Ch17 / Ch18</text>
+
+  <rect x="604" y="106" width="130" height="100" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="669" y="125" class="card-t" fill="#065f46" text-anchor="middle">5. 接触过载</text>
+  <text x="669" y="143" class="card-s" text-anchor="middle">砸桌/插孔卡死</text>
+  <text x="669" y="160" class="card-s" text-anchor="middle">根因：位置刚度过高</text>
+  <text x="669" y="176" class="card-s" text-anchor="middle">缺阻抗与力觉反馈</text>
+  <text x="669" y="196" class="mono" font-size="9" fill="#059669" text-anchor="middle">查 Ch19 / Ch20</text>
+
+  <rect x="743" y="106" width="130" height="100" rx="7" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="808" y="125" class="card-t" fill="#5b21b6" text-anchor="middle">6. 永不恢复</text>
+  <text x="808" y="143" class="card-s" text-anchor="middle">滑落后原地死循环</text>
+  <text x="808" y="160" class="card-s" text-anchor="middle">根因：协变量偏移</text>
+  <text x="808" y="176" class="card-s" text-anchor="middle">缺纠偏与负样本</text>
+  <text x="808" y="196" class="mono" font-size="9" fill="#7c3aed" text-anchor="middle">查 Ch15 / Ch16</text>
+
+  <!-- Bottom Section: 4-Stage Binary Bisect Diagnostic Tree -->
+  <rect x="32" y="234" width="856" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="48" y="256" class="sec-t" fill="#0f766e">② 四步二分定位树（30 分钟内隔离 90% 工程 Bug，避免无效重训）</text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="272" width="182" height="96" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="139" y="291" class="card-t" fill="#3730a3" text-anchor="middle">探针 1：离线开环回放</text>
+  <text x="139" y="309" class="card-s" text-anchor="middle">用训练集录包测 MSE</text>
+  <text x="139" y="325" class="card-s" text-anchor="middle">与轨迹重叠曲线</text>
+  <rect x="58" y="336" width="162" height="22" rx="4" fill="#ffe4e6"/>
+  <text x="139" y="351" font-size="9.2" font-weight="700" fill="#be123c" text-anchor="middle">异常 → 查归一化/轴序/RGB</text>
+
+  <line x1="230" y1="320" x2="256" y2="320" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <text x="243" y="311" font-size="9" font-weight="700" fill="#047857" text-anchor="middle">通过</text>
+
+  <!-- Step 2 -->
+  <rect x="258" y="272" width="184" height="96" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="350" y="291" class="card-t" fill="#0369a1" text-anchor="middle">探针 2：静态输入替换</text>
+  <text x="350" y="309" class="card-s" text-anchor="middle">对比采集期 vs 部署期</text>
+  <text x="350" y="325" class="card-s" text-anchor="middle">图像裁剪/曝光/分辨率</text>
+  <rect x="268" y="336" width="164" height="22" rx="4" fill="#ffe4e6"/>
+  <text x="350" y="351" font-size="9.2" font-weight="700" fill="#be123c" text-anchor="middle">异常 → 查 BGR/Resize/外参</text>
+
+  <line x1="442" y1="320" x2="468" y2="320" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <text x="455" y="311" font-size="9" font-weight="700" fill="#047857" text-anchor="middle">通过</text>
+
+  <!-- Step 3 -->
+  <rect x="470" y="272" width="184" height="96" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="562" y="291" class="card-t" fill="#115e59" text-anchor="middle">探针 3：慢速低频闭环</text>
+  <text x="562" y="309" class="card-s" text-anchor="middle">降频至 5Hz 同步单步</text>
+  <text x="562" y="325" class="card-s" text-anchor="middle">隔离实时队列与延迟</text>
+  <rect x="480" y="336" width="164" height="22" rx="4" fill="#ffe4e6"/>
+  <text x="562" y="351" font-size="9.2" font-weight="700" fill="#be123c" text-anchor="middle">慢跑成功 → 查延迟/RTC/IK</text>
+
+  <line x1="654" y1="320" x2="680" y2="320" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+  <text x="667" y="311" font-size="9" font-weight="700" fill="#047857" text-anchor="middle">仍失败</text>
+
+  <!-- Step 4 -->
+  <rect x="682" y="272" width="190" height="96" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="777" y="291" class="card-t" fill="#9a3412" text-anchor="middle">探针 4：分布与策略归因</text>
+  <text x="777" y="309" class="card-s" text-anchor="middle">确认纯属策略泛化不足</text>
+  <text x="777" y="325" class="card-s" text-anchor="middle">或协变量偏移导致失败</text>
+  <rect x="692" y="336" width="170" height="22" rx="4" fill="#d1fae5"/>
+  <text x="777" y="351" font-size="9.2" font-weight="700" fill="#065f46" text-anchor="middle">对症：HG-DAgger / 增数据</text>
+
+  <!-- Golden Debug Tip Footer -->
+  <rect x="48" y="384" width="824" height="60" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="64" y="405" class="card-t" fill="#1e293b">高频「幽灵 Bug」前三名（占真机首次部署翻车 70%+）：</text>
+  <text x="64" y="425" class="card-s">① 训练用 RGB 推理喂了 OpenCV BGR；② 夹爪开合定义反了（0=闭/1=开 颠倒）；③ 训练录的是「目标关节指令」，推理误喂了「当前观测关节」当增量基准。</text>
+
+</svg>
