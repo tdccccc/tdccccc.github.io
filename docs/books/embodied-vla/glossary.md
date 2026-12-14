@@ -2,7 +2,7 @@
 
 正文首次出现的专业术语均链接至本页；将鼠标悬停在带虚线下划线的术语上即可查看精简释义。
 
-[核心公式与延迟账本速查卡](/books/embodied-vla/toolkit/formulas-and-ledgers) · [真机数采与防炸机红线清单](/books/embodied-vla/toolkit/deployment-checklist) · [最小可运行 Python VLA 工具箱](/books/embodied-vla/toolkit/reference-code)
+[核心公式、坐标系与延迟估算速查表](/books/embodied-vla/toolkit/formulas-and-ledgers) · [真机采集、标定与上机安全检查清单](/books/embodied-vla/toolkit/deployment-checklist) · [最小可运行 Python VLA 工具箱](/books/embodied-vla/toolkit/reference-code)
 
 ## 视觉-语言-动作模型（Vision-Language-Action, VLA） {#vla}
 
@@ -24,7 +24,7 @@
 
 ## 6D 连续旋转表征（Rot6D） {#rot6d}
 
-由 Zhou 等（2019）提出的无奇异点三维旋转表示法：取旋转矩阵 $\mathbf{R} \in \mathrm{SO}(3)$ 的前两列共 6 个实数作为网络输出，再经 Gram-Schmidt 正交化与叉积唯一重构合法旋转矩阵，彻底规避欧拉角万向锁与四元数双倍覆盖（$\mathbf{q} \equiv -\mathbf{q}$）不连续问题。
+由 Zhou 等（2019）提出的无奇异点三维旋转表示法：取旋转矩阵 $\mathbf{R} \in \mathrm{SO}(3)$ 的前两列共 6 个实数作为网络输出，再经 Gram-Schmidt 正交化与叉积唯一重构合法旋转矩阵，规避欧拉角万向锁与四元数双倍覆盖（$\mathbf{q} \equiv -\mathbf{q}$）不连续问题。
 
 常见写法：`Rot6D`、`6D 旋转表征`、`连续 6D 旋转`。
 
@@ -36,7 +36,7 @@
 
 ## 累积误差与协变量偏移（Compounding Error / Covariate Shift） {#compounding_error}
 
-在纯离线行为克隆（BC）中，策略执行时产生的微小预测误差会将机器人推离专家示范分布，触发更大的分布外（OOD）预测偏差并呈二次方级放大（误差上界 $O(\epsilon T_{\text{ep}}^2)$），最终导致抓取偏斜或任务崩溃的现象。
+在纯离线行为克隆（BC）中，策略执行时产生的微小预测误差会将机器人推离专家示范分布，触发更大的分布外（OOD）预测偏差并呈二次方级放大（误差上界 $O(\epsilon T_{\text{ep}}^2)$），最终导致抓取偏离或任务失败的现象。
 
 常见写法：`累积误差`、`Compounding Error`、`协变量偏移`。
 
@@ -46,15 +46,15 @@
 
 常见写法：`Action Chunking`、`动作分块`、`动作块`。
 
-## 闭环控制时间账本（Control Loop Budget） {#control_loop_budget}
+## 闭环控制时间预算（Control Loop Budget） {#control_loop_budget}
 
-真机闭环控制中，单周期内传感器采帧同步（$T_{\text{sense}}$）、策略推理（$T_{\text{infer}}$）、通信队列传输（$T_{\text{comm}}$）与底层伺服解算（$T_{\text{ctrl}}$）之和必须约束在执行周期 $\Delta t_{\text{exec}} = 1/f_{\text{ctrl}}$（或异步前瞻窗口）之内的端到端延迟预算核算体系。
+真机闭环控制中，单周期内传感器采帧同步（$T_{\text{sense}}$）、策略推理（$T_{\text{infer}}$）、通信队列传输（$T_{\text{comm}}$）与底层伺服解算（$T_{\text{ctrl}}$）之和，必须控制在执行周期 $\Delta t_{\text{exec}} = 1/f_{\text{ctrl}}$（或异步前瞻窗口）以内的端到端延迟预算约束。
 
-常见写法：`控制闭环时间账`、`Control Loop Budget`、`延迟预算`。
+常见写法：`闭环控制时间预算`、`Control Loop Budget`、`延迟预算`。
 
 ## 视觉空间定位（Visual Grounding） {#visual_grounding}
 
-将自然语言指令中的物体语义、属性与空间关系（如“红色杯子左侧的蓝色积木”）精确锚定到图像二维像素坐标、掩码或三维物理坐标 $(x, y, z)$ 的跨模态感知能力，是 VLA 实现跨物体泛化的前置基石。
+将自然语言指令中的物体语义、属性与空间关系（如“红色杯子左侧的蓝色积木”）准确对应到图像二维像素坐标、掩码或三维物理坐标 $(x, y, z)$ 的跨模态感知能力，是 VLA 实现跨物体泛化的基础能力。
 
 常见写法：`Visual Grounding`、`视觉定位`、`空间指代理解`。
 
@@ -102,13 +102,13 @@ Physical Intelligence 提出的动作块无损/低损压缩分词算法：先对
 
 ## 手眼标定（Hand-Eye Calibration） {#hand_eye_calibration}
 
-求解机器人基座坐标系、末端执行器坐标系与相机光心坐标系之间刚体变换矩阵 $\mathbf{T} \in \mathrm{SE}(3)$ 的几何标定过程（分为眼在手外 Eye-to-Hand 与眼在手上 Eye-in-Hand 两类，核心求解 $\mathbf{A}\mathbf{X} = \mathbf{X}\mathbf{B}$），是 3D 视觉注入与跨机位迁移的精度底线。
+求解机器人基座坐标系、末端执行器坐标系与相机光心坐标系之间刚体变换矩阵 $\mathbf{T} \in \mathrm{SE}(3)$ 的几何标定过程（分为眼在手外 Eye-to-Hand 与眼在手上 Eye-in-Hand 两类，核心求解 $\mathbf{A}\mathbf{X} = \mathbf{X}\mathbf{B}$），是 3D 视觉注入与跨机位迁移的精度前提。
 
 常见写法：`手眼标定`、`Hand-Eye Calibration`、`外参标定`。
 
 ## LeRobot 数据集格式（LeRobot Format） {#lerobot_format}
 
-Hugging Face LeRobot 生态推行的现代化具身数据湖存储标准（v2/v3）：将高频状态、动作与时间戳列存为 Apache Parquet 表，将多视角同步视频压缩为硬件可解码的 MP4/AV1 视频流，并以轻量 JSON 元数据记录帧索引、统计分位数与任务描述，兼顾高压缩比与流式随机寻址。
+Hugging Face LeRobot 生态推行的具身数据存储格式标准（v2/v3）：将高频状态、动作与时间戳列存为 Apache Parquet 表，将多视角同步视频压缩为硬件可解码的 MP4/AV1 视频流，并以轻量 JSON 元数据记录帧索引、统计分位数与任务描述，兼顾高压缩比与流式随机寻址。
 
 常见写法：`LeRobot 格式`、`LeRobot Format`、`Parquet+MP4 具身格式`。
 
@@ -126,13 +126,13 @@ Hugging Face LeRobot 生态推行的现代化具身数据湖存储标准（v2/v3
 
 ## 实到仿重建（Real-to-Sim） {#real_to_sim}
 
-利用多视角重建、3D Gaussian Splatting（3DGS）、网格/铰接体识别与系统辨识（System Identification），将真实场景的几何外观、物体物理属性与机械臂动力学参数高保真复刻进物理仿真器，以支撑低成本仿真增广与策略上机前预评测的管线。
+利用多视角重建、3D Gaussian Splatting（3DGS）、网格/铰接体识别与系统辨识（System Identification），将真实场景的几何外观、物体物理属性与机械臂动力学参数重构到物理仿真器中，以支撑低成本仿真增广与策略上机前预评测的管线。
 
 常见写法：`Real-to-Sim`、`实到仿`、`数字孪生重建`。
 
 ## 潜动作表征（Latent Action） {#latent_action}
 
-无需真实关节动作标签，直接从无标注人类操作视频的相邻帧变换 $(\mathbf{o}_t, \mathbf{o}_{t+k})$ 中通过逆动力学瓶颈与向量量化自监督学得的紧凑离散/连续变化表征 $\mathbf{z}_t$（如 LAPA、Genie、UniVLA），用于打通海量互联网视频与少量真机数据的预训练鸿沟。
+无需真实关节动作标签，直接从无标注人类操作视频的相邻帧变换 $(\mathbf{o}_t, \mathbf{o}_{t+k})$ 中通过逆动力学瓶颈与向量量化自监督学得的紧凑离散/连续变化表征 $\mathbf{z}_t$（如 LAPA、Genie、UniVLA），用于将大规模互联网视频纳入具身预训练，缓解真机标注数据稀缺的问题。
 
 常见写法：`潜动作`、`Latent Action`、`无监督动作表征`。
 
@@ -156,15 +156,15 @@ Hugging Face LeRobot 生态推行的现代化具身数据湖存储标准（v2/v3
 
 ## 人在回路真机强化学习（HIL-SERL） {#hil_serl}
 
-由 Luo 等（2024）提出的面向真机高样本效率的在线强化学习框架（Human-in-the-Loop Sample-Efficient Robotic RL）：结合少量专家示范预热、人类实时纠错介入缓冲区、视觉分类器奖励与高更新比（UTD）Actor-Critic 训练，通常可在 1–2.5 小时真机交互内把精细接触操作成功率推至接近 100%。
+由 Luo 等（2024）提出的面向真机高样本效率的在线强化学习框架（Human-in-the-Loop Sample-Efficient Robotic RL）：结合少量专家示范预热、人类实时纠错介入缓冲区、视觉分类器奖励与高更新比（UTD）Actor-Critic 训练，通常可在 1–2.5 小时真机交互内将精细接触操作任务的成功率提升至接近 100%。
 
 常见写法：`HIL-SERL`、`真机在线 RL`、`人在回路强化学习`。
 
 ## 人类门控数据集聚合（HG-DAgger） {#hg_dagger}
 
-Human-Gated DAgger：让已部署策略在真机自主运行，人类监督员仅在观察到策略即将偏离安全边界或陷入失败状态时按门控键接管纠偏，并将“高价值纠偏片段”增量回流到训练集持续迭代的在线模仿学习飞轮，能以极少人工标注精准消灭长尾协变量偏移。
+Human-Gated DAgger：让已部署策略在真机上自主运行，人类监督员仅在策略即将偏离安全边界或进入失败状态时按下门控键接管纠偏，并将纠偏片段增量加入训练集持续迭代的在线模仿学习方法，能够以较少人工干预显著缓解长尾协变量偏移。
 
-常见写法：`HG-DAgger`、`人类门控纠错`、`在线接管数据飞轮`。
+常见写法：`HG-DAgger`、`人类门控纠偏`、`在线接管模仿学习`。
 
 ## 时间集成（Temporal Ensembling） {#temporal_ensembling}
 
@@ -174,13 +174,13 @@ Human-Gated DAgger：让已部署策略在真机自主运行，人类监督员�
 
 ## 实时异步动作块拼接（Real-Time Chunking, RTC） {#rtc}
 
-Physical Intelligence 提出的异步推理-执行同步机制：当策略因单次推理耗时 $T_{\text{infer}}$ 跨越 $d_{\text{inf}} = \lceil T_{\text{infer}} / \Delta t_{\text{exec}} \rceil$ 个控制步而无法在单周期内完成时，机器人在后台继续执行旧动作块的前缀，同时新动作块推理以旧块未执行的剩余前缀为软引导/修复条件（Inpainting / Guided Flow），实现零停顿且低 Jerk 的连续无缝拼接。
+Physical Intelligence 提出的异步推理-执行同步机制：当策略因单次推理耗时 $T_{\text{infer}}$ 跨越 $d_{\text{inf}} = \lceil T_{\text{infer}} / \Delta t_{\text{exec}} \rceil$ 个控制步而无法在单周期内完成时，机器人在后台继续执行旧动作块的前缀，同时新动作块推理以旧块未执行的剩余前缀为软引导/修复条件（Inpainting / Guided Flow），在避免停顿的同时降低轨迹切换时的加加速度（Jerk），实现平滑过渡。
 
 常见写法：`RTC`、`Real-Time Chunking`、`异步动作块拼接`。
 
 ## 屋顶线性能模型（Roofline Model） {#roofline}
 
-以算术强度（Arithmetic Intensity，每字节访存对应的浮点运算次数 FLOPs/Byte）为横轴、硬件可达吞吐为纵轴的硬件瓶颈分析模型；用于清晰界定端侧 VLA 推理中各算子（如 Vision Encoder 卷积/GEMM 与自回归/小批量动作头）究竟受限于芯片算力天花板（Compute-bound）还是显存带宽天花板（Memory-bound）。
+以算术强度（Arithmetic Intensity，每字节访存对应的浮点运算次数 FLOPs/Byte）为横轴、硬件可达吞吐为纵轴的硬件瓶颈分析模型；用于界定端侧 VLA 推理中各算子（如 Vision Encoder 卷积/GEMM 与自回归/小批量动作头）究竟受限于芯片算力上限（Compute-bound）还是显存带宽上限（Memory-bound）。
 
 常见写法：`Roofline`、`屋顶线模型`、`算力-带宽瓶颈分析`。
 
@@ -192,9 +192,9 @@ Physical Intelligence 提出的异步推理-执行同步机制：当策略因单
 
 ## 真机安全包络（Safety Envelope） {#safety_envelope}
 
-在高层神经网络策略与底层电机驱动之间独立运行的确定性物理防护层，通过硬编码的笛卡尔工作空间围栏、关节位置/速度/加速度/力矩钳位、看门狗心跳超时保护与硬件级物理急停（E-Stop）构成纵深防线，确保无论 VLA 输出何种异常指令都不会引发炸机或伤人。
+在高层神经网络策略与底层电机驱动之间独立运行的确定性安全防护层，通过硬编码的笛卡尔工作空间限位、关节位置/速度/加速度/力矩钳位、看门狗心跳超时保护与硬件级急停开关（E-Stop）构成多层防护，确保即使 VLA 输出异常指令也不会引发设备碰撞损坏或人员伤害。
 
-常见写法：`安全包络`、`Safety Envelope`、`防炸机护栏`。
+常见写法：`安全包络`、`Safety Envelope`、`上机安全防护层`。
 
 ## 仿实鸿沟（Sim-to-Real Gap） {#sim_real_gap}
 
@@ -210,6 +210,6 @@ Physical Intelligence 提出的异步推理-执行同步机制：当策略因单
 
 ## 人形全身控制（Whole-Body Control, WBC） {#wbc}
 
-针对高自由度（通常 25–45 DoF）浮动基座人形或轮足机器人，在严格满足零力矩点/质心平衡、足端摩擦锥与关节力矩约束的前提下，协同协调下肢行走站立与上肢双臂末端操作的底层高频控制架构（经典优化 QP/MPC 或强化学习 Sim-to-Real 跟踪策略，常运行于 50–500 Hz）。
+针对高自由度（通常 25–45 DoF）浮动基座人形或轮足机器人，在严格满足零力矩点/质心平衡、足端摩擦锥与关节力矩约束的前提下，协同控制下肢行走站立与上肢双臂末端操作的底层高频控制架构（经典优化 QP/MPC 或强化学习 Sim-to-Real 跟踪策略，常运行于 50–500 Hz）。
 
 常见写法：`WBC`、`全身控制`、`Whole-Body Control`。

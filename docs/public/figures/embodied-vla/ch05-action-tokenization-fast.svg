@@ -37,7 +37,7 @@
   <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
 
   <text x="32" y="34" class="title">离散动作 Token 化：从逐维均匀分箱到频域压缩（FAST）</text>
-  <text x="32" y="55" class="sub">高频率控制下相邻帧高度相关，逐帧分箱不仅序列爆炸，还会导致边际信息熵塌陷；FAST 借 DCT 频域稀疏性 + BPE 实现 5×–10× 压缩。</text>
+  <text x="32" y="55" class="sub">高频率控制下相邻帧高度相关，逐帧分箱不仅序列过长，还会导致边际信息熵塌陷；FAST 借 DCT 频域稀疏性 + BPE 实现 5×–10× 压缩。</text>
 
   <!-- Top Row: Uniform Binning Problem (RT-2 / OpenVLA) -->
   <rect x="32" y="72" width="856" height="122" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>

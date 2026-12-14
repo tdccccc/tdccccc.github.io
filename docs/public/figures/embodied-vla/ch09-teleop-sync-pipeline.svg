@@ -96,7 +96,7 @@
   <text x="457" y="224" class="mono" font-size="9.2" fill="#0f766e" text-anchor="middle">t_k (PTP/GPIO 锁相，统一重采样 30/50Hz)</text>
 
   <rect x="312" y="248" width="290" height="44" rx="6" fill="#fff1f2" stroke="#fda4af"/>
-  <text x="457" y="266" font-size="10.2" font-weight="700" fill="#be123c" text-anchor="middle">避坑：USB 曝光漂移 80ms → 观测滞后于动作</text>
+  <text x="457" y="266" font-size="10.2" font-weight="700" fill="#be123c" text-anchor="middle">注意：USB 曝光漂移 80ms → 观测滞后于动作</text>
   <text x="457" y="282" font-size="9.6" fill="#9f1239" text-anchor="middle">模型学到「动作已发生后图像才变化」的虚假因果</text>
 
   <!-- Arrow -> Calibration & Storage -->
@@ -120,7 +120,7 @@
 
   <!-- Bottom Bandwidth & Storage Ledger -->
   <rect x="32" y="318" width="856" height="142" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="48" y="341" class="sec-t">④ 3 视角 640×480@30Hz 遥操作采集带宽与存储账本（单台双臂工作站）</text>
+  <text x="48" y="341" class="sec-t">④ 3 视角 640×480@30Hz 遥操作采集带宽与存储估算（单台双臂工作站）</text>
 
   <rect x="48" y="354" width="254" height="90" rx="7" fill="#f0f9ff" stroke="#bae6fd"/>
   <text x="62" y="374" class="card-t" fill="#0369a1">原始未压缩流（内存/USB 总线）</text>

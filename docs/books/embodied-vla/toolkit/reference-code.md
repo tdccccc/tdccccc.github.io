@@ -1,11 +1,11 @@
-# 最小可运行 Python VLA 工程工具箱
+# 最小可运行 Python VLA 工具箱
 
-<p class="chapter-summary">零外部重依赖纯 Python 3.10+ 标准库实现，与全书公式与延迟账本速查卡严格对齐：覆盖 SE(3) 相对位姿变换与 6D 连续旋转正交化、1%–99% 分位数动作归一化、DCT-II / 简化版 FAST 动作块频域编解码、1D/2D Flow Matching ODE 欧拉积分、Temporal Ensembling 与 RTC 异步安全动作队列，以及物理轨迹清洗门禁与真机 Wilson 置信区间，附完整可运行单元测试。</p>
+<p class="chapter-summary">仅依赖 Python 3.10+ 标准库的精简实现，与全书公式与延迟估算速查表保持一致：包含 SE(3) 相对位姿变换与 6D 连续旋转正交化、1%–99% 分位数动作归一化、DCT-II 与简化版 FAST 动作块频域编解码、1D/2D Flow Matching ODE 欧拉积分、Temporal Ensembling 与 RTC 异步安全动作队列，以及物理轨迹清洗校验与真机评测 Wilson 置信区间，并附带完整可运行单元测试。</p>
 
-具身智能工程最危险的 Bug 往往不在百亿参数权重里，而藏在几十行前处理与控制胶水代码中：旋转矩阵少转置一次、动作归一化被单个毛刺压扁、异步队列边界少算一个延迟步数 $d_{\text{inf}}$，上机瞬间就会引发机械臂剧烈抖动甚至撞机。下面整套模块**仅依赖 Python 3.10+ 标准库**，所有数学定义与 [核心公式、坐标系变换与控制延迟账本速查卡](/books/embodied-vla/toolkit/formulas-and-ledgers) 逐行一致，可直接保存为 `vla_toolkit.py` 运行自检并嵌入数据清洗与真机部署 CI 门禁。
+具身智能工程中许多严重故障并非来自大模型权重本身，而是隐藏在几十行前处理与控制接口代码中：旋转矩阵少做一次转置、动作归一化被单个离群值压缩了有效范围、异步队列边界少算一个延迟步数 $d_{\text{inf}}$，都可能在上机运行时导致机械臂剧烈抖动甚至碰撞。下面这组模块**仅依赖 Python 3.10+ 标准库**，数学定义与 [核心公式、坐标系与延迟估算速查表](/books/embodied-vla/toolkit/formulas-and-ledgers) 严格对应，可直接保存为 `vla_toolkit.py` 运行自检，并集成到数据清洗与真机部署的 CI 流程中。
 
 ```python
-"""具身智能与 VLA 工程核心工具箱（纯 Python 3.10+ 标准库，零外部依赖）。"""
+"""具身智能与 VLA 工程核心工具箱（仅依赖 Python 3.10+ 标准库）。"""
 from __future__ import annotations
 
 import math
@@ -86,7 +86,7 @@ def _empirical_quantile(sorted_vals: Sequence[float], q: float) -> float:
 
 @dataclass
 class QuantileActionNormalizer:
-    """按维度统计 1%–99% 分位数并将动作稳健映射至 [-1, 1]，防遥操毛刺压缩有效量程。"""
+    """按维度统计 1%–99% 分位数并将动作稳健映射至 [-1, 1]，避免遥操作毛刺压缩有效量程。"""
 
     q_low: float = 0.01
     q_high: float = 0.99
@@ -181,7 +181,7 @@ class FastActionCodec:
         return [[cols[d][t] for d in range(dim)] for t in range(horizon)]
 
 
-# === 4. 极简 1D/2D Flow Matching ODE 欧拉积分器（第 6 章） ===
+# === 4. 简化 1D/2D Flow Matching ODE 欧拉积分器（第 6 章） ===
 
 class FlowMatchingStepper:
     """直线条件流匹配（CFM）损失与前向 Euler 积分器，附双峰解析边际速度场用于步数消融。"""
@@ -250,7 +250,7 @@ class TemporalEnsembler:
 
 
 class RtcAsyncActionQueue:
-    """RTC 异步动作队列：延迟前瞻拼接 + 前缀冻结平滑过渡 + 底层速度/加速度安全钳位。"""
+    """RTC 异步动作队列：延迟前瞻拼接、前缀固定平滑过渡与底层速度/加速度限幅。"""
 
     def __init__(
         self, dt: float, d_inf: int, s_exec: int, max_vel: float, max_acc: float, blend_steps: int = 4
@@ -269,7 +269,7 @@ class RtcAsyncActionQueue:
         if not self._queue:
             self._queue = [list(a) for a in new_chunk]
             return
-        # 若队列发生部分欠载（0 < len < d_inf），按实际余量冻结并无缝续接，避免跳过中间步
+        # 若队列发生部分欠载（0 < len < d_inf），按实际余量固定前缀并平滑续接，避免跳过中间步
         k_freeze = min(len(self._queue), self.d_inf)
         frozen, old_tail = self._queue[:k_freeze], self._queue[k_freeze:]
         new_tail = [list(a) for a in new_chunk[k_freeze:]]
@@ -299,14 +299,14 @@ class RtcAsyncActionQueue:
         return list(safe)
 
 
-# === 6. 物理轨迹清洗门禁与真机评测 Wilson 置信区间（第 10、21 章） ===
+# === 6. 物理轨迹清洗校验与真机评测 Wilson 置信区间（第 10、21 章） ===
 
 def clean_physical_trajectory(
     timestamps: Vec, actions: Sequence[Vec],
     idle_eps: float = 1e-3, max_vel: float = 3.0, max_jerk: float = 150.0,
     max_dt_jitter: float = 0.35, min_active_frames: int = 10,
 ) -> dict[str, Any]:
-    """裁剪首尾静止死区，并联合核验最短有效帧数、时间戳漂移、速度尖峰与 Jerk 异常。"""
+    """裁剪首尾静止死区，并联合检查最短有效帧数、时间戳漂移、速度尖峰与 Jerk 异常。"""
     n = len(timestamps)
     if n < 4 or n != len(actions) or min_active_frames < 4:
         raise ValueError("timestamps 与 actions 长度必须一致且不少于 4 帧，min_active_frames >= 4")
@@ -358,7 +358,7 @@ def wilson_ci(successes: int, trials: int, z: float = 1.959963984540054) -> tupl
 # === 7. 自检单元测试：保存为 vla_toolkit.py 后直接 python3 运行 ===
 
 if __name__ == "__main__":
-    # 1) 6D 连续旋转正交化与 SE(3) 相对末端位姿往返精度断言
+    # 1) 6D 连续旋转正交化与 SE(3) 相对末端位姿往返精度检验
     rot = rot6d_to_matrix([0.0, 2.0, 0.0, 0.5, 1.0, 1.5])
     rtr = [[sum(rot[k][i] * rot[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
     assert all(math.isclose(rtr[i][j], 1.0 if i == j else 0.0, abs_tol=1e-9) for i in range(3) for j in range(3))
@@ -372,7 +372,7 @@ if __name__ == "__main__":
     rebuilt = se3_compose(t_curr, se3_relative_transform(t_curr, t_next))
     assert max(abs(rebuilt[i][j] - t_next[i][j]) for i in range(4) for j in range(4)) < 1e-9
 
-    # 2) 1%-99% 分位数归一化抗离群毛刺与精确往返
+    # 2) 1%-99% 分位数归一化抗离群毛刺与往返精度检验
     normal_acts = [[-0.5 + i / 199.0, 0.2 * math.sin(i * 0.1)] for i in range(200)]
     normer = QuantileActionNormalizer(0.01, 0.99).fit(normal_acts + [[50.0, -40.0]])
     norm_normal = [normer.normalize(a) for a in normal_acts]
@@ -403,7 +403,7 @@ if __name__ == "__main__":
     errs = [_norm([a - b for a, b in zip(stepper.euler_integrate([0.25, 0.10], v_fn, k), ref)]) for k in (1, 5, 20)]
     assert errs[0] > errs[1] > errs[2] and errs[2] < 0.03
 
-    # 5) Temporal Ensembling 加权 + RTC 异步拼接、约束校验与速度/加速度硬钳位
+    # 5) Temporal Ensembling 加权、RTC 异步拼接约束校验与速度/加速度限幅
     te = TemporalEnsembler(decay_m=0.2)
     te.push_chunk(0, [[0.0], [1.0], [2.0]])
     te.push_chunk(1, [[1.4], [2.4], [3.4]])
@@ -422,7 +422,7 @@ if __name__ == "__main__":
     vels = [(emitted[i] - emitted[i - 1]) / 0.02 for i in range(1, len(emitted))]
     accs = [(vels[i] - vels[i - 1]) / 0.02 for i in range(1, len(vels))]
     assert max(abs(v) for v in vels) <= 1.5 + 1e-6 and max(abs(a) for a in accs) <= 40.0 + 1e-6
-    # 边界：队列部分欠载（仅余 1 步 < d_inf=3）时按实际余量续接不跳步
+    # 边界测试：队列部分欠载（仅余 1 步 < d_inf=3）时按实际余量续接不跳步
     q_under = RtcAsyncActionQueue(dt=0.02, d_inf=3, s_exec=5, max_vel=2.0, max_acc=100.0)
     q_under.commit_chunk([[0.01 * t] for t in range(10)])
     for _ in range(9):
@@ -431,7 +431,7 @@ if __name__ == "__main__":
     assert math.isclose(q_under.pop_safe_action()[0], 0.09, abs_tol=1e-9)
     assert math.isclose(q_under.pop_safe_action()[0], 0.10, abs_tol=1e-9)
 
-    # 6) 物理轨迹清洗门禁（静止裁剪 + 过短拦截 + 时间戳漂移 + 速度/Jerk 尖峰）与 Wilson 置信区间
+    # 6) 物理轨迹清洗校验（静止裁剪、过短拦截、时间戳漂移与速度/Jerk 尖峰）与 Wilson 置信区间
     ts = [0.02 * i for i in range(30)]
     acts = [[0.0]] * 6 + [[0.01 * (i - 5)] for i in range(6, 24)] + [[0.18]] * 6
     clean_ok = clean_physical_trajectory(ts, acts)
@@ -453,4 +453,4 @@ if __name__ == "__main__":
     print("All embodied VLA engineering toolkit self-tests passed!")
 ```
 
-> **工程集成建议**：在 LeRobot 数据入库流水线与真机部署前置脚本中，可将 `clean_physical_trajectory`、`QuantileActionNormalizer` 与 `RtcAsyncActionQueue` 直接挂接为强制门禁与底层安全壳，并将 `wilson_ci` 输出写入每次真机发版的 `vla_release_manifest.yaml`（参见 [真机数采、标定、入库与首次上机防炸机清单](/books/embodied-vla/toolkit/deployment-checklist)）。
+> **工程集成建议**：在 LeRobot 数据入库流水线与真机部署前置脚本中，可将 `clean_physical_trajectory`、`QuantileActionNormalizer` 与 `RtcAsyncActionQueue` 直接接入数据校验与底层安全限幅环节，并将 `wilson_ci` 的计算结果写入每次真机发布的 `vla_release_manifest.yaml`（参见 [真机采集、标定与上机安全检查清单](/books/embodied-vla/toolkit/deployment-checklist)）。

@@ -37,7 +37,7 @@
   <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
 
   <text x="32" y="34" class="title">快慢双系统（System 2 + System 1）与分层具身规划架构</text>
-  <text x="32" y="55" class="sub">以 Helix / GR00T N1 / π₀.₅ 为蓝本：将 1–5Hz 开放常识推理与 50–200Hz 高频精细运动在频率、算力与通信接口上彻底解耦。</text>
+  <text x="32" y="55" class="sub">以 Helix / GR00T N1 / π₀.₅ 为例：将 1–5Hz 开放常识推理与 50–200Hz 高频精细运动在频率、算力与通信接口上解耦。</text>
 
   <!-- System 2 Top Box -->
   <rect x="32" y="74" width="856" height="128" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
@@ -98,11 +98,11 @@
   <rect x="538" y="286" width="336" height="68" rx="7" fill="#fff7ed" stroke="#fdba74"/>
   <text x="706" y="305" class="card-t" fill="#9a3412" text-anchor="middle">底层伺服 + 物理安全护栏（500 – 1000 Hz）</text>
   <text x="706" y="323" class="card-s" fill="#c2410c" text-anchor="middle">三次样条插值 · 阻抗控制 · 关节限位/速度/力矩硬钳位</text>
-  <text x="706" y="339" class="mono" font-size="9.5" fill="#9a3412" text-anchor="middle">S2 即使超时卡顿 500ms，S1 仍平滑维持物理稳定不炸机</text>
+  <text x="706" y="339" class="mono" font-size="9.5" fill="#9a3412" text-anchor="middle">S2 即使超时卡顿 500ms，S1 仍能保持平稳物理控制</text>
 
   <!-- Bottom Comparison Bar -->
   <rect x="32" y="382" width="856" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="48" y="404" class="sec-t">双系统落地核心坑点：陈旧条件（Stale Conditioning）与协同微调</text>
+  <text x="48" y="404" class="sec-t">双系统工程难点：陈旧条件（Stale Conditioning）与协同微调</text>
   <text x="48" y="426" class="card-s">• <tspan font-weight="700" fill="#be123c">异步陈旧漂移：</tspan>S2 延迟 300ms 返回的 z_g 对应旧画面；训练时必须对 S2 特征施加随机时间抖动（Δt ∈ [0, 400ms]）提升 S1 抗延迟鲁棒性。</text>
   <text x="48" y="445" class="card-s">• <tspan font-weight="700" fill="#047857">端到端梯度隔离：</tspan>冻结或低学习率微调 S2 保持开放语义，用高学习率训练 S1 适配特定机械臂动力学与高频触觉反馈。</text>
 

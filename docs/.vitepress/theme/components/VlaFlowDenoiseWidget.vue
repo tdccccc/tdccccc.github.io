@@ -25,7 +25,7 @@ const HARDWARE: Record<HardwareKey, HardwareSpec> = {
     prefillDefault: 11.5,
     stepBaseMs: 0.78,
     overheadMs: 8.2,
-    note: 'Blackwell FP8 TensorRT · 273 GB/s 机载旗舰双系统',
+    note: 'Blackwell FP8 TensorRT · 273 GB/s 机载双系统平台',
   },
   rtx4090: {
     label: 'RTX 4090',
@@ -144,7 +144,7 @@ const cursorK = computed(() => Math.min(K_MAX, kDenoise.value))
       <h4 class="vla-widget__title">Flow Matching vs Diffusion DDIM：去噪步数 K、块长 H 与端侧闭环频率权衡</h4>
     </div>
     <p class="vla-widget__desc">
-      切换端侧硬件档位（口径对齐第 18 章优化后 P95 拆账：RTX 4090 &lt; Thor &lt; Orin）并拖动去噪步数 K_denoise、动作块长 H 与 VLM Prefill 耗时，观察直线流场为何在 5–10 步即逼近毫米级精度下界。
+      切换端侧硬件档位（对齐第 18 章优化后 P95 延迟分解：RTX 4090 &lt; Thor &lt; Orin），调节去噪步数 K_denoise、动作块长 H 与 VLM Prefill 耗时，观察直线流场在 5–10 步内的精度与耗时权衡。
     </p>
 
     <div class="vla-widget__btns">
@@ -203,7 +203,7 @@ const cursorK = computed(() => Math.min(K_MAX, kDenoise.value))
           class="svg-zone-sweet"
         />
         <text :x="(X(5) + X(10)) / 2" :y="m.t + 13" text-anchor="middle" class="svg-zone-lbl-sweet">
-          Flow 甜点
+          Flow 推荐区
         </text>
 
         <!-- Horizontal grid -->
@@ -248,7 +248,7 @@ const cursorK = computed(() => Math.min(K_MAX, kDenoise.value))
     <!-- Latency breakdown bar -->
     <div class="vla-bar-box">
       <div class="vla-bar-head">
-        <span>单帧闭环总耗时 T_loop 拆账（{{ metrics.spec.label }}）</span>
+        <span>单帧闭环总耗时 T_loop 分解（{{ metrics.spec.label }}）</span>
         <span class="vla-mono">
           视觉/回传 {{ metrics.spec.overheadMs.toFixed(1) }}ms + VLM {{ vlmPrefillMs.toFixed(1) }}ms + Action {{ metrics.denoiseMs.toFixed(1) }}ms =
           <strong>{{ metrics.totalLoopMs.toFixed(1) }} ms</strong>
@@ -299,13 +299,13 @@ const cursorK = computed(() => Math.min(K_MAX, kDenoise.value))
         当前去噪步数 K={{ kDenoise }} 偏少，即使 Flow Matching 误差也升至 {{ metrics.flowErr.toFixed(1) }}mm（DDIM 高达 {{ metrics.ddimErr.toFixed(1) }}mm），精密插拔易偏位；建议至少设为 5–10 步。
       </template>
       <template v-else-if="kDenoise <= 12 && metrics.canAsync50Hz">
-        处于黄金甜点区：Flow Matching 仅用 {{ kDenoise }} 步即实现 {{ metrics.flowErr.toFixed(1) }}mm 精度，单帧总耗时 T_loop={{ metrics.totalLoopMs.toFixed(1) }}ms 低于 50Hz 异步执行窗口 {{ metrics.asyncBudgetMs }}ms（s_exec={{ metrics.asyncExecSteps }} 步），相比同等精度 DDIM（需 {{ metrics.ddimEqOverflow ? '&gt;100' : metrics.ddimEqStepsRaw }} 步 / {{ metrics.ddimEqOverflow ? '&gt;' : '' }}{{ metrics.ddimTotalMs.toFixed(0) }}ms）显著压缩端侧延迟。
+        处于推荐工作区间：Flow Matching 用 {{ kDenoise }} 步即可达到 {{ metrics.flowErr.toFixed(1) }}mm 精度，单帧总耗时 T_loop={{ metrics.totalLoopMs.toFixed(1) }}ms，低于 50Hz 异步执行窗口 {{ metrics.asyncBudgetMs }}ms（s_exec={{ metrics.asyncExecSteps }} 步），相比同等精度 DDIM（需 {{ metrics.ddimEqOverflow ? '&gt;100' : metrics.ddimEqStepsRaw }} 步 / {{ metrics.ddimEqOverflow ? '&gt;' : '' }}{{ metrics.ddimTotalMs.toFixed(0) }}ms）明显降低了端侧延迟。
       </template>
       <template v-else-if="!metrics.canAsync50Hz">
-        <strong>延迟超预算警示：</strong>当前总耗时 {{ metrics.totalLoopMs.toFixed(1) }}ms 超过 50Hz 异步窗口（{{ metrics.asyncBudgetMs }}ms）。建议降低 K 至 5–10 步、扩大动作块 H、或对 VLM 主干施加视觉 Token 剪枝与 TensorRT 量化。
+        <strong>延迟超出预算：</strong>当前总耗时 {{ metrics.totalLoopMs.toFixed(1) }}ms 超过 50Hz 异步窗口（{{ metrics.asyncBudgetMs }}ms）。建议将 K 降至 5–10 步、增大动作块 H，或对 VLM 主干采用视觉 Token 剪枝与 TensorRT 量化。
       </template>
       <template v-else>
-        <strong>过度去噪提醒：</strong>将 K 拉高到 {{ kDenoise }} 步时，Flow Matching 误差仅微降到 {{ metrics.flowErr.toFixed(1) }}mm，但去噪段已吃掉 {{ metrics.denoiseSharePct.toFixed(0) }}% 推理预算。直线速度场的优势正是在 5–10 步即收敛，无需堆砌步数。
+        <strong>步数过多提示：</strong>将 K 提高到 {{ kDenoise }} 步时，Flow Matching 误差仅小幅降至 {{ metrics.flowErr.toFixed(1) }}mm，而去噪阶段已占总推理耗时的 {{ metrics.denoiseSharePct.toFixed(0) }}%。直线速度场通常在 5–10 步即可收敛，继续增加步数的边际收益很低。
       </template>
     </div>
   </div>

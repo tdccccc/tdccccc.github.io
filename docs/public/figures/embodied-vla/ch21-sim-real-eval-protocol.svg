@@ -76,7 +76,7 @@
 
   <!-- Right side rules inside left panel -->
   <rect x="280" y="110" width="178" height="144" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
-  <text x="292" y="130" class="card-t" fill="#115e59">盲测防偏四铁律</text>
+  <text x="292" y="130" class="card-t" fill="#115e59">盲测防偏四原则</text>
   <text x="292" y="150" class="card-s">1. 激光/透明垫固定网格</text>
   <text x="292" y="168" class="card-s">2. <tspan font-weight="700" fill="#0f766e">同一点位</tspan>紧邻交替</text>
   <text x="292" y="183" class="card-s">   测模型 A 与 B (配对)</text>
@@ -124,10 +124,10 @@
   <text x="48" y="337" class="sec-t" fill="#92400e">③ 真机小样本统计警示：为什么 N_ep = 10 几乎测不出 +15pp 提升？</text>
 
   <rect x="48" y="350" width="260" height="94" rx="7" fill="#ffffff" stroke="#fde68a"/>
-  <text x="60" y="370" class="card-t" fill="#be123c">N_ep = 10（常见草率实验）</text>
+  <text x="60" y="370" class="card-t" fill="#be123c">N_ep = 10（小样本试测）</text>
   <text x="60" y="390" class="mono" font-size="10" fill="#9f1239">6/10 (60%) vs 8/10 (80%)</text>
   <text x="60" y="409" class="card-s">Wilson 95% CI 宽达 ±26pp，</text>
-  <text x="60" y="425" class="card-s">双侧检验 p = 0.33（纯属噪音！）</text>
+  <text x="60" y="425" class="card-s">双侧检验 p = 0.33（统计不显著）</text>
 
   <rect x="326" y="350" width="266" height="94" rx="7" fill="#ffffff" stroke="#99f6e4"/>
   <text x="338" y="370" class="card-t" fill="#0f766e">N_ep = 30（标准工程门禁）</text>
@@ -136,7 +136,7 @@
   <text x="338" y="425" class="card-s">配对 McNemar 检验可进一步提效。</text>
 
   <rect x="610" y="350" width="262" height="94" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
-  <text x="622" y="370" class="card-t" fill="#3730a3">N_ep = 50–100（发版金标准）</text>
+  <text x="622" y="370" class="card-t" fill="#3730a3">N_ep = 50–100（发版推荐）</text>
   <text x="622" y="390" class="mono" font-size="10" fill="#4338ca">可稳健检出 +15pp~+20pp 差异</text>
   <text x="622" y="409" class="card-s">达到 80% 统计功效，适合对外发版</text>
   <text x="622" y="425" class="card-s">与跨代模型架构选型决策。</text>

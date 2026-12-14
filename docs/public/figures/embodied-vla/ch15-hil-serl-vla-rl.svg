@@ -37,7 +37,7 @@
   <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
 
   <text x="32" y="34" class="title">具身强化学习：突破模仿上限的 HIL-SERL 与 VLA-RL 架构</text>
-  <text x="32" y="55" class="sub">纯行为克隆（BC）天花板受限于示范质量且缺恢复能力；通过真机安全在线 RL（HIL-SERL）或仿真/真机 GRPO，把成功率推向 95%+。</text>
+  <text x="32" y="55" class="sub">纯行为克隆（BC）受限于示范质量且缺乏恢复能力；结合真机在线 RL（HIL-SERL）或仿真/真机 GRPO，可将成功率提升至 95%+。</text>
 
   <!-- Left: HIL-SERL Real-World Online RL Loop -->
   <rect x="32" y="72" width="486" height="264" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
@@ -56,7 +56,7 @@
   <text x="403" y="131" class="card-t" fill="#3730a3" text-anchor="middle">Learner 线程（GPU 高 UTD）</text>
   <text x="403" y="149" class="card-s" text-anchor="middle">• RLPD / SAC（Critic 集成防过估）</text>
   <text x="403" y="165" class="card-s" text-anchor="middle">• 50% 示范 + 50% 在线均衡采样</text>
-  <text x="403" y="181" class="card-s" text-anchor="middle">• 高更新率 UTD=4–20 榨干真机步</text>
+  <text x="403" y="181" class="card-s" text-anchor="middle">• 高更新率 UTD=4–20 复用交互步</text>
 
   <!-- Replay buffers below -->
   <rect x="52" y="218" width="212" height="54" rx="7" fill="#fff7ed" stroke="#fdba74"/>

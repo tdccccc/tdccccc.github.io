@@ -36,7 +36,7 @@
   </defs>
   <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
 
-  <text x="32" y="34" class="title">高并发仿真、域随机化与 Real-to-Sim-to-Real 轨迹合成工厂</text>
+  <text x="32" y="34" class="title">高并发仿真、域随机化与 Real-to-Sim-to-Real 轨迹合成流程</text>
   <text x="32" y="55" class="sub">用 3DGS / 网格重建把真机工位搬进 GPU 并行仿真，经 MimicGen 空间变换与外观/动力学域随机化，将 10 条真机示范放大至 10,000 条。</text>
 
   <!-- 4-Step Pipeline Loop -->
@@ -127,7 +127,7 @@
   <text x="486" y="344" class="card-s" fill="#881337">1. <tspan font-weight="700">视觉外观鸿沟：</tspan>镜面反光、透明杯体、阴影噪点 → 用 3DGS +</text>
   <text x="502" y="361" class="card-s" fill="#881337">图像到图像风格迁移（Cosmos / ControlNet）贴合真机域。</text>
   <text x="486" y="384" class="card-s" fill="#881337">2. <tspan font-weight="700">接触与柔性动力学鸿沟：</tspan>橡胶指垫形变、线缆阻力 → 真机</text>
-  <text x="502" y="401" class="card-s" fill="#881337">采样 50 条混合微调，严禁 100% 纯仿真零样本硬上线接触任务。</text>
+  <text x="502" y="401" class="card-s" fill="#881337">采样 50 条混合微调，避免纯仿真零样本直接部署接触任务。</text>
   <text x="486" y="424" class="card-s" fill="#881337">3. <tspan font-weight="700">延迟与执行器鸿沟：</tspan>在仿真中显式注入 20–60ms 动作延迟</text>
   <text x="502" y="441" class="card-s" fill="#881337">和二阶电机低通滤波，逼真复现真机惯性滞后。</text>
 

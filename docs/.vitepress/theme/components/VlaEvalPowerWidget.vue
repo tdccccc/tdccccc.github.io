@@ -148,13 +148,13 @@ function isPreset(n: number, a: number, b: number): boolean {
 
     <div class="vla-widget__btns">
       <button type="button" class="vla-btn" :class="{ 'is-on': isPreset(10, 0.60, 0.80) }" @click="applyPreset(10, 0.60, 0.80)">
-        草率小试（N=10, 60% → 80%）
+        小样本试测（N=10, 60% → 80%）
       </button>
       <button type="button" class="vla-btn" :class="{ 'is-on': isPreset(30, 0.55, 0.80) }" @click="applyPreset(30, 0.55, 0.80)">
         标准门禁（N=30, 55% → 80%）
       </button>
       <button type="button" class="vla-btn" :class="{ 'is-on': isPreset(40, 0.45, 0.875) }" @click="applyPreset(40, 0.45, 0.875)">
-        SO-101 飞轮验收（N=40, 45.0% → 87.5%）
+        SO-101 迭代验收（N=40, 45.0% → 87.5%）
       </button>
     </div>
 
@@ -239,7 +239,7 @@ function isPreset(n: number, a: number, b: number): boolean {
           class="svg-mono"
           :class="stats.sigImprove ? 'svg-sig-txt' : stats.sigRegress ? 'svg-reg-txt' : 'svg-ns-txt'"
         >
-          Δ = {{ stats.diff >= 0 ? '+' : '' }}{{ (stats.diff * 100).toFixed(1) }}pp · p = {{ fmtP(stats.pVal) }} · {{ stats.sigImprove ? '显著提升 (p < 0.05)' : stats.sigRegress ? '显著退化 (红警拦截)' : '不显著 (噪音难排)' }}
+          Δ = {{ stats.diff >= 0 ? '+' : '' }}{{ (stats.diff * 100).toFixed(1) }}pp · p = {{ fmtP(stats.pVal) }} · {{ stats.sigImprove ? '显著提升 (p < 0.05)' : stats.sigRegress ? '显著退化 (建议拦截)' : '不显著 (样本不足)' }}
         </text>
 
         <text :x="(m.l + W - m.r) / 2" :y="H - 5" text-anchor="middle" class="svg-mu" font-size="11">
@@ -279,13 +279,13 @@ function isPreset(n: number, a: number, b: number): boolean {
         <strong>无实际差异：</strong>两模型成功率几乎一致，请拉开 p_A 与 p_B 差值以观测样本量需求曲线。
       </template>
       <template v-else-if="stats.sigRegress">
-        <strong>显著退化红警拦截：</strong>候选模型 B 相对基线 A 出现 <strong>{{ (stats.diff * 100).toFixed(1) }}pp</strong> 的显著下滑（独立双样本 Z 检验 p={{ fmtP(stats.pVal) }} &lt; 0.05），必须立刻阻断发版并回退，对照第 22 章二分定位树排查归一化、坐标轴序或过拟合回归。
+        <strong>检测到显著退化：</strong>候选模型 B 相对基线 A 下降 <strong>{{ (stats.diff * 100).toFixed(1) }}pp</strong>（独立双样本 Z 检验 p={{ fmtP(stats.pVal) }} &lt; 0.05），应暂停发布并回退，按第 22 章二分定位流程排查归一化、坐标轴序或过拟合问题。
       </template>
       <template v-else-if="!stats.significant">
-        <strong>假阳性/功效不足警示：</strong>虽然账面成功率相差 {{ stats.diff >= 0 ? '+' : '' }}{{ (stats.diff * 100).toFixed(1) }}pp，但 N_ep={{ nEp }} 时独立双样本 Z 检验 p={{ fmtP(stats.pVal) }} ≥ 0.05，两条 Wilson 置信区间高度重叠。若要以 80% 功效可靠证实此变化，独立检验至少需要每组 <strong>{{ stats.nReq }} 次</strong>（共 {{ 2 * stats.nReq }} 次，按 1.5 分钟/回合含复位约需 {{ (stats.totalReqMin / 60).toFixed(1) }} 小时）；实际工程中建议叠加同网格点位配对 A/B（McNemar 检验）进一步压低所需样本量。
+        <strong>统计功效不足：</strong>虽然观测成功率相差 {{ stats.diff >= 0 ? '+' : '' }}{{ (stats.diff * 100).toFixed(1) }}pp，但 N_ep={{ nEp }} 时独立双样本 Z 检验 p={{ fmtP(stats.pVal) }} ≥ 0.05，两条 Wilson 置信区间仍有较大重叠。若要以 80% 功效验证该差异，独立检验至少需要每组 <strong>{{ stats.nReq }} 次</strong>（共 {{ 2 * stats.nReq }} 次，按 1.5 分钟/回合含复位约需 {{ (stats.totalReqMin / 60).toFixed(1) }} 小时）；工程实践中可采用同网格点位配对 A/B（McNemar 检验）以减少所需样本量。
       </template>
       <template v-else>
-        <strong>显著正向通过统计门禁：</strong>在 N_ep={{ nEp }} 回合独立双样本 Z 检验下，+{{ (stats.diff * 100).toFixed(1) }}pp 的提升达到统计显著（p={{ fmtP(stats.pVal) }}，当前统计功效约 {{ (stats.power * 100).toFixed(0) }}%）。配合第 21 章网格盲测协议，可作为版本迭代或真机放行的可靠依据。
+        <strong>通过统计显著性检验：</strong>在 N_ep={{ nEp }} 回合独立双样本 Z 检验下，+{{ (stats.diff * 100).toFixed(1) }}pp 的提升达到统计显著（p={{ fmtP(stats.pVal) }}，当前统计功效约 {{ (stats.power * 100).toFixed(0) }}%）。配合第 21 章网格盲测协议，可作为版本迭代或真机放行的可靠依据。
       </template>
     </div>
   </div>

@@ -36,7 +36,7 @@
   </defs>
   <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
 
-  <text x="32" y="34" class="title">大规模 VLA 预训练：图文协同配比（Co-Training）与 8×H100 I/O 账本</text>
+  <text x="32" y="34" class="title">大规模 VLA 预训练：图文协同配比（Co-Training）与 8×H100 I/O 估算</text>
   <text x="32" y="55" class="sub">纯机器人数据微调会迅速抹除 VLM 的开放词汇与空间常识；Co-Training 混入 VQA/定位数据防灾难遗忘，同时需治理视频解码吞吐瓶颈。</text>
 
   <!-- Top Left: Co-Training Recipe Bar & Anti-Forgetting -->
@@ -72,7 +72,7 @@
   <text x="274" y="225" class="card-t" fill="#065f46">15%–25% 图文 + 2D 定位</text>
   <text x="274" y="243" class="card-s" fill="#047857">• 锚定 VLM 语义与指代定位</text>
   <text x="274" y="259" class="card-s" fill="#047857">• 动作头与 VLM 分层学习率</text>
-  <text x="274" y="275" class="card-s" fill="#047857">• 显着提升未见物体零样本率</text>
+  <text x="274" y="275" class="card-s" fill="#047857">• 显著提升未见物体零样本率</text>
 
   <!-- Top Right: 8xH100 Training Throughput & Video I/O Pipeline -->
   <rect x="490" y="72" width="398" height="226" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
@@ -86,7 +86,7 @@
 
   <rect x="506" y="172" width="366" height="44" rx="7" fill="#fff7ed" stroke="#fdba74"/>
   <text x="518" y="190" class="card-t" fill="#9a3412">CPU / NVDEC 异步解码池（Pin Memory + Prefetch）</text>
-  <text x="518" y="207" class="card-s" fill="#c2410c">踩坑：单线程 PyAV 随机 Seek 令 GPU MFU 暴跌至 &lt;20%</text>
+  <text x="518" y="207" class="card-s" fill="#c2410c">注意：单线程 PyAV 随机 Seek 会使 GPU MFU 降至 &lt;20%</text>
 
   <line x1="689" y1="216" x2="689" y2="232" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr-teal)"/>
 

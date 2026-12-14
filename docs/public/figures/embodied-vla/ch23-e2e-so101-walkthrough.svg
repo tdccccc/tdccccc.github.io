@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-label="端到端实战：SO-101 低成本开源 VLA 真机闭环与两轮 HG-DAgger 飞轮全周期账本">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-label="端到端实战：SO-101 低成本开源 VLA 真机系统与两轮 HG-DAgger 迭代全周期记录">
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
     .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
@@ -37,7 +37,7 @@
   <rect width="920" height="480" fill="#fbfcfe" rx="8"/>
 
   <text x="32" y="34" class="title">端到端实战：SO-101 双臂 12-DoF 开源 VLA 闭环复盘（45.0% → 87.5%）</text>
-  <text x="32" y="55" class="sub">以 LeRobot + SO-101 双臂（12-DoF）+ SmolVLA / π₀ 为贯通算例，完整串联 5 天装调、清洗、微调、异步部署与两轮 HG-DAgger 飞轮账本。</text>
+  <text x="32" y="55" class="sub">以 LeRobot + SO-101 双臂（12-DoF）+ SmolVLA / π₀ 为完整案例，记录 5 天装调、清洗、微调、异步部署与两轮 HG-DAgger 迭代。</text>
 
   <!-- 6-Stage End-to-End Walkthrough Ribbon -->
   <!-- Stage 1 -->
@@ -83,7 +83,7 @@
   <rect x="470" y="74" width="132" height="150" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
   <rect x="482" y="84" width="54" height="18" rx="9" fill="#d97706"/>
   <text x="509" y="96" class="pill" fill="#ffffff">Day 4</text>
-  <text x="482" y="120" class="card-t" fill="#9a3412">4. 飞轮 Round 1</text>
+  <text x="482" y="120" class="card-t" fill="#9a3412">4. 迭代 Round 1</text>
   <text x="482" y="139" class="card-s">• 拆解 22 次失败</text>
   <text x="482" y="155" class="card-s">• +35 条边缘纠偏</text>
   <text x="482" y="171" class="card-s">• 2:1 权重混训</text>
@@ -96,7 +96,7 @@
   <rect x="616" y="74" width="132" height="150" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
   <rect x="628" y="84" width="54" height="18" rx="9" fill="#059669"/>
   <text x="655" y="96" class="pill" fill="#ffffff">Day 5</text>
-  <text x="628" y="120" class="card-t" fill="#065f46">5. 飞轮 Round 2</text>
+  <text x="628" y="120" class="card-t" fill="#065f46">5. 迭代 Round 2</text>
   <text x="628" y="139" class="card-s">• +26 条交接纠偏</text>
   <text x="628" y="155" class="card-s">• 覆盖回退与入盘</text>
   <text x="628" y="171" class="card-s">• 累计 150 净轨</text>
@@ -118,7 +118,7 @@
 
   <!-- Bottom Panel: Quantified Ledger Progress Bars -->
   <rect x="32" y="242" width="856" height="222" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="48" y="266" class="sec-t">端到端真机演进账本（SO-101 双臂桌面分拣叠放 · N_ep = 40 固定网格盲测）</text>
+  <text x="48" y="266" class="sec-t">端到端真机演进记录（SO-101 双臂桌面分拣叠放 · N_ep = 40 固定网格盲测）</text>
 
   <!-- Bar 1: R0 Raw Uncleaned -->
   <text x="48" y="298" class="card-t">R0-Raw（100 条未清洗 + 同步阻塞）</text>
@@ -146,6 +146,6 @@
 
   <!-- Summary takeaway bar -->
   <rect x="48" y="422" width="824" height="28" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="460" y="440" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">全书核心结论：真机落地不是「炼出一个完美大模型」，而是把数据清洗、分位数对齐、RTC 异步控制、安全包络与 HG-DAgger 飞轮拧成一体！</text>
+  <text x="460" y="440" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">核心结论：真机落地并非只靠训练更大的模型，而是把数据清洗、分位数对齐、RTC 异步控制、安全包络与 HG-DAgger 迭代有机结合。</text>
 
 </svg>

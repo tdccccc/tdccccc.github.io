@@ -107,7 +107,7 @@
 
   <!-- Stage 5 -->
   <rect x="462" y="374" width="344" height="68" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
-  <text x="476" y="394" class="card-t" fill="#065f46">L4 语义对齐复核 + 黄金训练集入库</text>
+  <text x="476" y="394" class="card-t" fill="#065f46">L4 语义对齐复核与训练集入库</text>
   <text x="792" y="394" class="mono" font-size="10.8" font-weight="700" fill="#059669" text-anchor="end">780 条 (净留存 78%)</text>
   <text x="476" y="413" class="card-s">VLM 校验终态成功与指令匹配，重算分位数统计 stats.json</text>
   <text x="476" y="430" class="mono" font-size="9.4" fill="#047857">实证：洗掉 22% 脏轨迹后真机成功率反升 +12–18pp</text>

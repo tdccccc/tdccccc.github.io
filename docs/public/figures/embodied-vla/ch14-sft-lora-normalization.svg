@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="VLA 场景微调 SFT/LoRA 显存账本与 Min-Max vs 分位数动作归一化对比图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" role="img" aria-label="VLA 场景微调 SFT/LoRA 显存估算与 Min-Max vs 分位数动作归一化对比图">
   <style>
     text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
     .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
@@ -36,17 +36,17 @@
   </defs>
   <rect width="920" height="475" fill="#fbfcfe" rx="8"/>
 
-  <text x="32" y="34" class="title">面向真实场景的高效微调：LoRA 显存账本与 1%–99% 分位数归一化</text>
+  <text x="32" y="34" class="title">面向真实场景的高效微调：LoRA 显存估算与 1%–99% 分位数归一化</text>
   <text x="32" y="55" class="sub">单卡 24GB–80GB 微调 3B–7B VLA 时，最常导致真机「动作迟钝或飞车」的元凶不是学习率，而是动作归一化离群压缩与反归一化统计错配。</text>
 
   <!-- Left Panel: Min-Max vs Quantile (1%-99%) Normalization -->
   <rect x="32" y="72" width="444" height="248" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
   <rect x="32" y="72" width="444" height="30" rx="10" fill="#fff1f2"/>
   <rect x="32" y="90" width="444" height="12" fill="#fff1f2"/>
-  <text x="48" y="92" class="sec-t" fill="#9f1239">① 致命隐坑：Min-Max 遭毛刺压扁 vs 1%–99% 分位数归一化</text>
+  <text x="48" y="92" class="sec-t" fill="#9f1239">① 常见陷阱：Min-Max 受毛刺压缩 vs 1%–99% 分位数归一化</text>
 
   <!-- Plot A: Min-Max squeezed -->
-  <text x="48" y="122" font-size="11" font-weight="700" fill="#be123c">错误：Min-Max 归一化（单次编码器毛刺毁掉 80% 动态精度）</text>
+  <text x="48" y="122" font-size="11" font-weight="700" fill="#be123c">错误：Min-Max 归一化（单次编码器毛刺损失 80% 动态精度）</text>
   <rect x="48" y="130" width="412" height="58" rx="6" fill="#f8fafc" stroke="#fecdd3"/>
   <!-- Axis [-1, 1] -->
   <line x1="68" y1="168" x2="440" y2="168" stroke="#64748b" stroke-width="1.2"/>
@@ -77,7 +77,7 @@
   <rect x="490" y="72" width="398" height="248" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
   <rect x="490" y="72" width="398" height="30" rx="10" fill="#eef2ff"/>
   <rect x="490" y="90" width="398" height="12" fill="#eef2ff"/>
-  <text x="506" y="92" class="sec-t" fill="#3730a3">② 参数冻结策略与显存账本（3B π₀ / 7B OpenVLA）</text>
+  <text x="506" y="92" class="sec-t" fill="#3730a3">② 参数冻结策略与显存估算（3B π₀ / 7B OpenVLA）</text>
 
   <!-- Module boxes -->
   <rect x="506" y="114" width="114" height="62" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
@@ -115,7 +115,7 @@
 
   <!-- Bottom Panel: Checkpoint & Normalization Manifest Contract -->
   <rect x="32" y="334" width="856" height="126" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="48" y="356" class="sec-t">③ 真机上线防错铁律：权重与 norm_stats.json 强制打包不可分离</text>
+  <text x="48" y="356" class="sec-t">③ 真机部署防错规范：权重与 norm_stats.json 绑定校验不可分离</text>
 
   <rect x="48" y="368" width="262" height="76" rx="7" fill="#ffffff" stroke="#fda4af"/>
   <text x="60" y="388" class="card-t" fill="#be123c">高频事故：反归一化统计错配</text>

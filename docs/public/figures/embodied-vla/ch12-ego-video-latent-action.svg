@@ -37,7 +37,7 @@
   <rect width="920" height="470" fill="#fbfcfe" rx="8"/>
 
   <text x="32" y="34" class="title">人类第一视角视频、无标注潜动作（LAPA）与视频世界模型</text>
-  <text x="32" y="55" class="sub">突破遥操作千万小时采集天花板：从无动作标签的海量人手视频（Ego4D / Something-Something）蒸馏离散潜动作与物理演化先验。</text>
+  <text x="32" y="55" class="sub">缓解遥操作规模化采集瓶颈：从无动作标签的人手视频（Ego4D / Something-Something）提取离散潜动作与物理演化先验。</text>
 
   <!-- Top Section: Latent Action Pretraining (LAPA / Genie Paradigm) -->
   <rect x="32" y="72" width="856" height="184" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.4"/>

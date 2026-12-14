@@ -159,7 +159,7 @@ function isPreset(tInf: number, f: number, h: number, s: number): boolean {
 
     <div class="vla-widget__btns">
       <button type="button" class="vla-btn" :class="{ 'is-on': isPreset(55, 50, 32, 8) }" @click="applyPreset(55, 50, 32, 8)">
-        Thor / SmolVLA RTC 甜点（55ms, 50Hz, H=32, s=8）
+        Thor / SmolVLA 推荐配置（55ms, 50Hz, H=32, s=8）
       </button>
       <button type="button" class="vla-btn" :class="{ 'is-on': isPreset(140, 50, 50, 12) }" @click="applyPreset(140, 50, 50, 12)">
         高延迟大模型（140ms, 50Hz, H=50, s=12）
@@ -263,13 +263,13 @@ function isPreset(tInf: number, f: number, h: number, s: number): boolean {
 
     <div class="vla-widget__note">
       <template v-if="sim.validRtc">
-        <strong>RTC 平滑闭环生效：</strong>推理耗时 {{ inferMs }}ms 等效 {{ sim.dInf }} 个控制步，完全被执行视野 s_exec={{ sExec }} 步与块长 H={{ chunkH }} 步所掩盖（剩余缓冲 {{ chunkH - sExec - sim.dInf }} 步）。前缀锁定 + 指数衰减引导把峰值 Jerk 从同步模式的 {{ sim.syncJerk.toFixed(1) }} m/s³ 压低至 {{ sim.rtcJerk.toFixed(1) }} m/s³，消除顿挫。
+        <strong>RTC 异步拼接生效：</strong>推理耗时 {{ inferMs }}ms 等效 {{ sim.dInf }} 个控制步，可被执行视野 s_exec={{ sExec }} 步与块长 H={{ chunkH }} 步覆盖（剩余缓冲 {{ chunkH - sExec - sim.dInf }} 步）。前缀锁定与指数衰减引导将峰值 Jerk 从同步模式的 {{ sim.syncJerk.toFixed(1) }} m/s³ 降至 {{ sim.rtcJerk.toFixed(1) }} m/s³，有效减弱启停顿挫。
       </template>
       <template v-else-if="sim.dInf > sExec">
-        <strong>队列饥饿（Underflow）警示：</strong>当前推理延迟占 {{ sim.dInf }} 步，大于执行视野 s_exec={{ sExec }} 步！旧动作块已消耗完毕而新块尚未返回，导致机械臂被迫急停或产生剧烈切换跳变。请增大 s_exec 至少至 {{ sim.dInf }} 步（并确保 H ≥ {{ 2 * sim.dInf }}），或压缩推理延迟。
+        <strong>队列欠载（Underflow）提示：</strong>当前推理延迟占 {{ sim.dInf }} 步，大于执行视野 s_exec={{ sExec }} 步。旧动作块消耗完毕时新块尚未返回，机械臂会停顿或产生明显切换跳变。建议将 s_exec 增大至至少 {{ sim.dInf }} 步（并确保 H ≥ {{ 2 * sim.dInf }}），或降低推理延迟。
       </template>
       <template v-else>
-        <strong>前瞻视野不足警示：</strong>当前 s_exec + d_inf = {{ sExec + sim.dInf }} 超过预测块长 H={{ chunkH }}，无法为前 d_inf 步留出有效前缀重叠加权窗口。请调大动作块长 H 至 ≥ {{ sExec + sim.dInf + 4 }} 或适当缩短 s_exec。
+        <strong>前瞻视野不足提示：</strong>当前 s_exec + d_inf = {{ sExec + sim.dInf }} 超过预测块长 H={{ chunkH }}，无法为前 d_inf 步留出有效前缀重叠加权窗口。请调大动作块长 H 至 ≥ {{ sExec + sim.dInf + 4 }} 或适当缩短 s_exec。
       </template>
     </div>
   </div>

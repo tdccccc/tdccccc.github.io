@@ -85,7 +85,7 @@
 
   <!-- Right Column: Token Compression & VLM Backbone -->
   <rect x="480" y="76" width="408" height="246" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="684" y="98" class="sec-t" fill="#075985" text-anchor="middle">③ Token 压缩与 VLM 基座Prefill 延迟权衡</text>
+  <text x="684" y="98" class="sec-t" fill="#075985" text-anchor="middle">③ Token 压缩与 VLM 基座 Prefill 延迟权衡</text>
 
   <!-- Sequence diagram -->
   <rect x="496" y="112" width="376" height="50" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
@@ -132,7 +132,7 @@
   <rect x="328" y="370" width="264" height="70" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
   <text x="340" y="389" class="card-t" fill="#047857">2. 避免过度数据增强破坏空间感</text>
   <text x="340" y="407" class="card-s">RandomHorizontalFlip 会把左/右指令</text>
-  <text x="340" y="423" class="card-s">与镜像关节彻底翻转！仅做色度与微裁。</text>
+  <text x="340" y="423" class="card-s">与镜像关节完全反转，仅做色度与微裁。</text>
 
   <rect x="608" y="370" width="264" height="70" rx="7" fill="#ffffff" stroke="#fed7aa"/>
   <text x="620" y="389" class="card-t" fill="#b45309">3. 特征融合而非盲目堆分辨率</text>
