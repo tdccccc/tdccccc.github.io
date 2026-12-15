@@ -30,7 +30,7 @@
   <!-- Top kicker -->
   <text x="32" y="44" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" letter-spacing="1.7">EMBODIED VLA · VOL. 05</text>
   <rect x="246" y="29" width="84" height="22" rx="11" fill="#0f2537" stroke="#2dd4bf" stroke-opacity="0.58"/>
-  <text x="288" y="44" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">23 章 · 24 图</text>
+  <text x="288" y="44" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">23 章 · 26 图</text>
 
   <!-- Title block -->
   <text x="32" y="102" fill="#f8fafc" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29.5" font-weight="700" letter-spacing="-0.5">具身智能与 VLA 工程</text>

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-label="三种代表性 VLA 模型端到端架构与张量流对比：OpenVLA-7B、π₀（3B+300M）与 SmolVLA-0.5B">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 19.5px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .row-t { font-size: 13px; font-weight: 700; }
+    .row-s { font-size: 10.2px; fill: #475569; }
+    .box-t { font-size: 11px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+    .box-s { font-size: 9.6px; fill: #475569; text-anchor: middle; }
+    .shape { font-size: 9.2px; font-weight: 600; text-anchor: middle; }
+    .badge { font-size: 9.5px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+  </style>
+  <defs>
+    <marker id="a-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="a-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="520" fill="#fbfcfe" rx="8"/>
+
+  <!-- Header -->
+  <text x="30" y="34" class="title">三种代表性 VLA 模型端到端架构与张量流对比</text>
+  <text x="30" y="54" class="sub">对比视觉前端、视觉 Token 压缩、本体状态 q_t 注入位置与动作解码头之间的具体连接方式及典型张量维度。</text>
+
+  <!-- Row 1: OpenVLA-7B -->
+  <rect x="28" y="72" width="864" height="132" rx="10" fill="#f8fafc" stroke="#c7d2fe" stroke-width="1.4"/>
+  <rect x="34" y="80" width="4" height="116" rx="2" fill="#4f46e5"/>
+  <text x="48" y="96" class="row-t" fill="#3730a3">A. OpenVLA（7.5B）· 双视觉塔 + 纯自回归离散动作</text>
+  <text x="468" y="96" class="row-s">特点：沿用 Prismatic VLM 结构，动作映射至词表末 256 槽位，单步解码</text>
+
+  <!-- OpenVLA boxes -->
+  <rect x="48" y="110" width="110" height="56" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="103" y="130" class="box-t">单/多视角 RGB</text>
+  <text x="103" y="145" class="box-s mono">[1, 3, 224, 224]</text>
+  <text x="103" y="159" class="box-s">文本指令 ℓ</text>
+
+  <line x1="158" y1="138" x2="178" y2="138" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a-indigo)"/>
+
+  <rect x="180" y="106" width="146" height="64" rx="6" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="253" y="123" class="box-t" fill="#3730a3">SigLIP + DINOv2 双塔</text>
+  <text x="253" y="138" class="box-s">通道维拼接 → 2层 MLP</text>
+  <text x="253" y="153" class="shape mono" fill="#4338ca">[1, 256, 2176]→[1, 256, 4096]</text>
+  <text x="253" y="165" class="box-s">无空间压缩（r_pool=1）</text>
+
+  <line x1="326" y1="138" x2="346" y2="138" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a-indigo)"/>
+
+  <rect x="348" y="110" width="132" height="56" rx="6" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="414" y="129" class="box-t" fill="#9a3412">统一序列拼接</text>
+  <text x="414" y="144" class="box-s">视觉 + 文本 + 离散 q_t</text>
+  <text x="414" y="158" class="shape mono" fill="#c2410c">[1, 256+N_txt, 4096]</text>
+
+  <line x1="480" y1="138" x2="500" y2="138" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a-indigo)"/>
+
+  <rect x="502" y="108" width="166" height="60" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="585" y="128" class="box-t" fill="#312e81">Llama-2 7B 主干</text>
+  <text x="585" y="143" class="box-s">因果自注意力（32 层）</text>
+  <text x="585" y="158" class="shape mono" fill="#3730a3">逐 Token 自回归 7 步</text>
+
+  <line x1="668" y1="138" x2="688" y2="138" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#a-indigo)"/>
+
+  <rect x="690" y="108" width="186" height="60" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="783" y="127" class="box-t" fill="#3730a3">256 桶离散动作输出</text>
+  <text x="783" y="142" class="shape mono" fill="#4338ca">7 个动作 Token（H=1）</text>
+  <text x="783" y="158" class="box-s">OFT 改进版改为并行连续 L1 块</text>
+
+  <text x="48" y="188" class="row-s">注：原版单步自回归在 RTX 4090 上约 6–7 Hz；OpenVLA-OFT 将输出头替换为并行动作块连续预测后可提速至 25× 以上。</text>
+
+  <!-- Row 2: pi0 (3B + 300M) -->
+  <rect x="28" y="216" width="864" height="150" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="34" y="224" width="4" height="134" rx="2" fill="#0d9488"/>
+  <text x="48" y="240" class="row-t" fill="#115e59">B. π₀（3.3B）· 单塔 PaliGemma-3B + 独立 300M Flow Matching 动作专家</text>
+  <text x="530" y="240" class="row-s">特点：VLM 只做一次 Prefill 缓存 KV，本体与动作走右侧专家分支</text>
+
+  <!-- pi0 top path: VLM -->
+  <rect x="48" y="254" width="112" height="46" rx="6" fill="#ffffff" stroke="#2dd4bf"/>
+  <text x="104" y="272" class="box-t">3 路相机 RGB</text>
+  <text x="104" y="287" class="shape mono" fill="#0f766e">[3, 3, 224, 224]</text>
+
+  <line x1="160" y1="277" x2="180" y2="277" stroke="#0d9488" stroke-width="1.5" marker-end="url(#a-teal)"/>
+
+  <rect x="182" y="254" width="144" height="46" rx="6" fill="#ccfbf1" stroke="#14b8a6"/>
+  <text x="254" y="272" class="box-t" fill="#115e59">SigLIP-SO400M + 线性层</text>
+  <text x="254" y="287" class="shape mono" fill="#0f766e">[3, 256, 1152]→[1, 768, 2048]</text>
+
+  <line x1="326" y1="277" x2="346" y2="277" stroke="#0d9488" stroke-width="1.5" marker-end="url(#a-teal)"/>
+
+  <rect x="348" y="252" width="182" height="50" rx="6" fill="#99f6e4" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="439" y="270" class="box-t" fill="#134e4a">PaliGemma-3B（Gemma 2B）</text>
+  <text x="439" y="284" class="shape mono" fill="#0f766e">[1, 768+24, 2048] · 单次 Prefill</text>
+  <text x="439" y="296" class="box-s">冻结写入 18 层 KV Cache</text>
+
+  <!-- KV Cache bridge arrow -->
+  <path d="M 530 277 L 570 277 L 570 296 L 590 296" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#a-teal)"/>
+  <rect x="536" y="256" width="54" height="16" rx="4" fill="#0d9488"/>
+  <text x="563" y="267" class="badge">KV Cache</text>
+
+  <!-- pi0 bottom path: proprioception + noise -->
+  <rect x="48" y="310" width="278" height="42" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="187" y="328" class="box-t" fill="#9a3412">本体状态 q_t [1, 14] + 噪声动作块 a^τ [1, 50, 14] + 时间步 τ</text>
+  <text x="187" y="343" class="shape mono" fill="#b45309">各自经独立线性投影 / AdaLN → [1, 1+50, 1024]（不污染 VLM 文本分布）</text>
+
+  <line x1="326" y1="331" x2="590" y2="331" stroke="#d97706" stroke-width="1.5" marker-end="url(#a-amber)"/>
+
+  <!-- Action Expert box -->
+  <rect x="592" y="260" width="154" height="88" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="669" y="280" class="box-t" fill="#115e59">Action Expert (300M)</text>
+  <text x="669" y="296" class="box-s">同层联合注意力读取 KV</text>
+  <text x="669" y="311" class="shape mono" fill="#0f766e">Flow Matching 循环</text>
+  <text x="669" y="326" class="shape mono" fill="#0f766e">K_denoise = 10 步 ODE</text>
+  <text x="669" y="340" class="box-s">每步预测速度场 v_θ</text>
+
+  <line x1="746" y1="304" x2="764" y2="304" stroke="#0d9488" stroke-width="1.6" marker-end="url(#a-teal)"/>
+
+  <rect x="766" y="268" width="110" height="72" rx="6" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="821" y="291" class="box-t" fill="#134e4a">连续动作块</text>
+  <text x="821" y="308" class="shape mono" fill="#0f766e">[1, 50, 14]</text>
+  <text x="821" y="324" class="box-s">50 Hz · 1.0 s 视野</text>
+
+  <!-- Row 3: SmolVLA (0.45B) -->
+  <rect x="28" y="378" width="864" height="124" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="34" y="386" width="4" height="108" rx="2" fill="#059669"/>
+  <text x="48" y="402" class="row-t" fill="#065f46">C. SmolVLA（0.45B）· Pixel Shuffle 强压缩 + 跳层轻量主干 + 轻量动作专家</text>
+  <text x="530" y="402" class="row-s">特点：面向边缘算力极致压缩视觉 Token 与主干深度，单卡可训</text>
+
+  <rect x="48" y="416" width="112" height="54" rx="6" fill="#ffffff" stroke="#34d399"/>
+  <text x="104" y="435" class="box-t">3 路相机 RGB</text>
+  <text x="104" y="450" class="shape mono" fill="#047857">[3, 3, 512, 512]</text>
+  <text x="104" y="463" class="box-s">高分保留细小目标</text>
+
+  <line x1="160" y1="443" x2="180" y2="443" stroke="#059669" stroke-width="1.5" marker-end="url(#a-emerald)"/>
+
+  <rect x="182" y="414" width="166" height="58" rx="6" fill="#d1fae5" stroke="#10b981"/>
+  <text x="265" y="432" class="box-t" fill="#065f46">SigLIP + 4× Pixel Shuffle</text>
+  <text x="265" y="447" class="shape mono" fill="#047857">每图压至 64 tok → 3路 192 tok</text>
+  <text x="265" y="462" class="box-s">视觉 Token 量缩减 4×–16×</text>
+
+  <line x1="348" y1="443" x2="368" y2="443" stroke="#059669" stroke-width="1.5" marker-end="url(#a-emerald)"/>
+
+  <rect x="370" y="414" width="166" height="58" rx="6" fill="#a7f3d0" stroke="#059669" stroke-width="1.3"/>
+  <text x="453" y="432" class="box-t" fill="#064e3b">SmolVLM-2（截断浅层）</text>
+  <text x="453" y="447" class="box-s">仅前向执行前半部层提取特征</text>
+  <text x="453" y="462" class="shape mono" fill="#047857">Prefill 延迟大幅降低</text>
+
+  <line x1="536" y1="443" x2="556" y2="443" stroke="#059669" stroke-width="1.5" marker-end="url(#a-emerald)"/>
+
+  <rect x="558" y="414" width="168" height="58" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+  <text x="642" y="432" class="box-t" fill="#065f46">轻量 Flow Matching 专家</text>
+  <text x="642" y="447" class="box-s">~100M 参数 · 融合投影 q_t</text>
+  <text x="642" y="462" class="shape mono" fill="#047857">交替自注意/交叉注意力</text>
+
+  <line x1="726" y1="443" x2="746" y2="443" stroke="#059669" stroke-width="1.5" marker-end="url(#a-emerald)"/>
+
+  <rect x="748" y="416" width="128" height="54" rx="6" fill="#d1fae5" stroke="#059669"/>
+  <text x="812" y="436" class="box-t" fill="#064e3b">连续动作块</text>
+  <text x="812" y="451" class="shape mono" fill="#047857">[1, 50, 12/14]</text>
+  <text x="812" y="464" class="box-s">Orin 稳定 25–30 Hz</text>
+
+  <text x="48" y="490" class="row-s">注：SmolVLA 在保持原生 LeRobot 接口的同时，把 3 路总视觉 Token 压到 192 个，在单张 RTX 4090 或 Jetson Orin 上即可快速微调与部署。</text>
+</svg>

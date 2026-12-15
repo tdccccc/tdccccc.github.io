@@ -15,7 +15,7 @@
     <div>
       <div class="part-card__num">CHAPTER 04</div>
       <div class="part-card__title">第 4 章 · 视觉编码、3D 空间注入与 VLM 基座选型</div>
-      <p class="part-card__desc">SigLIP 与 DINOv2 双编码器的语义和几何互补、多相机视觉 Token 预算、3D 空间注入路径，以及 0.5B–7B 基座权衡。</p>
+      <p class="part-card__desc">SigLIP 与 DINOv2 双编码器互补、多相机视觉 Token 预算、3D 空间注入路径，以及 OpenVLA / π₀ / SmolVLA 架构对比与 π₀ 前向张量流实例。</p>
     </div>
   </a>
   <a class="part-card" href="/books/embodied-vla/chapters/chapter-05">
@@ -43,7 +43,7 @@
     <div>
       <div class="part-card__num">CHAPTER 08</div>
       <div class="part-card__title">第 8 章 · 跨本体（Cross-Embodiment）统一表征与架构横评</div>
-      <p class="part-card__desc">零填充、本体 Token 与投影路由三种异构对齐方法，以及 OpenVLA、Octo、π0、GR00T N1、SmolVLA 与 Helix 综合对比。</p>
+      <p class="part-card__desc">零填充、本体 Token 与投影路由三种异构对齐方法，主流 VLA 横向对比，以及 π₀→π₀.₇、GR00T N1–N1.6、Gemini Robotics 与开源生态的代际演化。</p>
     </div>
   </a>
 </div>

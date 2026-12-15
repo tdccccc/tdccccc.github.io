@@ -72,7 +72,7 @@ export const books: BookItem[] = [
       '围绕实时控制延迟、物理安全防护与真机数据迭代，系统介绍 SE(3) 几何建模、FAST / Flow Matching / 双系统架构、LeRobot 清洗与 Sim2Real、HIL-SERL / HG-DAgger 及 Orin / Thor 端侧异步部署。',
     cover: '/covers/embodied-vla.svg',
     link: '/books/embodied-vla/',
-    stats: ['6 篇 23 章', '4 专题', '24 机制图', '3 交互实验'],
+    stats: ['6 篇 23 章', '4 专题', '26 机制图', '3 交互实验'],
     featured: true,
   },
 ]

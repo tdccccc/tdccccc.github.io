@@ -67,7 +67,7 @@ $$
 
 | 区域 | 页面 | 适用场景 |
 | --- | --- | --- |
-| 进阶专题库 | [专题 A：经典 VLA 模型、数据集与开源框架全景档案](/books/embodied-vla/topics/model-archive) | 集中检索 RT-2、Octo、OpenVLA、$\pi_0$/$\pi_{0.5}$、GR00T N1、SmolVLA、Helix 及 OXE/DROID/AgiBot/LeRobot 的公开架构、数据格式与许可条款 |
+| 进阶专题库 | [专题 A：经典 VLA 模型、数据集与开源框架全景档案](/books/embodied-vla/topics/model-archive) | 集中检索 RT-2、Octo、OpenVLA/OFT、$\pi_0$–$\pi_{0.7}$、GR00T N1–N1.6、Gemini Robotics、SmolVLA、Helix 及 OXE/DROID/AgiBot/LeRobot 的架构与许可 |
 | 进阶专题库 | [专题 B：灵巧手、触觉传感与力控融合](/books/embodied-vla/topics/dexterous-tactile) | 在平行夹爪之外延伸至 16–24 DoF 多指灵巧手：MANO 运动重定向、视触觉（GelSight/DIGIT）融合与力/阻抗混合控制 |
 | 进阶专题库 | [专题 C：移动操作、VLN 与人形全身控制 WBC](/books/embodied-vla/topics/navigation-humanoid-wbc) | 从固定桌面延伸至开放空间：双臂移动底盘、视觉语言导航（VLN）以及人形机器人高层 VLA 与底层全身控制（WBC）的分层解耦架构 |
 | 进阶专题库 | [专题 D：视频世界模型与神经仿真器](/books/embodied-vla/topics/world-models-sim2real) | 分析动作条件视频世界模型（Cosmos、Genie、UniSim、IRASim）作为离线策略评测器与前瞻规划器的物理保真边界 |
@@ -82,6 +82,6 @@ $$
   - [第 6 章](/books/embodied-vla/chapters/chapter-06)：**Flow Matching / Diffusion 去噪步数与控制频率权衡实验**——调节去噪步数 $K_{\text{denoise}}$、动作块长度 $H$ 与端侧硬件档位，对比截断误差、单次推理总耗时与可达闭环控制频率；
   - [第 17 章](/books/embodied-vla/chapters/chapter-17)：**延迟 × Chunk 长度 × 异步 RTC 轨迹平滑度模拟器**——调节推理延迟 $T_{\text{infer}}$、控制频率 $f_{\text{ctrl}}$ 与执行视野 $s_{\text{exec}}$，直观比较同步阻塞停顿与异步 RTC 平滑拼接的轨迹加加速度（Jerk）；
   - [第 21 章](/books/embodied-vla/chapters/chapter-21)：**真机评测样本量、置信区间与 Sim-Real 相关性实验**——调节真机测试回合数 $N_{\text{ep}}$ 与新旧策略成功率，实时计算 Wilson 95% 置信区间、双侧检验显著性与达到 80% 统计功效所需的最少真机回合数。
-- **高清配图放大与术语悬停**：全书配 **24 张**原创机制矢量图，点击即可全屏缩放预览；正文首次出现的核心术语带虚线下划线，悬停即可查看精简定义并跳转 [术语表](/books/embodied-vla/glossary)。
+- **高清配图放大与术语悬停**：全书配 **26 张**原创机制矢量图，点击即可全屏缩放预览；正文首次出现的核心术语带虚线下划线，悬停即可查看精简定义并跳转 [术语表](/books/embodied-vla/glossary)。
 
 [术语表](/books/embodied-vla/glossary) · [来源、口径与许可](/books/embodied-vla/colophon) · [← 返回 Tdccccc's Atlas 首页](/)

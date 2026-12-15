@@ -18,7 +18,7 @@
 
 ## 二、资料选用与数字口径原则
 
-1. **一手技术报告与开源生态优先**：书中剖析的代表模型、算法与数据生态（如 RT-2、Octo、OpenVLA、ACT、Diffusion Policy、$\pi_0$/$\pi_{0.5}$、FAST、RTC、GR00T N1、SmolVLA、Helix、OXE、DROID、AgiBot World、LeRobot、Isaac Lab、MuJoCo MJX、Genesis、MimicGen、LAPA、HIL-SERL、HG-DAgger、SIMPLER、LIBERO 等）均追溯至一手论文、技术报告或官方开源实现，并在 [专题 A：经典 VLA 模型、数据集与开源框架全景档案](/books/embodied-vla/topics/model-archive) 集中汇总口径。
+1. **一手技术报告与开源生态优先**：书中剖析的代表模型、算法与数据生态（如 RT-2、Octo、OpenVLA/OFT、ACT、Diffusion Policy、$\pi_0$/$\pi_0$-FAST/$\pi_{0.5}$/$\pi^*_{0.6}$/$\pi_{0.7}$、RTC、GR00T N1/N1.5/N1.6、Gemini Robotics 1.5、SmolVLA、Helix、OXE、DROID、AgiBot World、LeRobot、Isaac Lab、MuJoCo MJX、Genesis、MimicGen、LAPA、HIL-SERL、HG-DAgger、SIMPLER、LIBERO 等）均追溯至一手论文、技术报告或官方开源实现，并在 [专题 A：经典 VLA 模型、数据集与开源框架全景档案](/books/embodied-vla/topics/model-archive) 集中汇总口径。
 2. **时间截点与内容侧重**：本书内容整理截至 **2026 年 11 月**。具体模型权重版本与硬件价格会持续变化，正文着重保留**不随单个模型版本轻易失效的基础工程原理：$\mathrm{SE}(3)$ 几何与动作表征、控制闭环延迟预算、物理一致性清洗规则、异步动作块拼接以及硬件级安全防护机制**。
 3. **教学算例与基准硬件口径声明**：正文、速查表与交互实验中的统一参考硬件为单臂 7-DoF（Franka / UR5e）、双臂 14-DoF（ALOHA）与双臂 12-DoF（SO-101，单臂 6-DoF 含夹爪）机械臂本体，`8×H100` 训练节点及 `Jetson AGX Orin 64GB / Jetson Thor / RTX 4090` 端侧推理平台。涉及的端侧耗时、硬件采购报价与微调步数均取 2025–2026 年代表性工程区间作为教学算例，实际部署务必以本机实测 Nsight / PyTorch Profiler 剖面和真实安全标定参数为准。
 4. **全局符号唯一源**：全书 23 章与 4 篇专题严格遵循 [核心公式、坐标系与延迟估算速查表](/books/embodied-vla/toolkit/formulas-and-ledgers)，统一区分控制周期 $\Delta t_{\text{exec}}$、单次推理延迟 $T_{\text{infer}}$、异步延迟步数 $d_{\text{inf}}$、动作块长度 $H$、执行视野 $s_{\text{exec}}$ 与去噪步数 $K_{\text{denoise}}$，避免跨社区文献符号混用。
@@ -27,4 +27,4 @@
 
 ## 三、许可协议
 
-本书全部正文、24 张原创机制矢量图、3 个交互实验组件与参考工具箱代码遵循 **[知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)** 共享。欢迎在保留署名与原站链接的前提下用于具身算法团队内训、高校机器人课程与工程实践二次改编；真机上电运行前请务必先逐项核验 [真机采集、标定与上机安全检查清单](/books/embodied-vla/toolkit/deployment-checklist)。
+本书全部正文、26 张原创机制矢量图、3 个交互实验组件与参考工具箱代码遵循 **[知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)** 共享。欢迎在保留署名与原站链接的前提下用于具身算法团队内训、高校机器人课程与工程实践二次改编；真机上电运行前请务必先逐项核验 [真机采集、标定与上机安全检查清单](/books/embodied-vla/toolkit/deployment-checklist)。

@@ -1,6 +1,6 @@
 # 第 4 章 视觉编码、3D 空间注入与 VLM 基座选型
 
-<p class="chapter-summary">剖析 VLA 的视觉感知与多模态主干设计：分析 SigLIP 语义编码器与 DINOv2 几何编码器的互补机制，量化多视角高分辨率图像带来的视觉 Token 增长与 Prefill 延迟预算，系统梳理 RGB-D 点云、3D 位置编码、相机射线注入与空间 Co-training 四条 3D 感知路径，并给出 0.5B、2B–3B 与 7B 三档 VLM 基座的端侧算力与泛化选型对照。</p>
+<p class="chapter-summary">剖析 VLA 的视觉感知与多模态主干设计：分析 SigLIP 语义编码器与 DINOv2 几何编码器的互补机制，量化多视角高分辨率图像带来的视觉 Token 增长与 Prefill 延迟预算，系统梳理 RGB-D 点云、3D 位置编码、相机射线注入与空间 Co-training 四条 3D 感知路径，并通过 OpenVLA、π₀ 与 SmolVLA 的端到端架构对比和 π₀ 前向张量流实例，完整串联各模块的接线关系。</p>
 
 进入第二篇，我们从最前端的视觉感知与语言理解主干开始拆解 VLA 模型。在纯图文问答（VQA）任务中，视觉编码器只要识别出“画面里有一只红色马克杯”即可；但在真机操作中，VLA 必须同时回答两个不同层次的问题：**“画面中哪个物体是用户所指的红色陶瓷杯？”（开放语义）**，以及**“杯柄边缘距离左夹爪指尖在三维空间里还差几毫米、倾角是多少度？”（细粒度几何与<a class="term-ref" href="/books/embodied-vla/glossary#visual_grounding" title="将自然语言指令中的物体、部件与空间方位精准锚定到图像像素区域或三维物理坐标的能力">视觉定位</a>）**。本章分析视觉编码、3D 空间注入与 VLM 基座三层设计在精度与延迟之间的权衡。
 
@@ -41,8 +41,8 @@ $$
 对比结果非常直观：将 $N_{\text{vis}}$ 从 2,187 压缩到 192–768，直接决定了 3B 级模型在 Orin 64GB 上是能实现 10–25 Hz 闭环，还是受限于 2.8 Hz 的低频更新。因此，端侧 VLA 普遍采用 **Pixel Shuffle（将 $2\times 2$ 或 $4\times 4$ 相邻 Patch 拼接进通道维再线性投影）**，在保留高分辨率细小物体辨识度的同时，将语言侧注意力负载降低 $4\times\text{–}16\times$。在部署阶段，还可以结合第 18 章的**时序静态背景视觉 Token 剪枝**（桌面背景在连续 0.5 s 内像素变化很小，仅保留前景目标与夹爪运动区域的 40%–60% 动态 Patch），使 Orin 64GB 上的 Prefill 耗时再降低 30%–45%，同时基本保持抓取成功率不变。
 
 <figure class="book-figure">
-  <img src="/figures/embodied-vla/ch04-vision-3d-tokens.svg" alt="双视觉塔融合、Pixel Shuffle Token 压缩与四种 3D 空间注入路径架构图" loading="lazy">
-  <figcaption><span class="book-figure__label">图 4-1</span>左侧展示 SigLIP 语义塔与 DINOv2 几何塔的互补融合及 Pixel Shuffle 空间降维流程；右侧对比深度点云、2D+3D 位置编码、Plücker 相机射线与空间指向 Co-training 四种 3D 空间注入路径如何汇入 VLM 统一序列。</figcaption>
+  <img src="/figures/embodied-vla/ch04-vision-3d-tokens.svg" alt="多视角视觉编码、3D 空间位置注入与 VLM 基座 Token 预算架构图" loading="lazy">
+  <figcaption><span class="book-figure__label">图 4-1</span>左侧展示全局顶视、腕部特写、相机内外参与本体状态输入；中间汇总 SigLIP 与 DINOv2 双视觉塔及 3D 位置/射线注入方式；右侧对比主流 VLM 基座在双视角输入下的 Token 序列布局与端侧 Prefill 延迟开销。</figcaption>
 </figure>
 
 ---
@@ -99,4 +99,49 @@ $$
 SigLIP 预训练采用均值 $[0.5, 0.5, 0.5]$、标准差 $[0.5, 0.5, 0.5]$，并常使用 Letterbox 保持宽高比填充；而 OpenCV 默认读取为 **BGR 通道**，部分工程实现还会直接拉伸缩放（Stretch Resize）把 $640\times 480$ 压扁为 $224\times 224$。通道反转或宽高比畸变不会触发运行时报错，但可能导致零样本物体泛化率下降 30% 以上。
 :::
 
-至此，图像观测 $\mathbf{o}_t$ 与语言指令 $\ell$ 已通过视觉编码器与 VLM 基座融合为稠密的多模态上下文表示。接下来面临的是 VLA 架构中最核心的设计分歧：**如何把多模态语义表示准确转化为机械臂可执行的连续动作块 $\mathbf{a}_{t:t+H}$？** 下一章，我们先讨论第一类方案——离散动作 Token 化，从 OpenVLA 的 256 档均匀分箱一路分析到 FAST 频域压缩编码。
+---
+
+## 4.5 端到端模型架构对比与张量流实例
+
+把前面四节的视觉编码、Token 压缩、本体状态注入与 VLM 基座组合起来，不同 VLA 架构的差异就能一目了然。图 4-2 并排展示了 **OpenVLA（7.5B）**、**$\pi_0$（3.3B）** 与 **SmolVLA（0.45B）** 三种代表性开源模型的完整接线方式：
+
+<figure class="book-figure">
+  <img src="/figures/embodied-vla/ch04-vla-architecture-compare.svg" alt="OpenVLA、π₀ 与 SmolVLA 三种代表性 VLA 端到端架构与张量流对比" loading="lazy">
+  <figcaption><span class="book-figure__label">图 4-2</span>三种代表性 VLA 模型的端到端接线对比：OpenVLA 采用双视觉塔拼接与纯自回归离散解码；π₀ 通过单次 VLM Prefill 生成 KV Cache，本体状态与噪声动作块进入独立 300M Action Expert 执行流匹配；SmolVLA 引入 4× Pixel Shuffle 与浅层截断大幅压缩边缘算力开销。</figcaption>
+</figure>
+
+### 前向张量流实例：$\pi_0$ 驱动双臂 14-DoF 机器人（单次闭环推理）
+
+假设双臂 ALOHA 机器人配置 3 路相机（顶部 + 左腕 + 右腕，均经 Letterbox 缩放至 $224\times 224$）、文本指令长度 $N_{\text{txt}} = 24$、本体状态 $\mathbf{q}_t \in \mathbb{R}^{14}$，目标生成 50 Hz 下未来 1.0 秒的动作块（$H = 50,\; d_a = 14$）。以批次 $B = 1$ 为例，一次完整前向推理的张量维度变化如下：
+
+| 阶段 | 模块 | 输入张量形状 | 输出张量形状 | 说明 |
+| --- | --- | --- | --- | --- |
+| **1. 视觉编码** | SigLIP-SO400M（$P=14$） | `imgs`: `[3, 3, 224, 224]` | `[3, 256, 1152]` | 3 路图像并行编码，每图 $16\times 16=256$ Patch |
+| **2. 模态投影** | Linear Projector + 展平 | `[3, 256, 1152]` | `vis_emb`: `[1, 768, 2048]` | 映射至 Gemma-2B 隐藏维 2048 并沿序列维拼接 |
+| **3. VLM Prefill** | PaliGemma-3B（18 层） | `concat(vis_emb, txt_emb)`: `[1, 792, 2048]` | `kv_cache`: 18 层 × `[1, 1, 792, 256]`（MQA） | **每周期只算一次**，冻结多模态上下文供动作专家读取 |
+| **4. 专家输入构造** | 本体投影 + 噪声动作投影 | `q_t`: `[1, 14]`，`a_tau`: `[1, 50, 14]` | `suffix_emb`: `[1, 51, 1024]` | 1 个本体 Token + 50 个动作槽位（注入时间步 $\tau$） |
+| **5. 迭代去噪** | 300M Action Expert（$K=10$） | `suffix_emb` + 只读 `kv_cache` | `v_pred`: `[1, 50, 14]` | 经 10 步 Euler ODE 积分得到最终动作块 $\hat{\mathbf{a}}_{t:t+50}$ |
+
+用简化的 PyTorch 风格伪代码表示这一前向结构，可以清楚看到为什么 $\pi_0$ 类架构能同时保留大模型语义与高频控制速度：
+
+```python
+def pi0_forward(imgs, text_ids, q_t, K_denoise=10):
+    # imgs: [3, 3, 224, 224], text_ids: [1, 24], q_t: [1, 14]
+    vis_tok = proj_vis(siglip(imgs)).reshape(1, 768, 2048)     # 3 × 256 视觉 Token
+    txt_tok = embed_text(text_ids)                             # [1, 24, 2048]
+    kv_cache = paligemma_prefill(concat([vis_tok, txt_tok]))   # 3B 主干每周期仅执行 1 次
+
+    state_tok = proj_state(q_t).unsqueeze(1)                   # [1, 1, 1024]，隔离于 VLM 文本空间
+    a = randn(1, 50, 14)                                       # 初始高斯噪声（H=50, d_a=14）
+    dt = 1.0 / K_denoise
+    for step in range(K_denoise):                              # 300M 动作专家循环 10 次
+        tau = step * dt
+        act_tok = proj_action(a, tau)                          # [1, 50, 1024]
+        v_pred = action_expert(concat([state_tok, act_tok]), kv_cache=kv_cache)
+        a = a + dt * v_pred[:, 1:, :]                          # 仅取后 50 槽位执行 Euler 更新
+    return a                                                   # 输出 [1, 50, 14] 连续动作块
+```
+
+对比 OpenVLA 每次输出动作都要让 7B 主干逐 Token 串行解码、或者直接把 $\mathbf{q}_t$ 拼进文本提示词的做法，这种“**VLM 单次 Prefill 缓存语义 + 轻量动作专家复用 KV Cache 迭代生成**”的结构，正是 2025–2026 年绝大多数高频 VLA 架构的共同基础。
+
+至此，图像观测 $\mathbf{o}_t$、语言指令 $\ell$ 与本体状态 $\mathbf{q}_t$ 如何送入多模态主干已经清晰。接下来两章将聚焦动作解码头本身的设计分歧：第 5 章分析离散动作 Token 化（从 256 档均匀分箱到 FAST 频域编码），第 6 章深入 ACT、Diffusion Policy 与 Flow Matching 连续动作专家。

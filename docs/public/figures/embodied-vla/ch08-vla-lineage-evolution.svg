@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" role="img" aria-label="2023–2026 核心 VLA 模型家族代际演化图：Physical Intelligence π 系列、NVIDIA GR00T、Google Gemini Robotics 与开源社区路线">
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .title { font-size: 19.5px; font-weight: 700; fill: #1e293b; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .track-t { font-size: 12.2px; font-weight: 700; }
+    .node-t { font-size: 11px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+    .node-d { font-size: 9.2px; fill: #64748b; text-anchor: middle; }
+    .node-s { font-size: 9.5px; fill: #334155; text-anchor: middle; }
+    .year { font-size: 10.5px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    .trend-t { font-size: 11.2px; font-weight: 700; fill: #1e293b; }
+    .trend-s { font-size: 9.8px; fill: #475569; }
+  </style>
+  <defs>
+    <marker id="ev-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ev-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#059669"/>
+    </marker>
+    <marker id="ev-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ev-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="530" fill="#fbfcfe" rx="8"/>
+
+  <!-- Header -->
+  <text x="30" y="34" class="title">核心 VLA 模型家族代际演化脉络（2023–2026）</text>
+  <text x="30" y="54" class="sub">从离散动作验证、Flow Matching 高频连续控制、异构 Co-training 与知识隔离，走向在线 RL 自改进（RECAP）与可控零样本通才（π₀.₇）。</text>
+
+  <!-- Timeline axis -->
+  <line x1="140" y1="74" x2="890" y2="74" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="195" cy="74" r="3.5" fill="#64748b"/><text x="195" y="68" class="year">2023–2024</text>
+  <circle cx="385" cy="74" r="3.5" fill="#64748b"/><text x="385" y="68" class="year">2025 上半年</text>
+  <circle cx="595" cy="74" r="3.5" fill="#64748b"/><text x="595" y="68" class="year">2025 下半年</text>
+  <circle cx="805" cy="74" r="3.5" fill="#0d9488"/><text x="805" y="68" class="year" fill="#0f766e">2026 前沿</text>
+
+  <!-- Track 1: Physical Intelligence pi series -->
+  <rect x="28" y="88" width="864" height="94" rx="9" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <text x="42" y="114" class="track-t" fill="#115e59">Physical</text>
+  <text x="42" y="131" class="track-t" fill="#115e59">Intelligence</text>
+  <text x="42" y="148" font-size="10" fill="#0f766e">π 家族主线</text>
+
+  <!-- pi0 -->
+  <rect x="132" y="98" width="132" height="74" rx="6" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="198" y="115" class="node-t" fill="#115e59">π₀</text>
+  <text x="198" y="128" class="node-d mono">2024.10</text>
+  <text x="198" y="143" class="node-s">PaliGemma + 300M</text>
+  <text x="198" y="157" class="node-s">Flow Matching 50 Hz</text>
+  <line x1="264" y1="135" x2="280" y2="135" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ev-teal)"/>
+
+  <!-- pi0-FAST -->
+  <rect x="282" y="98" width="132" height="74" rx="6" fill="#ffffff" stroke="#14b8a6"/>
+  <text x="348" y="115" class="node-t" fill="#115e59">π₀-FAST</text>
+  <text x="348" y="128" class="node-d mono">2025.01</text>
+  <text x="348" y="143" class="node-s">DCT + BPE 频域分词</text>
+  <text x="348" y="157" class="node-s">高频自回归高效训练</text>
+  <line x1="414" y1="135" x2="430" y2="135" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ev-teal)"/>
+
+  <!-- pi0.5 -->
+  <rect x="432" y="98" width="138" height="74" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="501" y="115" class="node-t" fill="#115e59">π₀.₅</text>
+  <text x="501" y="128" class="node-d mono">2025.04</text>
+  <text x="501" y="143" class="node-s">异构 Co-training + 子任务</text>
+  <text x="501" y="157" class="node-s">知识隔离（Stop-Grad）</text>
+  <line x1="570" y1="135" x2="586" y2="135" stroke="#0d9488" stroke-width="1.5" marker-end="url(#ev-teal)"/>
+
+  <!-- pi*0.6 -->
+  <rect x="588" y="98" width="138" height="74" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="657" y="115" class="node-t" fill="#134e4a">π*₀.₆（RECAP）</text>
+  <text x="657" y="128" class="node-d mono">2025.11</text>
+  <text x="657" y="143" class="node-s">优势条件真机在线 RL</text>
+  <text x="657" y="157" class="node-s">部署经验+纠错自改进</text>
+  <line x1="726" y1="135" x2="742" y2="135" stroke="#0d9488" stroke-width="1.6" marker-end="url(#ev-teal)"/>
+
+  <!-- pi0.7 -->
+  <rect x="744" y="98" width="136" height="74" rx="6" fill="#99f6e4" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="812" y="115" class="node-t" fill="#134e4a">π₀.₇</text>
+  <text x="812" y="128" class="node-d mono">2026.04</text>
+  <text x="812" y="143" class="node-s">万小时多上下文条件</text>
+  <text x="812" y="157" class="node-s">可控零样本组合泛化</text>
+
+  <!-- Track 2: NVIDIA GR00T -->
+  <rect x="28" y="192" width="864" height="78" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="42" y="222" class="track-t" fill="#065f46">NVIDIA</text>
+  <text x="42" y="239" class="track-t" fill="#065f46">GR00T 系列</text>
+
+  <rect x="230" y="201" width="192" height="60" rx="6" fill="#ffffff" stroke="#10b981"/>
+  <text x="326" y="218" class="node-t" fill="#065f46">GR00T N1（2025.03）</text>
+  <text x="326" y="234" class="node-s">Eagle-2 + 16层 DiT 双系统</text>
+  <text x="326" y="249" class="node-s">本体专属投影路由</text>
+  <line x1="422" y1="231" x2="452" y2="231" stroke="#059669" stroke-width="1.5" marker-end="url(#ev-emerald)"/>
+
+  <rect x="454" y="201" width="192" height="60" rx="6" fill="#ffffff" stroke="#10b981"/>
+  <text x="550" y="218" class="node-t" fill="#065f46">GR00T N1.5（2025.05）</text>
+  <text x="550" y="234" class="node-s">冻结 VLM + 简化 Adapter</text>
+  <text x="550" y="249" class="node-s">FLARE 未来潜表征对齐</text>
+  <line x1="646" y1="231" x2="676" y2="231" stroke="#059669" stroke-width="1.5" marker-end="url(#ev-emerald)"/>
+
+  <rect x="678" y="201" width="202" height="60" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="779" y="218" class="node-t" fill="#064e3b">GR00T N1.6（2025末–2026）</text>
+  <text x="779" y="234" class="node-s">Cosmos-2B 原生比例 + 32层 DiT</text>
+  <text x="779" y="249" class="node-s">相对动作块 · 人形全身操作</text>
+
+  <!-- Track 3: Google DeepMind -->
+  <rect x="28" y="280" width="864" height="78" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="42" y="310" class="track-t" fill="#1e40af">Google</text>
+  <text x="42" y="327" class="track-t" fill="#1e40af">DeepMind</text>
+
+  <rect x="132" y="289" width="188" height="60" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="226" y="306" class="node-t" fill="#1e40af">RT-2 / RT-X（2023）</text>
+  <text x="226" y="322" class="node-s">PaLI-X 55B + 256 桶离散</text>
+  <text x="226" y="337" class="node-s">验证图文语义迁移与 OXE</text>
+  <line x1="320" y1="319" x2="368" y2="319" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ev-blue)"/>
+
+  <rect x="370" y="289" width="224" height="60" rx="6" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="482" y="306" class="node-t" fill="#1e40af">Gemini Robotics / ER（2025.03）</text>
+  <text x="482" y="322" class="node-s">原生 3D 框与轨迹空间推理</text>
+  <text x="482" y="337" class="node-s">推出 On-Device 本地端侧版本</text>
+  <line x1="594" y1="319" x2="638" y2="319" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ev-blue)"/>
+
+  <rect x="640" y="289" width="240" height="60" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="760" y="306" class="node-t" fill="#1e3a8a">Gemini Robotics 1.5（2025.10）</text>
+  <text x="760" y="322" class="node-s">Thinking Before Acting 思维链</text>
+  <text x="760" y="337" class="node-s">Motion Transfer 跨本体运动迁移</text>
+
+  <!-- Track 4: Open-Source Community -->
+  <rect x="28" y="368" width="864" height="78" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.3"/>
+  <text x="42" y="398" class="track-t" fill="#3730a3">开源社区</text>
+  <text x="42" y="415" class="track-t" fill="#3730a3">代表路线</text>
+
+  <rect x="132" y="377" width="204" height="60" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="234" y="394" class="node-t" fill="#3730a3">Octo / OpenVLA（2024）</text>
+  <text x="234" y="410" class="node-s">93M 轻扩散 / 7B 双塔自回归</text>
+  <text x="234" y="425" class="node-s">建立开源微调与跨本体基线</text>
+  <line x1="336" y1="407" x2="378" y2="407" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ev-indigo)"/>
+
+  <rect x="380" y="377" width="224" height="60" rx="6" fill="#ffffff" stroke="#6366f1"/>
+  <text x="492" y="394" class="node-t" fill="#3730a3">OpenVLA-OFT（2025.02）</text>
+  <text x="492" y="410" class="node-s">并行解码 + 分块 + 连续 L1 头</text>
+  <text x="492" y="425" class="node-s">推理提速 26× · LIBERO 97.1%</text>
+  <line x1="604" y1="407" x2="646" y2="407" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ev-indigo)"/>
+
+  <rect x="648" y="377" width="232" height="60" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="764" y="394" class="node-t" fill="#312e81">SmolVLA / OpenPI 生态（2025–2026）</text>
+  <text x="764" y="410" class="node-s">0.45B 轻量化 + LeRobot 统一接口</text>
+  <text x="764" y="425" class="node-s">单卡微调 + RTC 端侧异步推理</text>
+
+  <!-- Bottom Convergence Summary -->
+  <rect x="28" y="458" width="864" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="478" class="trend-t">四条技术路线的共同收敛方向：</text>
+  <text x="44" y="497" class="trend-s">① 架构：VLM + 连续动作专家 / 双系统　　② 训练：异构 Co-training + 知识隔离　　③ 进化：纯模仿学习 → 在线 RL（RECAP）　　④ 泛化：单任务微调 → 多上下文零样本通才</text>
+</svg>
