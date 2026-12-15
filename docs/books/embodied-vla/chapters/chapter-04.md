@@ -103,45 +103,71 @@ SigLIP 预训练采用均值 $[0.5, 0.5, 0.5]$、标准差 $[0.5, 0.5, 0.5]$，�
 
 ## 4.5 端到端模型架构对比与张量流实例
 
-把前面四节的视觉编码、Token 压缩、本体状态注入与 VLM 基座组合起来，不同 VLA 架构的差异就能一目了然。图 4-2 并排展示了 **OpenVLA（7.5B）**、**$\pi_0$（3.3B）** 与 **SmolVLA（0.45B）** 三种代表性开源模型的完整接线方式：
+把前面四节的视觉编码、Token 压缩、本体状态注入与 VLM 基座组合起来，不同 VLA 模型的接线差异就能看得很清楚。图 4-2 并排展示了 **OpenVLA（7.5B）**、**$\pi_0$（3.3B）** 与 **SmolVLA（0.45B）** 三种代表性开源模型的完整数据流：
 
 <figure class="book-figure">
-  <img src="/figures/embodied-vla/ch04-vla-architecture-compare.svg" alt="OpenVLA、π₀ 与 SmolVLA 三种代表性 VLA 端到端架构与张量流对比" loading="lazy">
-  <figcaption><span class="book-figure__label">图 4-2</span>三种代表性 VLA 模型的端到端接线对比：OpenVLA 采用双视觉塔拼接与纯自回归离散解码；π₀ 通过单次 VLM Prefill 生成 KV Cache，本体状态与噪声动作块进入独立 300M Action Expert 执行流匹配；SmolVLA 引入 4× Pixel Shuffle 与浅层截断大幅压缩边缘算力开销。</figcaption>
+  <img src="/figures/embodied-vla/ch04-vla-architecture-compare.svg" alt="OpenVLA、π₀ 与 SmolVLA 三种代表性 VLA 端到端架构接线对比" loading="lazy">
+  <figcaption><span class="book-figure__label">图 4-2</span>三种代表性 VLA 模型的端到端接线对比：OpenVLA 采用双视觉塔拼接与单流自回归；π₀ 将“只算 1 次的 VLM 主干”与“循环 10 步的 300M 动作专家”通过 18 层只读 KV Cache 解耦；SmolVLA 借助 4× Pixel Shuffle、VLM 截断前半层与交替注意力进一步压低边缘算力开销。</figcaption>
 </figure>
 
-### 前向张量流实例：$\pi_0$ 驱动双臂 14-DoF 机器人（单次闭环推理）
+### 1. 逐架构拆解图 4-2：三个模型分别如何工作
 
-假设双臂 ALOHA 机器人配置 3 路相机（顶部 + 左腕 + 右腕，均经 Letterbox 缩放至 $224\times 224$）、文本指令长度 $N_{\text{txt}} = 24$、本体状态 $\mathbf{q}_t \in \mathbb{R}^{14}$，目标生成 50 Hz 下未来 1.0 秒的动作块（$H = 50,\; d_a = 14$）。以批次 $B = 1$ 为例，一次完整前向推理的张量维度变化如下：
+初次看架构图时，最容易困惑的是**为什么不同模型的连线方式差别这么大、各自省下了哪部分计算**。下面按图中的 A、B、C 三栏逐一拆开：
 
-| 阶段 | 模块 | 输入张量形状 | 输出张量形状 | 说明 |
+- **A. OpenVLA（7.5B）：把机器人当成“看图吐字”的语言模型**
+  1. **双塔拼接与维度对齐**：同一张 $224\times 224$ 图像并行送入 SigLIP（每 Patch 输出 1,152 维语义特征）和 DINOv2（每 Patch 输出 1,024 维几何特征），由于两者 Patch 网格均为 $16\times 16 = 256$ 个，直接在通道维拼接得到 $256 \times 2{,}176$，再经一个 2 层 MLP 映射到 Llama-2 7B 的隐藏维度 4,096。
+  2. **词表复用与串行延迟瓶颈**：OpenVLA 没有单独的动作网络，而是借用了 Llama-2 词表里最少用到的最后 256 个 Token 作为动作分箱（详见第 5 章）。这意味着要输出一个 7-DoF 单步动作，Llama-2 7B 必须像聊天回复一样**逐个 Token 串行生成 7 次**，每生成一个数字都要重新读一遍 7B 权重，导致原版在 RTX 4090 上只能跑到约 6–7 Hz。
+  3. **后续改进（OpenVLA-OFT）**：正因为串行解码太慢，2025 年的 OpenVLA-OFT 将输出端改为一次性并行解码一整段连续动作块（L1 回归），推理速度随之提升 25× 以上。
+
+- **B. $\pi_0$（3.3B）：为什么拆成“只算 1 次的 VLM”与“循环 10 步的 300M 窄塔”**
+  1. **不是简单串联，而是“同层并排、单向读取”**：图 4-2 中把 PaliGemma-3B 和 300M Action Expert 画成上下两条通路，是因为二者共享相同的 **18 层 Transformer 深度**，但使用两套独立权重与不同宽度（VLM 隐藏维 2,048，动作专家窄塔隐藏维 1,024），属于混合专家（MoE）式双塔设计。
+  2. **单向块因果掩码决定计算解耦**：在每一层注意力计算中，**上方 VLM 的视觉与文本 Token 只能互看，绝不看下方的动作专家**；而**下方动作专家的 Token 可以同时读取上方同层的 KV Cache 以及自身内部所有动作槽位**。这一掩码设计带来了一个直接收益：面对当前帧画面，庞大的 3B VLM **只需要执行 1 次 Prefill**，把 18 层算好的 KV Cache 留在显存里；随后 Flow Matching 迭代去噪 10 步时，**完全不用再跑 VLM**，只需让轻量的 300M 窄塔循环 10 次、只读这份 KV Cache 即可，大幅压缩了单周期延迟。
+  3. **为什么把 $\mathbf{q}_t$ 和噪声动作块放进下方专家**：一方面，本体关节角和带噪动作是高频连续浮点数，不送入上方 VLM 可以避免破坏预训练的图文语义分布；另一方面，下方专家序列很短（仅 51 个 Token）且宽度减半，每步去噪计算量极小。
+
+- **C. SmolVLA（0.45B）：面向边缘设备的三项压缩设计**
+  1. **4× Pixel Shuffle 空间压缩**：单张 $512\times 512$ 图像按 $P=16$ 切分原本会产生 $32\times 32 = 1{,}024$ 个 Patch；Pixel Shuffle 将空间上相邻的 $4\times 4 = 16$ 个 Patch 折叠拼接到通道维，再通过线性层投影压缩回主干维度，使每张图仅保留 $8\times 8 = 64$ 个视觉 Token（3 路相机合计仅 192 个），既保留了高分原图中的小目标线索，又把注意力计算量缩减了一个数量级。
+  2. **VLM 截断前半层（Layer Skipping）**：SmolVLA 消融实验发现，视觉运动控制更依赖 VLM 前半段保留的空间与物体特征，最顶层的深层语言抽象对操作增益有限。因此推理时直接**跳过 VLM 后半段 Transformer 层**，用前半段中间层的输出喂给动作专家，使 Prefill 耗时直接减半。
+  3. **动作专家交替 Cross-Attn / Self-Attn**：100M 轻量动作专家并不是每一层都去读 VLM 的视觉-语言 KV Cache，而是奇偶层交替执行——一层做跨模态 Cross-Attention 读取视觉语义，下一层只在动作块内部做 Self-Attention 平滑轨迹，进一步减少推理时的显存读写开销。
+
+---
+
+### 2. 前向张量流实例：$\pi_0$ 驱动双臂 14-DoF 机器人（单次闭环推理）
+
+为把上述结构落到具体代码维度，假设双臂 ALOHA 机器人配置 3 路相机（顶部 + 左腕 + 右腕，均经 Letterbox 缩放至 $224\times 224$）、文本指令长度 $N_{\text{txt}} = 24$、本体状态 $\mathbf{q}_t \in \mathbb{R}^{14}$，目标生成 50 Hz 下未来 1.0 秒的动作块（$H = 50,\; d_a = 14$）。以批次 $B = 1$ 为例，一次完整前向推理的张量变化如下：
+
+| 阶段 | 模块 | 输入张量形状 | 输出张量形状 | 维度含义与说明 |
 | --- | --- | --- | --- | --- |
-| **1. 视觉编码** | SigLIP-SO400M（$P=14$） | `imgs`: `[3, 3, 224, 224]` | `[3, 256, 1152]` | 3 路图像并行编码，每图 $16\times 16=256$ Patch |
-| **2. 模态投影** | Linear Projector + 展平 | `[3, 256, 1152]` | `vis_emb`: `[1, 768, 2048]` | 映射至 Gemma-2B 隐藏维 2048 并沿序列维拼接 |
-| **3. VLM Prefill** | PaliGemma-3B（18 层） | `concat(vis_emb, txt_emb)`: `[1, 792, 2048]` | `kv_cache`: 18 层 × `[1, 1, 792, 256]`（MQA） | **每周期只算一次**，冻结多模态上下文供动作专家读取 |
-| **4. 专家输入构造** | 本体投影 + 噪声动作投影 | `q_t`: `[1, 14]`，`a_tau`: `[1, 50, 14]` | `suffix_emb`: `[1, 51, 1024]` | 1 个本体 Token + 50 个动作槽位（注入时间步 $\tau$） |
-| **5. 迭代去噪** | 300M Action Expert（$K=10$） | `suffix_emb` + 只读 `kv_cache` | `v_pred`: `[1, 50, 14]` | 经 10 步 Euler ODE 积分得到最终动作块 $\hat{\mathbf{a}}_{t:t+50}$ |
+| **1. 视觉编码** | SigLIP-SO400M（$P=14$） | `imgs`: `[3, 3, 224, 224]` | `[3, 256, 1152]` | 3 路 RGB 并行编码；$224/14=16$，每图 $16\times 16=256$ Patch，每 Patch 1,152 维 |
+| **2. 模态投影** | Linear Projector + 展平 | `[3, 256, 1152]` | `vis_emb`: `[1, 768, 2048]` | 将 1,152 维映射至 Gemma-2B 宽度 2,048，并把 3 路相机拼成 $3\times 256=768$ 序列 |
+| **3. VLM Prefill** | PaliGemma-3B（18 层） | `concat(vis_emb, txt_emb)`: `[1, 792, 2048]` | `kv_cache`: 18 层 × `[1, 1, 792, 256]` | 序列长 $768+24=792$；Gemma-2B 采用单头 MQA（1 个 KV Head，头宽 256），**只算 1 次** |
+| **4. 专家输入构造** | 本体投影 + 噪声动作投影 | `q_t`: `[1, 14]`，`a_tau`: `[1, 50, 14]` | `suffix_emb`: `[1, 51, 1024]` | `q_t` 映射为 1 个状态 Token，50 步带噪动作叠加时间步 $\tau$ 映射为 50 个 Token，合计 51 个 |
+| **5. 迭代去噪** | 300M Action Expert（$K=10$） | `suffix_emb` + 只读 `kv_cache` | `v_pred`: `[1, 50, 14]` | 循环 10 次读取同一份 `kv_cache`，每步预测速度场并做 Euler 更新，得到 $\hat{\mathbf{a}}_{t:t+50}$ |
 
-用简化的 PyTorch 风格伪代码表示这一前向结构，可以清楚看到为什么 $\pi_0$ 类架构能同时保留大模型语义与高频控制速度：
+其中最容易让人停下来核对的是第 3 步 `kv_cache` 的形状 `18 层 × [1, 1, 792, 256]`：
+- `18 层`：PaliGemma-3B 语言主干（Gemma-2B）的 Transformer 层数，每一层各存一份 Key 和一份 Value；
+- `[1, 1, 792, 256]` 依次对应 `[batch=1, num_kv_heads=1, seq_len=792, head_dim=256]`——因为 Gemma-2B 使用多查询注意力（MQA，所有 Query 头共享 1 组 KV），整份多模态 KV Cache 在 BF16 下仅占 $18 \times 2 \times 792 \times 256 \times 2\text{ B} \approx \mathbf{14.6\text{ MB}}$，动作专家反复读取几乎没有显存容量压力。
+
+用简化的 PyTorch 风格伪代码串联上述 5 步，可以清楚看到“**上方 VLM 只跑 1 次，下方动作专家循环 10 次**”的真实控制流：
 
 ```python
 def pi0_forward(imgs, text_ids, q_t, K_denoise=10):
     # imgs: [3, 3, 224, 224], text_ids: [1, 24], q_t: [1, 14]
-    vis_tok = proj_vis(siglip(imgs)).reshape(1, 768, 2048)     # 3 × 256 视觉 Token
+    vis_tok = proj_vis(siglip(imgs)).reshape(1, 768, 2048)     # 3 路 × 256 视觉 Token
     txt_tok = embed_text(text_ids)                             # [1, 24, 2048]
     kv_cache = paligemma_prefill(concat([vis_tok, txt_tok]))   # 3B 主干每周期仅执行 1 次
 
-    state_tok = proj_state(q_t).unsqueeze(1)                   # [1, 1, 1024]，隔离于 VLM 文本空间
+    state_tok = proj_state(q_t).unsqueeze(1)                   # [1, 1, 1024]，与 VLM 空间隔离
     a = randn(1, 50, 14)                                       # 初始高斯噪声（H=50, d_a=14）
     dt = 1.0 / K_denoise
-    for step in range(K_denoise):                              # 300M 动作专家循环 10 次
+    for step in range(K_denoise):                              # 300M 窄塔循环去噪 10 次
         tau = step * dt
-        act_tok = proj_action(a, tau)                          # [1, 50, 1024]
-        v_pred = action_expert(concat([state_tok, act_tok]), kv_cache=kv_cache)
-        a = a + dt * v_pred[:, 1:, :]                          # 仅取后 50 槽位执行 Euler 更新
+        act_tok = proj_action(a, tau)                          # [1, 50, 1024]，融合时间步 τ
+        suffix = concat([state_tok, act_tok])                  # [1, 51, 1024]
+        v_pred = action_expert(suffix, kv_cache=kv_cache)      # 18 层只读上方 KV Cache
+        a = a + dt * v_pred[:, 1:, :]                          # 跳过第 0 位状态槽，更新 50 步动作
     return a                                                   # 输出 [1, 50, 14] 连续动作块
 ```
 
-对比 OpenVLA 每次输出动作都要让 7B 主干逐 Token 串行解码、或者直接把 $\mathbf{q}_t$ 拼进文本提示词的做法，这种“**VLM 单次 Prefill 缓存语义 + 轻量动作专家复用 KV Cache 迭代生成**”的结构，正是 2025–2026 年绝大多数高频 VLA 架构的共同基础。
+把这三种模型放在一起对照，就能明白为什么 2025–2026 年的高频 VLA 普遍从 OpenVLA 式单流自回归演进为 $\pi_0$ / SmolVLA 式混合架构：**先把多模态语义压缩或缓存下来，再把高频迭代计算局限在轻量动作专家内部**。
 
 至此，图像观测 $\mathbf{o}_t$、语言指令 $\ell$ 与本体状态 $\mathbf{q}_t$ 如何送入多模态主干已经清晰。接下来两章将聚焦动作解码头本身的设计分歧：第 5 章分析离散动作 Token 化（从 256 档均匀分箱到 FAST 频域编码），第 6 章深入 ACT、Diffusion Policy 与 Flow Matching 连续动作专家。
